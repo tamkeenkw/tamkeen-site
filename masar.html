@@ -4,6 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>أكاديمية مسار — دورات معتمدة</title>
+
+<!-- Meta Pixel — Masar Pixel 2012479919334361 -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2012479919334361');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2012479919334361&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel -->
+
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -101,6 +120,23 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
 .sec-tag{font-size:11px;font-weight:800;letter-spacing:3px;color:var(--crimson);text-align:center;margin-bottom:9px;}
 .sec-title{font-size:clamp(22px,3.6vw,30px);font-weight:900;text-align:center;margin-bottom:9px;letter-spacing:-.4px;}
 .sec-sub{font-size:15px;color:var(--muted);text-align:center;line-height:1.8;margin-bottom:26px;}
+
+/* ===== مفتاح الدورات / الباقات ===== */
+.switch{display:flex;justify-content:center;margin:0 0 34px;}
+.switch-in{display:flex;gap:4px;background:var(--cream-2);padding:5px;border-radius:100px;
+  border:1.5px solid rgba(92,15,15,.07);}
+.sw{display:flex;align-items:center;gap:8px;font-family:inherit;font-size:14.5px;font-weight:800;
+  padding:12px 26px;border:none;border-radius:100px;background:transparent;color:var(--muted);
+  cursor:pointer;transition:.22s cubic-bezier(.4,0,.2,1);white-space:nowrap;}
+.sw:hover{color:var(--crimson);}
+.sw.on{background:var(--crimson);color:#fff;box-shadow:0 4px 14px rgba(92,15,15,.22);}
+.sw .ic{font-size:17px;line-height:1;}
+.sw .n{font-size:12px;font-weight:900;background:rgba(0,0,0,.08);padding:2px 8px;
+  border-radius:100px;min-width:22px;transition:.22s;}
+.sw.on .n{background:rgba(255,255,255,.22);}
+.pane{display:none;}
+.pane.on{display:block;animation:paneIn .32s ease both;}
+@keyframes paneIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
 
 .filters{display:flex;justify-content:center;gap:9px;margin-bottom:26px;flex-wrap:wrap;}
 .fbtn{background:#fff;border:1.5px solid rgba(92,15,15,.12);border-radius:100px;padding:9px 22px;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:800;color:var(--muted);cursor:pointer;transition:.2s;}
@@ -476,10 +512,11 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
       </div>
     </div>
     <div class="nav-links">
-      <a href="#courses">الدورات</a>
+      <a href="#browse" onclick="setView('courses')">الدورات</a>
+      <a href="#browse" onclick="setView('packages')" id="navPkg" style="display:none;">الباقات</a>
       <a href="#subs">الاشتراك</a>
       <a href="https://www.instagram.com/bymasar/" target="_blank">إنستغرام</a>
-      <a class="nav-cta" href="#courses">سجّل الآن</a>
+      <a class="nav-cta" href="#browse" onclick="setView('courses')">سجّل الآن</a>
     </div>
   </div>
 </div>
@@ -522,29 +559,45 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
   </div>
 </div>
 
-<!-- PACKAGES -->
-<div class="wrap" id="packages" style="display:none;padding-bottom:0;">
-  <div class="sec-tag">وفّر أكثر</div>
-  <h2 class="sec-title">الباقات التدريبية</h2>
-  <p class="sec-sub">عدة دورات بسعر واحد — وشهادة معتمدة لكل دورة</p>
-  <div class="pkgs" id="pkgGrid"></div>
-</div>
+<!-- ===== المفتاح + اللوحتان ===== -->
+<div class="wrap" id="browse">
 
-<!-- COURSES -->
-<div class="wrap" id="courses">
-  <div class="sec-tag">الجدول الحالي</div>
-  <h2 class="sec-title">كل الدورات المتاحة</h2>
-  <p class="sec-sub">مرتبة حسب قرب الموعد — سجّل مباشرة ويصلك رابط الحضور قبل الدورة</p>
-
-  <div class="filters">
-    <button class="fbtn on" id="fAll"  onclick="setF('all')">الكل</button>
-    <button class="fbtn"    id="fFree" onclick="setF('free')">مجانية</button>
-    <button class="fbtn"    id="fPaid" onclick="setF('paid')">مدفوعة</button>
+  <div class="switch" id="switchBox">
+    <div class="switch-in">
+      <button class="sw on" id="swC" onclick="setView('courses')">
+        <span class="ic">📚</span><span>الدورات</span><span class="n" id="swNc">—</span>
+      </button>
+      <button class="sw" id="swP" onclick="setView('packages')">
+        <span class="ic">📦</span><span>الباقات</span><span class="n" id="swNp">—</span>
+      </button>
+    </div>
   </div>
 
-  <div class="grid" id="grid">
-    <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+  <!-- لوحة الدورات -->
+  <div class="pane on" id="paneCourses">
+    <div class="sec-tag">الجدول الحالي</div>
+    <h2 class="sec-title">كل الدورات المتاحة</h2>
+    <p class="sec-sub">مرتبة حسب قرب الموعد — سجّل مباشرة ويصلك رابط الحضور قبل الدورة</p>
+
+    <div class="filters">
+      <button class="fbtn on" id="fAll"  onclick="setF('all')">الكل</button>
+      <button class="fbtn"    id="fFree" onclick="setF('free')">مجانية</button>
+      <button class="fbtn"    id="fPaid" onclick="setF('paid')">مدفوعة</button>
+    </div>
+
+    <div class="grid" id="grid">
+      <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+    </div>
   </div>
+
+  <!-- لوحة الباقات -->
+  <div class="pane" id="panePackages">
+    <div class="sec-tag">وفّر أكثر</div>
+    <h2 class="sec-title">الباقات التدريبية</h2>
+    <p class="sec-sub">عدة دورات بسعر واحد — وشهادة معتمدة لكل دورة</p>
+    <div class="pkgs" id="pkgGrid"></div>
+  </div>
+
 </div>
 
 <footer class="footer">
@@ -565,9 +618,6 @@ document.getElementById('logoFoot').src = LOGO;
 
 const COURSES_URL = 'https://script.google.com/macros/s/AKfycbzdbbZqhVSENHtXhF366KpzZRDKMazE3hKJlrhxUSzS9h3r945KL7eqtxAAWHYcX-yCMA/exec';
 const MAIN_URL    = 'https://script.google.com/macros/s/AKfycbzYWuZ_NmulpprbueA0GXuwfi9KO2z55J5v330BfT7E_4jUNvbP5aTklkegjjnZ7a16/exec';
-
-/* ===== التقاط كود المدرب المُحيل (البيع بالعمولة) — يُخزَّن ليُرسل من السلة ===== */
-(function(){ try{ var r=(new URLSearchParams(location.search)).get('ref'); if(r){ r=String(r).trim(); if(r) localStorage.setItem('masar_ref', JSON.stringify({code:r,t:Date.now()})); } }catch(e){} })();
 
 let ALL = [], PKGS = [], PLANS = [], CERTP = 15, CART = [], BAN = [], IDX = 0, TMR = null, FILTER = 'all', CUR = null, WANT = 'لا';
 
@@ -595,7 +645,7 @@ async function load(){
   PKGS.forEach(function(p, i){ p._key = p.id || ('TMPP-' + i); });
 
   const soon = ALL.filter(function(c){ return c.days !== null && c.days >= 0; });
-  BAN = (soon.length ? soon : ALL).slice(0, 5);
+  BAN = buildBanList(soon.length ? soon : ALL, PKGS);
 
   document.getElementById('stC').textContent = ar(ALL.length);
   document.getElementById('stF').textContent = ar(ALL.filter(function(c){ return c.isFree; }).length);
@@ -604,6 +654,7 @@ async function load(){
   render();
   renderPkgs();
   renderSubs();
+  paintSwitch();
   syncCart();
 
   const broken = ALL.filter(function(c){ return !c.id; });
@@ -619,6 +670,10 @@ async function load(){
   const pShort = (qs.get('p') || '').trim();
   const cid = qs.get('course')  || (cShort ? idFromCode(ALL,  cShort) : '');
   const pid = qs.get('package') || (pShort ? idFromCode(PKGS, pShort) : '');
+
+  /* رابط باقة يفتح على لوحة الباقات — عشان لو سكّر النافذة يلقاها قدامه */
+  if(pid || pShort) setView('packages', true);
+  else              setView(qs.get('view') === 'packages' ? 'packages' : 'courses', true);
 
   if(cid)      setTimeout(function(){ openDetail(cid); }, 220);
   else if(pid) setTimeout(function(){ openPkg(pid); }, 220);
@@ -721,6 +776,49 @@ function legacyCopy(txt){
 }
 
 /* ===== BANNER ===== */
+/* شرائح البنر — أقرب الدورات + أقوى باقة بينها
+   الباقة ما لها تاريخ، فنحطها بالمركز الثاني عشان تُشاهد من أول ثانية */
+/* صيغة الجمع العربية الصحيحة: دورة / دورتان / ٣-١٠ دورات / ١١+ دورة */
+function nCourses(n){
+  n = Number(n) || 0;
+  if(n === 1) return 'دورة واحدة';
+  if(n === 2) return 'دورتان';
+  if(n >= 3 && n <= 10) return ar(n) + ' دورات';
+  return ar(n) + ' دورة';
+}
+
+function buildBanList(courses, pkgs){
+  const out = (courses || []).slice(0, 4).map(function(c){
+    return Object.assign({}, c, { _ban:'course' });
+  });
+
+  const ps = (pkgs || []).filter(function(p){
+    return !(p.seats > 0 && p.remaining !== null && p.remaining <= 0);
+  });
+  if(ps.length === 0) return out.slice(0, 5);
+
+  /* الباقة الأكثر توفيراً بالدينار — أقوى رسالة للمتدرب */
+  let best = ps[0], bestSave = -1;
+  ps.forEach(function(p){
+    const save = pkgFull(p) - Number(p.price || 0);
+    if(save > bestSave){ bestSave = save; best = p; }
+  });
+
+  const slide = Object.assign({}, best, { _ban:'package', _save:Math.max(0, bestSave) });
+  if(out.length === 0) return [slide];
+  out.splice(Math.min(1, out.length), 0, slide);
+  return out.slice(0, 5);
+}
+
+/* سعر دورات الباقة لو اشتُريت فرادى */
+function pkgFull(p){
+  let s = 0;
+  (p.courses || []).forEach(function(c){
+    s += Number(c.price || 0) > 0 ? Number(c.price) : Number(c.certFee || 0);
+  });
+  return s;
+}
+
 function buildBanner(){
   const w = document.getElementById('bwrap');
 
@@ -740,6 +838,32 @@ function buildBanner(){
     const poster = c.image
       ? '<img class="slide-poster" src="' + esc(c.image) + '" alt="" loading="lazy">'
       : '';
+
+    /* ===== شريحة باقة ===== */
+    if(c._ban === 'package'){
+      const nC = (c.courses && c.courses.length) ? c.courses.length : 0;
+      let pp = '<span class="s-pill paid">' + ar(c.price) + ' د.ك</span>';
+      if(nC)       pp += '<span class="s-pill days">' + nCourses(nC) + ' بسعر واحد</span>';
+      if(c._save > 0) pp += '<span class="s-pill soon">وفّر ' + ar(c._save) + ' د.ك</span>';
+
+      const feats = (c.features || []).slice(0, 2).join(' · ');
+
+      h += '<div class="slide' + (i === 0 ? ' on' : '') + (c.image ? ' has-poster' : '') + '">' +
+        bg + '<div class="slide-veil"></div><div class="slide-tex"></div>' + poster +
+        '<div class="slide-body">' +
+          '<div class="s-row">' + pp + '</div>' +
+          '<div class="s-title">' + esc(c.name) + '</div>' +
+          '<div class="s-meta">' +
+            '<span>📦 باقة تدريبية</span>' +
+            (feats ? '<span>✓ ' + esc(feats) + '</span>' : '') +
+          '</div>' +
+          '<div class="s-price">' +
+            (c.hasCertFee ? 'شهادات الباقة برسوم ' + ar(c.certFee) + ' <small>د.ك</small>'
+                          : 'شامل الحضور والشهادات المعتمدة') + '</div>' +
+          '<button class="s-btn" onclick="openPkg(\'' + c._key + '\')">تفاصيل الباقة ←</button>' +
+        '</div></div>';
+      return;
+    }
 
     let pills = c.isFree
       ? '<span class="s-pill free">حضور مجاني</span>'
@@ -808,6 +932,44 @@ bw.addEventListener('mouseenter', function(){ clearInterval(TMR); });
 bw.addEventListener('mouseleave', function(){ if(BAN.length > 1) startAuto(); });
 
 /* ===== GRID ===== */
+/* ===== التبديل بين الدورات والباقات ===== */
+let VIEW = 'courses';
+
+function setView(v, quiet){
+  if(v !== 'packages') v = 'courses';
+  /* ما في باقات منشورة — نخلي الدورات ونخفي المفتاح */
+  if(v === 'packages' && (!PKGS || PKGS.length === 0)) v = 'courses';
+  VIEW = v;
+
+  const isP = (v === 'packages');
+  document.getElementById('swC').className = 'sw' + (isP ? '' : ' on');
+  document.getElementById('swP').className = 'sw' + (isP ? ' on' : '');
+  document.getElementById('paneCourses').className   = 'pane' + (isP ? '' : ' on');
+  document.getElementById('panePackages').className  = 'pane' + (isP ? ' on' : '');
+
+  if(!quiet){
+    const u = location.pathname + (isP ? '?view=packages' : '');
+    history.replaceState({}, '', u);
+  }
+}
+
+/* المفتاح ما له معنى بلا باقات */
+function paintSwitch(){
+  const box = document.getElementById('switchBox');
+  if(!box) return;
+  const nP = (PKGS || []).length;
+  const nav = document.getElementById('navPkg');
+  if(nP === 0){
+    box.style.display = 'none';
+    if(nav) nav.style.display = 'none';
+    return;
+  }
+  box.style.display = 'flex';
+  if(nav) nav.style.display = '';
+  document.getElementById('swNc').textContent = ar((ALL || []).length);
+  document.getElementById('swNp').textContent = ar(nP);
+}
+
 function setF(f){
   FILTER = f;
   document.getElementById('fAll').className  = 'fbtn' + (f === 'all'  ? ' on' : '');
@@ -949,12 +1111,31 @@ function addCart(kind, id, btn){
   saveCart();
   syncCart();
 
+  px('AddToCart', o, kind);
+
   if(btn && btn.textContent){
     btn.textContent = '✓ في السلة';
     btn.classList.add('added');
   }
 
   toast('أُضيفت للسلة ✓ — تقدر تضيف غيرها');
+}
+
+/* ===== بكسل ميتا — تتبّع الأحداث =====
+   يشتغل فقط إذا البكسل محمّل، وما يوقف الصفحة لو انحجب بمانع إعلانات */
+function px(ev, o, kind){
+  try{
+    if(typeof fbq !== 'function' || !o) return;
+    fbq('track', ev, {
+      content_name:     o.name || '',
+      content_ids:      [o.id || ''],
+      content_type:     'product',
+      content_category: (kind === 'package')      ? 'باقة'
+                      : (kind === 'subscription') ? 'اشتراك' : 'دورة',
+      value:            Number(o.price || 0),
+      currency:         'KWD'
+    });
+  }catch(e){}
 }
 
 /* ===== تنبيه سريع ===== */
@@ -978,6 +1159,8 @@ function openDetail(key){
   const c = ALL.find(function(x){ return x._key === key; })
          || ALL.find(function(x){ return x.id && x.id === key; });
   if(!c) return;
+
+  px('ViewContent', c, 'course');
 
   const full   = (c.seats > 0 && c.remaining !== null && c.remaining <= 0);
   const online = c.link && c.link.indexOf('http') === 0;
@@ -1103,6 +1286,11 @@ function openPkg(key){
   const p = PKGS.find(function(x){ return x._key === key; })
          || PKGS.find(function(x){ return x.id && x.id === key; });
   if(!p) return;
+
+  px('ViewContent', p, 'package');
+
+  /* من فتح باقة يشوف الباقات لما يسكّر — بلا لمس الرابط، openPkg يكتبه بنفسه */
+  setView('packages', true);
 
   const full  = (p.seats > 0 && p.remaining !== null && p.remaining <= 0);
   const added = inCart('package', p.id);
@@ -1252,7 +1440,6 @@ function renderSubs(){
 /* ===== PACKAGES ===== */
 function renderPkgs(){
   if(!PKGS || PKGS.length === 0) return;
-  document.getElementById('packages').style.display = 'block';
 
   document.getElementById('pkgGrid').innerHTML = PKGS.map(function(p){
     const full = (p.seats > 0 && p.remaining !== null && p.remaining <= 0);
@@ -1264,7 +1451,7 @@ function renderPkgs(){
       '<div class="pcard-top" onclick="openPkg(\'' + p._key + '\')">' +
         (p.image ? '<div class="pcard-bg" style="background-image:url(\'' + esc(p.image) + '\')"></div>' : '') +
         '<div class="pcard-tin">' +
-          '<span class="pcard-k">باقة' + (nC ? ' · ' + ar(nC) + ' دورات' : '') + '</span>' +
+          '<span class="pcard-k">باقة' + (nC ? ' · ' + nCourses(nC) : '') + '</span>' +
           '<div class="pcard-n">' + esc(p.name) + '</div>' +
           '<div class="pcard-p">' + ar(p.price) + ' <small>د.ك</small></div>' +
         '</div>' +

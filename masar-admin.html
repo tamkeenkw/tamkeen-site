@@ -172,13 +172,6 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
 .abtn.danger:hover{background:var(--red-bg);}
 .abtn.pub{color:var(--green);border-color:rgba(46,125,50,.25);}
 .abtn.pub:hover{background:var(--green-bg);}
-.abtn.comm{color:var(--crimson);border-color:rgba(92,15,15,.25);}
-.abtn.comm:hover{background:var(--cream);}
-.abtn.comm.on{background:var(--crimson);color:#fff;border-color:var(--crimson);}
-.pf{border:1.5px solid rgba(92,15,15,.12);background:#fff;color:var(--muted);border-radius:100px;padding:7px 16px;font-family:'Tajawal',sans-serif;font-size:13px;font-weight:800;cursor:pointer;transition:.2s;}
-.pf.on{background:var(--crimson);color:#fff;border-color:var(--crimson);}
-.chip.typ{background:#EDE4F5;color:#6B3FA0;font-weight:900;}
-.chip.comm{background:#F3E6E6;color:var(--crimson);font-weight:900;}
 
 .empty{text-align:center;padding:60px 20px;color:var(--muted);}
 .empty-icon{font-size:44px;margin-bottom:12px;}
@@ -275,7 +268,7 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
   <div class="header">
     <div>
       <div class="header-logo-text">إدارة الدورات</div>
-      <div class="header-logo-sub">أكاديمية مسار · v13</div>
+      <div class="header-logo-sub">أكاديمية مسار · v12</div>
     </div>
     <div class="header-actions">
       <button class="hbtn" onclick="loadCourses()">تحديث</button>
@@ -291,6 +284,7 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
       <button class="tab"    id="tabT" onclick="switchTab('t')">📅 اليوم وباجر</button>
       <button class="tab on" id="tabC" onclick="switchTab('c')">📚 الدورات</button>
       <button class="tab"    id="tabP" onclick="switchTab('p')">📦 الباقات</button>
+      <button class="tab"    id="tabD" onclick="switchTab('d')">🏷️ أكواد الخصم</button>
     </div>
 
     <!-- ===== تبويب اليوم وباجر ===== -->
@@ -338,20 +332,112 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
         <div class="stat-card"><div class="stat-n" id="pCrs" style="color:var(--blue);">٠</div><div class="stat-l">دورات داخل الباقات</div></div>
       </div>
 
-      <div class="pkg-filters" id="pkgFilters" style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
-        <button class="pf on" data-pf="all" onclick="setPkgFilter(this,'all')">الكل</button>
-        <button class="pf" data-pf="باقة" onclick="setPkgFilter(this,'باقة')">📦 الباقات</button>
-        <button class="pf" data-pf="عضوية" onclick="setPkgFilter(this,'عضوية')">🎫 العضويات</button>
-      </div>
       <div class="toolbar">
-        <input type="text" id="pSearchBox" placeholder="ابحث بالاسم..." oninput="renderPkgs()">
-        <button class="btn-add" onclick="openPkgForm('','باقة')">+ إضافة باقة</button>
-        <button class="btn-add" onclick="openPkgForm('','عضوية')" style="background:#7A1515;">+ إضافة عضوية</button>
+        <input type="text" id="pSearchBox" placeholder="ابحث باسم الباقة..." oninput="renderPkgs()">
+        <button class="btn-add" onclick="openPkgForm()">+ إضافة باقة</button>
       </div>
 
       <div class="list" id="pList"></div>
     </div>
 
+    <!-- ===== تبويب أكواد الخصم ===== -->
+    <div id="paneD" style="display:none;">
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-n" id="dTotal">٠</div><div class="stat-l">إجمالي الأكواد</div></div>
+        <div class="stat-card"><div class="stat-n" id="dOn" style="color:var(--green);">٠</div><div class="stat-l">فعّالة</div></div>
+        <div class="stat-card"><div class="stat-n" id="dUse" style="color:var(--yellow);">٠</div><div class="stat-l">مرات الاستخدام</div></div>
+        <div class="stat-card"><div class="stat-n" id="dExp" style="color:var(--red);">٠</div><div class="stat-l">منتهية</div></div>
+      </div>
+
+      <div class="hint" style="background:var(--cream-2);border-radius:12px;padding:14px 16px;
+           margin-bottom:16px;font-size:12.5px;line-height:1.9;">
+        خصم واحد فقط لكل طلب — لو المتدرب مشترك سنوي، يحصل الأعلى بين خصم اشتراكه والكود.
+        والاستخدامات تُحسب من الطلبات المدفوعة فعلاً، فالسلة المتروكة ما تستهلك الكود.
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="dSearchBox" placeholder="ابحث بالكود..." oninput="renderCoupons()">
+        <button class="btn-add" onclick="openCpForm()">+ إضافة كود</button>
+      </div>
+
+      <div class="list" id="dList"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== MODAL كود الخصم ===== -->
+<div class="overlay" id="cpOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeCpForm()">✕</button>
+    <div class="modal-title" id="cpTitle">إضافة كود خصم</div>
+
+    <input type="hidden" id="cpOld">
+
+    <div class="f" id="w-cpcode">
+      <label><span class="req">*</span> الكود</label>
+      <input type="text" id="cpCode" placeholder="MASAR20"
+             style="text-align:center;letter-spacing:3px;font-weight:900;text-transform:uppercase;">
+      <div class="hint">حروف وأرقام إنجليزية — يتحوّل تلقائياً لحروف كبيرة</div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h">💰 قيمة الخصم</div>
+      <div class="grid2">
+        <div class="f">
+          <label>النوع</label>
+          <select id="cpType" onchange="cpHint()">
+            <option value="نسبة">نسبة مئوية ٪</option>
+            <option value="مبلغ">مبلغ ثابت د.ك</option>
+          </select>
+        </div>
+        <div class="f" id="w-cpval">
+          <label><span class="req">*</span> القيمة</label>
+          <input type="number" id="cpValue" min="0" step="0.5" value="20">
+        </div>
+      </div>
+      <div class="hint" id="cpValHint">النسبة من ١ إلى ١٠٠</div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h">🔒 حدود الاستخدام</div>
+      <div class="grid2">
+        <div class="f">
+          <label>أقل مبلغ للطلب (د.ك)</label>
+          <input type="number" id="cpMin" min="0" step="0.5" value="0">
+        </div>
+        <div class="f">
+          <label>عدد الاستخدامات</label>
+          <input type="number" id="cpMax" min="0" step="1" value="0">
+        </div>
+      </div>
+      <div class="hint">اكتب <b>٠</b> في أي خانة لو ما تبي حد</div>
+
+      <div class="f" style="margin-top:14px;">
+        <label>تاريخ الانتهاء</label>
+        <input type="date" id="cpExp">
+        <div class="hint">يظل صالح طول يوم الانتهاء — اتركه فاضي لو بلا انتهاء</div>
+      </div>
+    </div>
+
+    <div class="f">
+      <label>ملاحظات</label>
+      <input type="text" id="cpNotes" placeholder="مثال: حملة معرض التعليم">
+    </div>
+
+    <div class="switch-row">
+      <label for="cpOnce">مرة وحدة لكل رقم تلفون</label>
+      <input type="checkbox" id="cpOnce" checked>
+    </div>
+
+    <div class="switch-row">
+      <label for="cpActive">الكود فعّال الآن</label>
+      <input type="checkbox" id="cpActive" checked>
+    </div>
+
+    <button class="modal-submit" id="cpBtn" onclick="saveCp()">
+      <span id="cpTxt">حفظ الكود</span><div class="spin" id="cpSpin"></div>
+    </button>
   </div>
 </div>
 
@@ -372,16 +458,8 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
     <input type="hidden" id="pRow">
 
     <div class="f" id="w-pname">
-      <label><span class="req">*</span> الاسم</label>
-      <input type="text" id="pName" placeholder="مثال: باقة فن الإدارة / عضوية تمكين الذهبية">
-    </div>
-
-    <div class="f">
-      <label>النوع</label>
-      <select id="pType" onchange="onTypeChange()" style="width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-size:14px;background:var(--cream);">
-        <option value="باقة">📦 باقة دورات</option>
-        <option value="عضوية">🎫 عضوية</option>
-      </select>
+      <label><span class="req">*</span> اسم الباقة</label>
+      <input type="text" id="pName" placeholder="مثال: باقة فن الإدارة وتمكين القيادي">
     </div>
 
     <div class="f">
@@ -389,7 +467,7 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
       <textarea id="pDesc" placeholder="نبذة تظهر للجمهور — شنو يستفيد المتدرب من الباقة"></textarea>
     </div>
 
-    <div class="sec" id="pCoursesSec">
+    <div class="sec">
       <div class="sec-h">📚 دورات الباقة</div>
       <div id="pCourseList" style="max-height:250px;overflow-y:auto;"></div>
       <div class="hint" id="pPickHint">لم يتم اختيار أي دورة</div>
@@ -629,12 +707,206 @@ let GAP = 'all';
 
 /* ============ TABS ============ */
 function switchTab(t){
-  ['t','c','p'].forEach(function(k){
+  ['t','c','p','d'].forEach(function(k){
     const K = k.toUpperCase();
     document.getElementById('tab' + K).className = 'tab' + (k === t ? ' on' : '');
     document.getElementById('pane' + K).style.display = (k === t) ? 'block' : 'none';
   });
   if(t === 't' && !TODAY_LOADED) loadToday();
+  if(t === 'd' && !CP_LOADED) loadCoupons();
+}
+
+/* ============ أكواد الخصم ============ */
+let COUPONS = [], CP_LOADED = false;
+
+async function loadCoupons(){
+  const box = document.getElementById('dList');
+  box.innerHTML = '<div class="loading">جاري التحميل...</div>';
+  try{
+    const r = await fetch(SCRIPT_URL + '?action=getCoupons&pass=' + encodeURIComponent(PASS) +
+                          '&_=' + Date.now());
+    const d = await r.json();
+    if(!d.ok) throw new Error(d.error || 'تعذّر التحميل');
+    COUPONS = d.coupons || [];
+    CP_LOADED = true;
+    renderCoupons();
+  }catch(e){
+    box.innerHTML = '<div class="empty"><div class="empty-icon">⚠️</div>' +
+      '<div class="empty-title">تعذّر تحميل الأكواد</div>' +
+      '<div class="hint">' + esc(e.message) + ' — إذا ما عندك ورقة «الكوبونات» شغّل setupColumns بالسكربت</div></div>';
+  }
+}
+
+function cpExpired(c){
+  if(!c.expiry) return false;
+  const p = String(c.expiry).split('-');
+  if(p.length !== 3) return false;
+  const end = new Date(+p[2], +p[1] - 1, +p[0], 23, 59, 59);
+  return new Date() > end;
+}
+
+function renderCoupons(){
+  const q   = (document.getElementById('dSearchBox').value || '').trim().toUpperCase();
+  const box = document.getElementById('dList');
+  const arr = COUPONS.filter(function(c){ return !q || c.code.indexOf(q) > -1; });
+
+  document.getElementById('dTotal').textContent = ar(COUPONS.length);
+  document.getElementById('dOn').textContent    = ar(COUPONS.filter(function(c){ return c.active && !cpExpired(c); }).length);
+  document.getElementById('dUse').textContent   = ar(COUPONS.reduce(function(a,c){ return a + (c.used||0); }, 0));
+  document.getElementById('dExp').textContent   = ar(COUPONS.filter(cpExpired).length);
+
+  if(arr.length === 0){
+    box.innerHTML = '<div class="empty"><div class="empty-icon">🏷️</div>' +
+      '<div class="empty-title">' + (q ? 'ما في كود بهذا الاسم' : 'ما في أكواد خصم بعد') + '</div>' +
+      '<div class="hint">اضغط «إضافة كود» وسوِّ أول كود لحملتك</div></div>';
+    return;
+  }
+
+  box.innerHTML = arr.map(function(c){
+    const dead  = cpExpired(c);
+    const off   = !c.active || dead;
+    const full  = c.maxUses > 0 && c.used >= c.maxUses;
+    const val   = (c.type === 'نسبة') ? (ar(c.value) + '٪') : (ar(c.value) + ' د.ك');
+
+    const chips = [];
+    chips.push('<span class="chip">' + val + ' خصم</span>');
+    if(c.minOrder > 0)     chips.push('<span class="chip">أقل طلب ' + ar(c.minOrder) + ' د.ك</span>');
+    if(c.maxUses > 0)      chips.push('<span class="chip">' + ar(c.used) + ' / ' + ar(c.maxUses) + ' استخدام</span>');
+    else                   chips.push('<span class="chip">' + ar(c.used) + ' استخدام</span>');
+    if(c.oncePerPhone)     chips.push('<span class="chip">مرة لكل رقم</span>');
+    if(c.expiry)           chips.push('<span class="chip">' + (dead ? 'انتهى ' : 'حتى ') + c.expiry + '</span>');
+
+    let state = '<span class="chip" style="background:rgba(46,125,50,.12);color:var(--green);">فعّال</span>';
+    if(dead)       state = '<span class="chip" style="background:rgba(198,40,40,.12);color:var(--red);">منتهي</span>';
+    else if(full)  state = '<span class="chip" style="background:rgba(198,40,40,.12);color:var(--red);">استُهلك</span>';
+    else if(!c.active) state = '<span class="chip" style="background:rgba(0,0,0,.07);color:var(--muted);">موقوف</span>';
+
+    return '<div class="ccard"' + (off ? ' style="opacity:.6;"' : '') + '>' +
+      '<div class="ccard-top">' +
+        '<div><div class="ccard-name" style="letter-spacing:2px;">' + esc(c.code) + '</div>' +
+          '<div class="ccard-meta">' + state + chips.join('') + '</div>' +
+          (c.notes ? '<div class="ccard-desc">' + esc(c.notes) + '</div>' : '') +
+        '</div>' +
+        '<div class="ccard-actions">' +
+          '<button class="abtn" onclick="openCpForm(\'' + esc(c.code) + '\')">تعديل</button>' +
+          '<button class="abtn" onclick="toggleCp(\'' + esc(c.code) + '\')">' +
+            (c.active ? 'إيقاف' : 'تفعيل') + '</button>' +
+          '<button class="abtn" onclick="delCp(\'' + esc(c.code) + '\')">حذف</button>' +
+        '</div>' +
+      '</div></div>';
+  }).join('');
+}
+
+function cpHint(){
+  const t = document.getElementById('cpType').value;
+  document.getElementById('cpValHint').textContent =
+    (t === 'نسبة') ? 'النسبة من ١ إلى ١٠٠' : 'المبلغ بالدينار — ما يتجاوز قيمة الطلب';
+}
+
+function openCpForm(code){
+  const c = code ? COUPONS.find(function(x){ return x.code === code; }) : null;
+
+  document.getElementById('cpTitle').textContent = c ? ('تعديل الكود ' + c.code) : 'إضافة كود خصم';
+  document.getElementById('cpOld').value    = c ? c.code : '';
+  document.getElementById('cpCode').value   = c ? c.code : '';
+  document.getElementById('cpType').value   = c ? c.type : 'نسبة';
+  document.getElementById('cpValue').value  = c ? c.value : 20;
+  document.getElementById('cpMin').value    = c ? c.minOrder : 0;
+  document.getElementById('cpMax').value    = c ? c.maxUses : 0;
+  document.getElementById('cpNotes').value  = c ? c.notes : '';
+  document.getElementById('cpOnce').checked   = c ? c.oncePerPhone : true;
+  document.getElementById('cpActive').checked = c ? c.active : true;
+
+  /* التاريخ في الشيت يوم-شهر-سنة، وخانة التاريخ تبي سنة-شهر-يوم */
+  let iso = '';
+  if(c && c.expiry){
+    const p = String(c.expiry).split('-');
+    if(p.length === 3) iso = p[2] + '-' + ('0'+p[1]).slice(-2) + '-' + ('0'+p[0]).slice(-2);
+  }
+  document.getElementById('cpExp').value = iso;
+
+  cpHint();
+  document.getElementById('cpOverlay').classList.add('on');
+}
+
+function closeCpForm(){ document.getElementById('cpOverlay').classList.remove('on'); }
+
+async function saveCp(){
+  const code = (document.getElementById('cpCode').value || '')
+                 .trim().toUpperCase().replace(/\s+/g,'');
+  const val  = Number(document.getElementById('cpValue').value || 0);
+  const type = document.getElementById('cpType').value;
+
+  if(code.length < 3){ toast('الكود قصير — ٣ أحرف على الأقل', true); return; }
+  if(!(val > 0)){ toast('اكتب قيمة الخصم', true); return; }
+  if(type === 'نسبة' && val > 100){ toast('النسبة لا تتجاوز ١٠٠٪', true); return; }
+
+  const iso = document.getElementById('cpExp').value;
+  let expiry = '';
+  if(iso){ const p = iso.split('-'); expiry = (+p[2]) + '-' + (+p[1]) + '-' + p[0]; }
+
+  const btn = document.getElementById('cpBtn');
+  btn.disabled = true;
+  document.getElementById('cpTxt').style.display = 'none';
+  document.getElementById('cpSpin').style.display = 'block';
+
+  const old = document.getElementById('cpOld').value;
+  let d = null;
+  try{
+    /* غيّر الكود نفسه؟ نحذف القديم بعد نجاح الجديد */
+    const r = await fetch(SCRIPT_URL, { method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({ type:'saveCoupon', pass:PASS, code:code, ctype:type,
+        value:val,
+        minOrder:Number(document.getElementById('cpMin').value || 0),
+        maxUses:Number(document.getElementById('cpMax').value || 0),
+        oncePerPhone:document.getElementById('cpOnce').checked,
+        active:document.getElementById('cpActive').checked,
+        expiry:expiry,
+        notes:document.getElementById('cpNotes').value || '' }) });
+    d = await r.json();
+
+    if(d && d.ok && old && old !== code){
+      await fetch(SCRIPT_URL, { method:'POST',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body: JSON.stringify({ type:'deleteCoupon', pass:PASS, code:old }) });
+    }
+  }catch(e){}
+
+  btn.disabled = false;
+  document.getElementById('cpTxt').style.display = 'inline';
+  document.getElementById('cpSpin').style.display = 'none';
+
+  if(d && d.ok){ closeCpForm(); toast(d.message || 'تم الحفظ'); loadCoupons(); }
+  else toast((d && d.error) || 'تعذّر الحفظ', true);
+}
+
+async function toggleCp(code){
+  try{
+    const r = await fetch(SCRIPT_URL, { method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({ type:'toggleCoupon', pass:PASS, code:code }) });
+    const d = await r.json();
+    if(d.ok){ toast(d.active ? 'الكود صار فعّال' : 'أُوقف الكود'); loadCoupons(); }
+    else toast(d.error || 'تعذّر التحديث', true);
+  }catch(e){ toast('تعذّر التحديث', true); }
+}
+
+async function delCp(code){
+  const c = COUPONS.find(function(x){ return x.code === code; });
+  const used = c && c.used > 0;
+  if(!confirm('حذف الكود ' + code + '؟' +
+      (used ? '\n\nتنبيه: هذا الكود مستخدم في ' + c.used + ' طلب مدفوع.' +
+              '\nالطلبات تظل محفوظة، بس ما بتقدر تتبّع الكود بعد الحذف.' : '')))
+    return;
+  try{
+    const r = await fetch(SCRIPT_URL, { method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({ type:'deleteCoupon', pass:PASS, code:code }) });
+    const d = await r.json();
+    if(d.ok){ toast('تم حذف الكود'); loadCoupons(); }
+    else toast(d.error || 'تعذّر الحذف', true);
+  }catch(e){ toast('تعذّر الحذف', true); }
 }
 
 /* ============ المسجلون — السكريبت الرئيسي ============ */
@@ -864,30 +1136,15 @@ function pkgStats(){
   document.getElementById('pCrs').textContent   = ar(crs);
 }
 
-var PKG_FILTER = 'all';
-function setPkgFilter(btn, val){
-  PKG_FILTER = val;
-  var btns = document.querySelectorAll('#pkgFilters .pf');
-  for(var i=0;i<btns.length;i++) btns[i].classList.remove('on');
-  btn.classList.add('on');
-  renderPkgs();
-}
 function renderPkgs(){
   const q    = document.getElementById('pSearchBox').value.trim();
   const list = document.getElementById('pList');
-  var rows = PKGS.filter(function(p){
-    var t = p.type || 'باقة';
-    if(PKG_FILTER === 'باقة' && t !== 'باقة') return false;
-    if(PKG_FILTER === 'عضوية' && t !== 'عضوية') return false;
-    if(q && p.name.indexOf(q) === -1) return false;
-    return true;
-  });
+  const rows = q ? PKGS.filter(function(p){ return p.name.indexOf(q) > -1; }) : PKGS;
 
   if(rows.length === 0){
-    var lbl = PKG_FILTER === 'عضوية' ? 'عضويات' : (PKG_FILTER === 'باقة' ? 'باقات' : 'باقات أو عضويات');
     list.innerHTML = '<div class="empty"><div class="empty-icon">📦</div>' +
-      '<div class="empty-title">لا توجد ' + lbl + '</div>' +
-      '<div>اضغط زر الإضافة بالأعلى</div></div>';
+      '<div class="empty-title">لا توجد باقات</div>' +
+      '<div>اضغط "إضافة باقة" لتجميع عدة دورات بسعر واحد</div></div>';
     return;
   }
 
@@ -919,11 +1176,9 @@ function renderPkgs(){
         '<div style="flex:1;min-width:200px;">' +
           '<div class="ccard-name">' + esc(p.name) + '</div>' +
           '<div class="ccard-meta">' +
-            ((p.type === 'عضوية') ? '<span class="chip typ">🎫 عضوية</span>' : '') +
             '<span class="chip price">' + ar(p.price) + ' د.ك</span>' +
-            ((p.type === 'عضوية') ? '' : '<span class="chip">📚 ' + ar(p.count) + ' دورات</span>') +
+            '<span class="chip">📚 ' + ar(p.count) + ' دورات</span>' +
             certChip +
-            (p.commission ? '<span class="chip comm">💰 بالعمولة</span>' : '') +
             '<span class="chip reg">' + ar(p.registered || 0) + ' مسجل</span>' +
             seatChip +
           '</div>' +
@@ -932,13 +1187,11 @@ function renderPkgs(){
           (p.published ? '● منشورة' : '○ غير منشورة') + '</span>' +
       '</div>' +
       (p.desc ? '<div class="ccard-desc">' + esc(p.desc) + '</div>' : '') +
-      ((p.type === 'عضوية') ? '' : '<div style="margin-top:12px;background:var(--cream);border-radius:12px;padding:11px 14px;">' + inside + '</div>') +
+      '<div style="margin-top:12px;background:var(--cream);border-radius:12px;padding:11px 14px;">' + inside + '</div>' +
       '<div class="ccard-actions">' +
         '<button class="abtn" onclick="openPkgForm(\'' + p.id + '\')">تعديل</button>' +
         '<button class="abtn pub" onclick="togglePkgPub(\'' + p.id + '\')">' +
           (p.published ? 'إيقاف النشر' : 'نشر') + '</button>' +
-        '<button class="abtn comm' + (p.commission ? ' on' : '') + '" onclick="togglePkgComm(\'' + p.id + '\')">' +
-          (p.commission ? '✓ بالعمولة' : '＋ بيع بالعمولة') + '</button>' +
         '<button class="abtn danger" onclick="delPkg(\'' + p.id + '\')">حذف</button>' +
       '</div>' +
     '</div>';
@@ -1011,18 +1264,9 @@ function clearPicked(){
   buildCoursePicker();
 }
 
-function onTypeChange(){
-  var t = document.getElementById('pType').value;
-  var isMem = (t === 'عضوية');
-  document.getElementById('pCoursesSec').style.display = isMem ? 'none' : '';
-  document.getElementById('pkgTitle').textContent =
-    (document.getElementById('pId').value ? 'تعديل ' : 'إضافة ') + (isMem ? 'عضوية' : 'باقة');
-}
-function openPkgForm(id, presetType){
+function openPkgForm(id){
   const p = id ? PKGS.find(function(x){ return x.id === id; }) : null;
-  const typ = p ? (p.type || 'باقة') : (presetType || 'باقة');
-  document.getElementById('pType').value = typ;
-  document.getElementById('pkgTitle').textContent = (p ? 'تعديل ' : 'إضافة ') + (typ === 'عضوية' ? 'عضوية' : 'باقة');
+  document.getElementById('pkgTitle').textContent = p ? 'تعديل الباقة' : 'إضافة باقة جديدة';
   document.getElementById('pId').value      = p ? p.id : '';
   document.getElementById('pRow').value     = p ? p.row : '';
   document.getElementById('pName').value    = p ? p.name : '';
@@ -1039,7 +1283,6 @@ function openPkgForm(id, presetType){
 
   document.getElementById('w-pname').classList.remove('bad');
   document.getElementById('w-pprice').classList.remove('bad');
-  onTypeChange();
   document.getElementById('pkgOverlay').classList.add('on');
 }
 
@@ -1055,9 +1298,8 @@ async function savePkg(){
   let bad = false;
   if(!name){ document.getElementById('w-pname').classList.add('bad'); bad = true; }
   if(!(price > 0)){ document.getElementById('w-pprice').classList.add('bad'); bad = true; }
-  var pType = document.getElementById('pType').value || 'باقة';
-  if(bad){ toast('عبّي الاسم والسعر', true); return; }
-  if(pType !== 'عضوية' && PICKED.length === 0){ toast('اختر دورة وحدة على الأقل', true); return; }
+  if(bad){ toast('عبّي اسم الباقة وسعرها', true); return; }
+  if(PICKED.length === 0){ toast('اختر دورة وحدة على الأقل', true); return; }
 
   const feats = document.getElementById('pFeatures').value
     .split('\n').map(function(x){ return x.trim(); }).filter(function(x){ return x !== ''; });
@@ -1072,8 +1314,7 @@ async function savePkg(){
     desc: document.getElementById('pDesc').value.trim(),
     price: price,
     certFee: Number(document.getElementById('pCertFee').value) || 0,
-    courseIds: (pType === 'عضوية' ? [] : PICKED),
-    ptype: pType,
+    courseIds: PICKED,
     features: feats,
     image: document.getElementById('pImage').value.trim(),
     seats: Number(document.getElementById('pSeats').value) || 0,
@@ -1095,16 +1336,6 @@ async function togglePkgPub(id){
   try{
     const r = await post({ type:'togglePkgPublish', pass:PASS, id:id, row:p.row });
     if(r.ok){ toast(r.published ? 'تم النشر' : 'تم إيقاف النشر'); loadCourses(); }
-    else toast(r.error || 'فشل', true);
-  }catch(e){ toast('تعذّر الاتصال', true); }
-}
-
-async function togglePkgComm(id){
-  const p = PKGS.find(function(x){ return x.id === id; });
-  if(!p) return;
-  try{
-    const r = await post({ type:'togglePkgCommission', pass:PASS, id:id, row:p.row });
-    if(r.ok){ toast(r.commission ? 'أُتيحت للبيع بالعمولة' : 'أُلغيت من البيع بالعمولة'); loadCourses(); }
     else toast(r.error || 'فشل', true);
   }catch(e){ toast('تعذّر الاتصال', true); }
 }

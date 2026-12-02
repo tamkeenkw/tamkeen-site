@@ -4,6 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>سلة التسجيل — أكاديمية مسار</title>
+
+<!-- Meta Pixel — Masar Pixel 2012479919334361 -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2012479919334361');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2012479919334361&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel -->
+
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -150,6 +169,29 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
 .side-h{font-size:16px;font-weight:900;margin-bottom:14px;}
 .row{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:var(--muted);padding:6px 0;}
 .row.disc{color:var(--green);font-weight:900;}
+
+/* ===== كود الخصم ===== */
+.cp-row{display:flex;gap:8px;margin-top:12px;}
+.cp-i{flex:1;min-width:0;font-family:inherit;font-size:14px;font-weight:700;padding:11px 14px;
+  border:1.5px solid rgba(92,15,15,.14);border-radius:12px;background:var(--cream);
+  color:var(--text);text-align:center;letter-spacing:1px;}
+.cp-i:focus{outline:none;border-color:var(--crimson);background:#fff;}
+.cp-i::placeholder{letter-spacing:0;font-weight:600;color:var(--muted);}
+.cp-b{font-family:inherit;font-size:14px;font-weight:800;padding:11px 18px;border:none;
+  border-radius:12px;background:var(--crimson);color:#fff;cursor:pointer;transition:.15s;white-space:nowrap;}
+.cp-b:hover{background:var(--crimson-2);}
+.cp-b:disabled{opacity:.6;cursor:default;}
+.cp-msg{font-size:12.5px;font-weight:700;margin-top:7px;text-align:center;min-height:16px;}
+.cp-msg.bad{color:var(--red);}
+.cp-msg.good{color:var(--green);}
+.cp-on{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;
+  padding:11px 14px;border-radius:12px;background:rgba(46,125,50,.08);
+  border:1.5px dashed rgba(46,125,50,.4);}
+.cp-on b{font-size:14px;font-weight:900;color:var(--green);letter-spacing:1px;}
+.cp-lbl{font-size:12px;font-weight:700;color:var(--green);opacity:.85;margin-top:2px;}
+.cp-x{font-family:inherit;font-size:12.5px;font-weight:800;padding:6px 12px;border-radius:100px;
+  border:1.5px solid rgba(92,15,15,.14);background:#fff;color:var(--muted);cursor:pointer;}
+.cp-x:hover{border-color:var(--red);color:var(--red);}
 .tot{display:flex;justify-content:space-between;align-items:center;border-top:1.5px solid rgba(92,15,15,.08);margin-top:9px;padding-top:13px;}
 .tot-l{font-size:15px;font-weight:900;}
 .tot-v{font-size:24px;font-weight:900;color:var(--crimson);}
@@ -193,6 +235,26 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
 .res-btn{display:inline-block;background:var(--crimson);color:#fff;border-radius:100px;padding:13px 30px;text-decoration:none;font-size:14px;font-weight:900;margin:5px;}
 .res-btn.alt{background:transparent;color:var(--crimson);border:1.5px solid rgba(92,15,15,.2);}
 .res-btn.wa{background:var(--green);}
+
+/* ===== دعوة قناة واتساب ===== */
+.wach{margin:24px auto 4px;max-width:520px;background:linear-gradient(135deg,#F0FAF1,#E4F6E6);
+  border:1.5px solid rgba(37,211,102,.32);border-radius:18px;padding:22px 22px 24px;text-align:center;
+  position:relative;overflow:hidden;}
+.wach::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 85% 12%,rgba(37,211,102,.14),transparent 58%);}
+.wach-in{position:relative;z-index:1;}
+.wach-ic{width:52px;height:52px;margin:0 auto 12px;border-radius:16px;background:#25D366;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 18px rgba(37,211,102,.34);}
+.wach-ic svg{width:30px;height:30px;fill:#fff;}
+.wach-t{font-size:17px;font-weight:900;color:#145A32;margin-bottom:7px;line-height:1.5;}
+.wach-s{font-size:13.5px;font-weight:600;color:#2E7D32;line-height:1.9;margin-bottom:16px;opacity:.92;}
+.wach-b{display:inline-flex;align-items:center;gap:9px;background:#25D366;color:#fff;
+  border-radius:100px;padding:14px 32px;text-decoration:none;font-size:14.5px;font-weight:900;
+  box-shadow:0 6px 20px rgba(37,211,102,.36);transition:.18s;}
+.wach-b:hover{background:#1EBE5A;transform:translateY(-2px);box-shadow:0 9px 26px rgba(37,211,102,.44);}
+.wach-b svg{width:19px;height:19px;fill:#fff;}
+.wach-n{font-size:11.5px;font-weight:700;color:#2E7D32;opacity:.72;margin-top:11px;}
 .load{text-align:center;padding:70px 20px;color:var(--muted);font-weight:800;}
 .dots span{display:inline-block;width:8px;height:8px;background:var(--crimson);border-radius:50%;margin:0 3px;animation:b 1.2s infinite;}
 .dots span:nth-child(2){animation-delay:.2s} .dots span:nth-child(3){animation-delay:.4s}
@@ -225,8 +287,6 @@ let PICK_OPEN = false, PICK_TAB = 'course', PICK_Q = '';
 
 function readCart(){ try{ return JSON.parse(localStorage.getItem(KEY) || '[]'); }catch(e){ return []; } }
 function writeCart(c){ try{ localStorage.setItem(KEY, JSON.stringify(c)); }catch(e){} }
-/* كود المدرب المُحيل (البيع بالعمولة) — صالح ٣٠ يوم */
-function masarRef(){ try{ var o=JSON.parse(localStorage.getItem('masar_ref')||'null'); if(o && o.code && (Date.now()-o.t) < 30*86400000) return String(o.code); }catch(e){} return ''; }
 
 /* ===== بداية ===== */
 (async function init(){
@@ -253,6 +313,63 @@ function masarRef(){ try{ var o=JSON.parse(localStorage.getItem('masar_ref')||'n
   render();
 })();
 
+/* ═════════ قناة واتساب ═════════
+   تظهر بعد نجاح التسجيل فقط — مو وقت فشل الدفع */
+const WA_CHANNEL = 'https://whatsapp.com/channel/0029VbCKKfkEquiRXvy5xF1Y';
+
+function waCard(line){
+  const icon = '<svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96' +
+    '-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47' +
+    '-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5' +
+    '.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.57-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37' +
+    '-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63' +
+    '.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35z"/>' +
+    '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.05-1.32A10 10 0 1 0 12 2zm0 18.2c-1.56 0-3.1-.42-4.44-1.21' +
+    'l-.32-.19-3 .78.8-2.92-.21-.33A8.2 8.2 0 1 1 12 20.2z"/></svg>';
+
+  return '<div class="wach"><div class="wach-in">' +
+    '<div class="wach-ic">' + icon + '</div>' +
+    '<div class="wach-t">انضم لقناة مسار على واتساب</div>' +
+    '<div class="wach-s">' + (line || 'يوصلك رابط الحضور وتذكير قبل موعد دورتك — وجداول الدورات الجديدة أول بأول') + '</div>' +
+    '<a class="wach-b" href="' + WA_CHANNEL + '" target="_blank" rel="noopener" ' +
+      'onclick="pxCustom(\'JoinWhatsAppChannel\')">' + icon + ' انضم للقناة</a>' +
+    '<div class="wach-n">قناة إعلانات فقط — ما أحد يشوف رقمك، وتقدر تغادرها وقت ما تبي</div>' +
+  '</div></div>';
+}
+
+/* ═════════ بكسل ميتا — أحداث السلة ═════════
+   كل شي داخل try عشان مانع الإعلانات ما يوقف الصفحة */
+function pxTrack(ev, data){
+  try{ if(typeof fbq === 'function') fbq('track', ev, data || {}); }catch(e){}
+}
+
+/* حدث خاص — مو من أحداث ميتا التجارية، عشان لا يختلط بأرقام المبيعات */
+function pxCustom(ev, data){
+  try{ if(typeof fbq === 'function') fbq('trackCustom', ev, data || {}); }catch(e){}
+}
+
+/* الشراء يُرسل مرة وحدة لكل طلب — ولو حدّث الصفحة ما يتكرر.
+   المبلغ يجي من تحقق السيرفر، مو من المتصفح. */
+function pxPurchase(order, total){
+  try{
+    const key = 'masar_px_' + order;
+    if(localStorage.getItem(key)) return;      /* أُرسل من قبل */
+    localStorage.setItem(key, '1');
+
+    if(Number(total) > 0){
+      pxTrack('Purchase', { value:Number(total), currency:'KWD',
+                            content_type:'product', order_id:order });
+    } else {
+      /* تسجيل مجاني — ما يُحسب شراء عشان أرقام العائد تظل صادقة */
+      pxTrack('CompleteRegistration', { value:0, currency:'KWD',
+                                        content_name:'تسجيل مجاني', status:true });
+    }
+  }catch(e){
+    /* لو localStorage محجوب — نرسل الحدث على أي حال، تكرار أهون من ضياع */
+    if(Number(total) > 0) pxTrack('Purchase', { value:Number(total), currency:'KWD', order_id:order });
+  }
+}
+
 /* ===== التحقق من الدفع ===== */
 async function verify(order, tapId){
   document.getElementById('loading').innerHTML =
@@ -273,12 +390,14 @@ async function verify(order, tapId){
 
   if(d && d.ok && d.paid){
     writeCart([]);
+    pxPurchase(order, Number(d.total || 0));
     v.innerHTML = '<div class="res"><div class="res-i">✅</div>' +
       '<div class="res-t">تم الدفع بنجاح</div>' +
       '<div class="res-s">سجّلناك في اختياراتك — بيوصلك إيميل بالتفاصيل ورابط الحضور قبل موعد كل دورة.</div>' +
       '<div class="res-o">رقم الطلب: ' + esc(order) + '</div><div>' +
       '<a class="res-btn" href="/masar">تصفح دورات ثانية</a>' +
-      '<a class="res-btn alt" href="/masar-profile">ملفي التدريبي</a></div></div>';
+      '<a class="res-btn alt" href="/masar-profile">ملفي التدريبي</a></div></div>' +
+      waCard();
     return;
   }
 
@@ -416,6 +535,7 @@ function render(){
     '<div class="side">' +
       '<div class="side-h">ملخص الطلب</div>' +
       '<div id="sumBox"></div>' +
+      '<div id="cpBox"></div>' +
       '<div id="bnplBox"></div>' +
       '<div style="height:14px;"></div>' +
       '<div class="f" id="w-p"><label>رقم الواتساب *</label>' +
@@ -553,13 +673,19 @@ function paintSummary(c){
   const b = document.getElementById('sumBox');
   if(!b) return;
 
+  const cut   = couponCut(c);
+  const after = r3(Math.max(0, c.total - cut));
+
   b.innerHTML =
     '<div class="row"><span>عدد العناصر</span><span>' + ar(CART.length) + '</span></div>' +
     (c.saved > 0 ? '<div class="row disc"><span>وفّرت</span><span>' + ar(c.saved) + ' د.ك</span></div>' : '') +
+    (cut > 0 ? '<div class="row disc"><span>كود ' + esc(COUPON.code) + '</span><span>− ' +
+                 ar(cut) + ' د.ك</span></div>' : '') +
     '<div class="tot"><span class="tot-l">المجموع</span><span class="tot-v">' +
-      (c.total === 0 ? 'مجاني' : ar(c.total) + ' د.ك') + '</span></div>';
+      (after === 0 ? 'مجاني' : ar(after) + ' د.ك') + '</span></div>';
 
-  paintBnpl(c);
+  paintCoupon(c);
+  paintBnpl({ total:after, undecided:c.undecided });
 
   const t   = document.getElementById('payTxt');
   const btn = document.getElementById('payBtn');
@@ -569,12 +695,94 @@ function paintSummary(c){
     if(btn){ btn.disabled = true; btn.classList.add('locked'); }
   }else{
     if(t){
-      if(c.total === 0) t.textContent = 'أكمل التسجيل مجاناً';
+      if(after === 0) t.textContent = 'أكمل التسجيل مجاناً';
       else if(PAYMODE === 'split') t.textContent = 'أرسل طلب التقسيط';
-      else t.textContent = 'ادفع ' + ar(c.total) + ' د.ك';
+      else t.textContent = 'ادفع ' + ar(after) + ' د.ك';
     }
     if(btn){ btn.disabled = false; btn.classList.remove('locked'); }
   }
+}
+
+/* ═════════ كود الخصم ═════════
+   ما يظهر هنا معاينة فقط — السيرفر يعيد الحساب وقت الدفع،
+   فتعديل الصفحة من المتصفح ما يغيّر المبلغ المحصّل. */
+let COUPON = { code:'', cut:0, label:'', base:0 };
+
+/* المبلغ الخاضع للخصم = المجموع ناقص الاشتراك */
+function discountBase(c){
+  let sub = 0;
+  (c.lines || []).forEach(function(L){
+    if(L.o && L.o.kind === 'subscription') sub += Number(L.amt || 0);
+  });
+  return r3(Math.max(0, c.total - sub));
+}
+
+function couponCut(c){
+  if(!COUPON.code) return 0;
+  const b = discountBase(c);
+  /* السلة تغيّرت بعد تطبيق الكود — نعيد الحساب على الأساس الجديد */
+  if(Math.abs(b - COUPON.base) > 0.001) return r3(Math.min(COUPON.cut, b));
+  return r3(Math.min(COUPON.cut, b));
+}
+
+function paintCoupon(c){
+  const box = document.getElementById('cpBox');
+  if(!box) return;
+
+  if(COUPON.code){
+    box.innerHTML =
+      '<div class="cp-on"><div><b>' + esc(COUPON.code) + '</b>' +
+      '<div class="cp-lbl">' + esc(COUPON.label) + '</div></div>' +
+      '<button class="cp-x" onclick="clearCoupon()">إزالة</button></div>';
+    return;
+  }
+
+  box.innerHTML =
+    '<div class="cp-row">' +
+      '<input id="cpIn" class="cp-i" placeholder="كود الخصم" autocomplete="off" ' +
+        'onkeydown="if(event.key===\'Enter\'){event.preventDefault();applyCoupon();}">' +
+      '<button class="cp-b" id="cpBtn" onclick="applyCoupon()">تطبيق</button>' +
+    '</div><div id="cpMsg" class="cp-msg"></div>';
+}
+
+function cpSay(msg, bad){
+  const m = document.getElementById('cpMsg');
+  if(m){ m.textContent = msg; m.className = 'cp-msg' + (bad ? ' bad' : ' good'); }
+}
+
+async function applyCoupon(){
+  const el = document.getElementById('cpIn');
+  if(!el) return;
+  const code = el.value.trim().toUpperCase().replace(/\s+/g, '');
+  if(code.length < 3){ cpSay('اكتب كود الخصم', true); return; }
+
+  const c     = calc();
+  const base  = discountBase(c);
+  const phone = (document.getElementById('iPhone').value || '').replace(/\D/g, '');
+
+  const btn = document.getElementById('cpBtn');
+  if(btn){ btn.disabled = true; btn.textContent = '...'; }
+
+  let d = null;
+  try{
+    const r = await fetch(API + '?action=checkCoupon&code=' + encodeURIComponent(code) +
+                          '&phone=' + encodeURIComponent(phone) +
+                          '&base='  + encodeURIComponent(base) + '&_=' + Date.now());
+    d = await r.json();
+  }catch(e){}
+
+  if(btn){ btn.disabled = false; btn.textContent = 'تطبيق'; }
+
+  if(!d){ cpSay('تعذّر التحقق — حاول مرة ثانية', true); return; }
+  if(!d.ok){ cpSay(d.error || 'كود غير صحيح', true); return; }
+
+  COUPON = { code:d.code, cut:Number(d.cut || 0), label:d.label || '', base:base };
+  render();
+}
+
+function clearCoupon(){
+  COUPON = { code:'', cut:0, label:'', base:0 };
+  render();
 }
 
 /* اختيار إجباري — لا افتراضي صامت */
@@ -809,12 +1017,21 @@ async function checkout(){
   document.getElementById('payTxt').style.display = 'none';
   document.getElementById('paySp').style.display = 'block';
 
+  /* بكسل: بدأ الدفع — بالمبلغ المعروض له */
+  pxTrack('InitiateCheckout', {
+    value:     Number(r3(Math.max(0, chk.total - couponCut(chk))) || 0),
+    currency:  'KWD',
+    num_items: CART.length,
+    contents:  CART.map(function(it){ return { id:it.id, quantity:1 }; })
+  });
+
   let d = null;
   try{
     const r = await fetch(API, {
       method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify({ type:'createOrder', name:name, phone:phone, email:email, ref:masarRef(),
+      body: JSON.stringify({ type:'createOrder', name:name, phone:phone, email:email,
         installments: (PAYMODE === 'split'),
+        coupon: COUPON.code || '',
         items: CART.map(function(it){
           return { kind:it.kind, id:it.id, cert:(it.cert === true), extras:(it.extras || []) };
         }) })
@@ -824,6 +1041,9 @@ async function checkout(){
 
   if(d && d.ok && d.installment){
     writeCart([]);
+    /* طلب تقسيط = عميل محتمل، مو شراء — الفلوس ما وصلت بعد */
+    pxTrack('Lead', { value:Number(d.total || 0), currency:'KWD',
+                      content_name:'طلب تقسيط ٤ دفعات' });
     document.getElementById('cartView').innerHTML =
       '<div class="res"><div class="res-i">💳</div>' +
       '<div class="res-t">سجّلنا طلب التقسيط</div>' +
@@ -833,8 +1053,21 @@ async function checkout(){
       '<div class="res-o">رقم الطلب: ' + esc(d.order) + '</div>' +
       '<a class="res-btn wa" target="_blank" href="https://wa.me/96597999768?text=' +
         encodeURIComponent('السلام عليكم، أبي أكمل تقسيط الطلب ' + d.order) + '">تواصل واتساب الآن</a>' +
-      '<div><a class="res-btn alt" href="/masar">تصفح دورات ثانية</a></div></div>';
+      '<div><a class="res-btn alt" href="/masar">تصفح دورات ثانية</a></div></div>' +
+      waCard('تابع جداول الدورات الجديدة وكل إعلانات مسار أول بأول');
     window.scrollTo({ top:0, behavior:'smooth' });
+    return;
+  }
+
+  /* السيرفر أعاد الحساب — لو الكود ما انطبق نوقف ونخبره،
+     بدل ما يشوف مبلغ ويتفاجأ بمبلغ أكبر في بوابة الدفع */
+  if(d && d.ok && COUPON.code && !d.coupon){
+    document.getElementById('payBtn').disabled = false;
+    document.getElementById('payTxt').style.display = 'inline';
+    document.getElementById('paySp').style.display = 'none';
+    clearCoupon();
+    alert('كود الخصم ما انطبق\n\n' + (d.couponNote || 'الكود غير صالح لهذا الطلب') +
+          '\n\nالمبلغ المطلوب: ' + d.total + ' د.ك — راجعه وأكمل إذا تبي.');
     return;
   }
 
