@@ -143,6 +143,37 @@ tr.paid td{background:var(--green-bg)}
 .who-role{font-size:10.5px;font-weight:700;opacity:.6;margin-top:1px}
 .out{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;font-family:'Cairo',sans-serif;font-size:12px;font-weight:800;padding:7px 14px;border-radius:100px;cursor:pointer}
 
+/* ── وحدة المتابعة: ملكية + استفسارات ── */
+.t-mine{background:var(--green-bg);color:var(--green)}
+.t-lock{background:#ECEFF1;color:#455A64}
+.t-pool{background:#FFF8E8;color:#8A5A00}
+.t-dept{background:#F3E5E5;color:var(--crimson)}
+.t-kind{background:#E3F2FD;color:#1565C0}
+.wa{border:none;font-family:'Cairo',sans-serif;cursor:pointer}
+.wa:disabled{opacity:.5}
+.wa.ghost{background:#ECEFF1;color:#455A64}
+.claim{background:var(--gold);color:var(--crimson2);border:none;border-radius:10px;padding:7px 13px;font-family:'Cairo',sans-serif;font-size:12.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.fgrid label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:900;color:var(--crimson)}
+.fgrid label.full{grid-column:1/-1}
+.fin{background:var(--cream);border:1.5px solid var(--border);border-radius:12px;padding:11px 13px;font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;color:var(--text);outline:none;width:100%}
+.fin:focus{border-color:var(--gold);background:#fff}
+textarea.fin{resize:vertical;min-height:44px;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+.chip{background:var(--cream);border:1.5px solid var(--border);border-radius:100px;padding:8px 15px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:800;color:var(--text);cursor:pointer}
+.chip.on{background:var(--crimson);border-color:var(--crimson);color:#fff}
+.look{margin:14px 0 4px;border-radius:12px;padding:12px 14px;font-size:13px;font-weight:700;line-height:1.9;display:none}
+.look.on{display:block}
+.look.lock{background:#ECEFF1;border:1.5px solid #CFD8DC;color:#37474F}
+.look.info{background:#FFF8E8;border:1.5px solid #F0DFB8;color:#6B4A00}
+.look.new{background:var(--green-bg);border:1.5px solid rgba(46,125,50,.25);color:var(--green)}
+.look ul{margin:4px 18px 0 0}
+.form-foot{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.date-in{background:var(--cream);border:1.5px solid var(--border);border-radius:10px;padding:7px 9px;font-family:'Cairo',sans-serif;font-size:12.5px;font-weight:800;outline:none}
+.date-in.due{background:var(--red-bg);border-color:rgba(198,40,40,.35);color:var(--red)}
+.hist{font-size:11.5px;font-weight:600;color:var(--muted);white-space:pre-line;max-height:70px;overflow:auto;margin-top:5px;line-height:1.7}
+.chk{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--muted);cursor:pointer}
+
 @media(max-width:600px){
   .course-grid{grid-template-columns:1fr}
   .main{padding:14px 10px 40px}
@@ -185,6 +216,7 @@ tr.paid td{background:var(--green-bg)}
 
   <div class="mtabs">
     <button class="mtab on" data-v="courses" onclick="goTab('courses')">حسب الدورة</button>
+    <button class="mtab" data-v="inq" onclick="goTab('inq')">الاستفسارات</button>
     <button class="mtab" data-v="all" onclick="goTab('all')">كل العملاء</button>
     <button class="mtab" data-v="sort" onclick="goTab('sort')">فرز العملاء</button>
   </div>
@@ -235,6 +267,58 @@ tr.paid td{background:var(--green-bg)}
   </div>
 
   </div><!-- /view-courses -->
+
+  <div class="view" id="view-inq">
+    <div class="wip">
+      <b>الاستفسارات:</b> أي أحد يكلمنا (واتساب، انستقرام، اتصال، حضوري) — سجّله هنا: <b>الرقم ← القسم ← نوع الاستفسار</b>. أول ما تكتب الرقم يطلع لك إذا العميل سبق واستفسر ومنو مسؤوله.<br>
+      لو تركت <b>«يتابعه»</b> فاضي يروح لـ<b>وحدة المتابعة</b> وأول موظف يضغط <b>«استلم»</b> يصير مسؤوله.
+      العميل يبقى <b>محجوز لموظفه ٧ أيام من آخر تواصل</b> (واللي اشترى ٣٠ يوم) — ما أحد غيره يقدر يكلمه، عشان ما يصير تصادم.
+    </div>
+
+    <div class="card">
+      <div class="card-title">تسجيل استفسار جديد</div>
+      <div class="fgrid">
+        <label>رقم الواتساب *<input class="fin" id="iPhone" inputmode="tel" dir="ltr" placeholder="9xxxxxxx" onblur="lookupPhone()" oninput="lookupSoon()"></label>
+        <label>الاسم<input class="fin" id="iName" placeholder="اسم العميل"></label>
+        <label>القسم *<select class="fin" id="iDept" onchange="fillKinds()"></select></label>
+        <label>المصدر<select class="fin" id="iSrc">
+          <option>واتساب</option><option>انستقرام</option><option>اتصال</option><option>حضوري</option><option>إحالة من عميل</option><option>أخرى</option>
+        </select></label>
+        <label class="full">نوع الاستفسار *<div class="chips" id="iKinds"></div></label>
+        <label>التفاصيل<input class="fin" id="iDetail" placeholder="اسم الدورة / المادة والصف / …"></label>
+        <label>يتابعه<input class="fin" id="iOwner" list="staffList" placeholder="فاضي = وحدة المتابعة تستلمه"></label>
+        <label>موعد المتابعة<input class="fin" type="date" id="iNext"></label>
+        <label class="full">ملاحظة<textarea class="fin" id="iNote" rows="1" placeholder="شنو بالضبط يبي؟ الميزانية؟ متى يناسبه؟"></textarea></label>
+      </div>
+      <datalist id="staffList"></datalist>
+      <div class="look" id="iLook"></div>
+      <div class="form-foot">
+        <button class="gobtn" id="iBtn" onclick="addInq()">حفظ الاستفسار</button>
+        <button class="chip" onclick="document.getElementById('iOwner').value=CUR.name">أنا أتابعه</button>
+      </div>
+    </div>
+
+    <div class="stats-row" id="inqStats"></div>
+
+    <div class="filters">
+      <select class="fsel" id="qOwner" onchange="renderInq()">
+        <option value="">كل المسؤولين</option>
+        <option value="me">عملائي</option>
+        <option value="pool">بدون مسؤول (للاستلام)</option>
+        <option value="due">مواعيد اليوم والمتأخرة</option>
+      </select>
+      <select class="fsel" id="qDept" onchange="renderInq()"><option value="">كل الأقسام</option></select>
+      <select class="fsel" id="qKind" onchange="renderInq()"><option value="">كل الأنواع</option></select>
+      <select class="fsel" id="qStatus" onchange="renderInq()"><option value="">كل الحالات</option><option value="open">المفتوحة فقط</option></select>
+      <input class="fsearch" id="qQ" placeholder="بحث باسم أو رقم أو تفاصيل…" oninput="renderInq()">
+      <button class="csvbtn" onclick="downloadInqCSV()">CSV</button>
+      <button class="chip" onclick="loadInq(true)">تحديث</button>
+    </div>
+
+    <div class="card" style="padding:0;overflow:hidden">
+      <div id="inqBox"><div class="loading">جاري التحميل…</div></div>
+    </div>
+  </div><!-- /view-inq -->
 
   <div class="view" id="view-all">
     <div class="wip">
@@ -448,6 +532,7 @@ function payCls(v){
 }
 
 function renderStudents(list){
+  const c0 = CURRENT || {};
   const paid = list.filter(s=>payState(s.payment)==='paid').length;
   document.getElementById('stCount').textContent = toA(list.length)+' مسجّل — '+toA(paid)+' دفعوا، '+toA(list.length-paid)+' باقين';
 
@@ -459,7 +544,7 @@ function renderStudents(list){
 
     return '<tr id="r-'+s.row+'" class="'+(isPaid?'paid':'')+'">'
       + '<td class="row-num">'+toA(i+1)+'</td>'
-      + '<td class="nm">'+esc(s.name||'—')+'</td>'
+      + '<td><div class="nm">'+esc(s.name||'—')+'</div>'+ownTag(s.phone)+'</td>'
       + '<td class="ph">'+esc(s.phone||'—')+'</td>'
       + '<td><select class="cell-sel '+certCls(cert)+'" onchange="save('+s.row+',\'cert\',this)">'
       +   opt(['نعم','لا'], cert.indexOf('نعم')!==-1?'نعم':'لا')
@@ -469,7 +554,7 @@ function renderStudents(list){
       + '</select></td>'
       + '<td>'+lastCell(s)+'</td>'
       + '<td><textarea class="note-in" rows="1" placeholder="اكتب ملاحظتك…" data-row="'+s.row+'" data-phone="'+esc(s.phone)+'" data-old="'+esc(s.note||'')+'" onchange="saveNote(this)">'+esc(s.note||'')+'</textarea></td>'
-      + '<td>'+(isPaid?'':'<a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+waNum(s.phone)+'?text='+encodeURIComponent(msg)+'">واتساب</a>')+'</td>'
+      + '<td>'+(isPaid?'':waBtn(s.phone,s.name,msg,'مسار','متابعة شهادة — '+(c0.name||'')))+'</td>'
       + '</tr>';
   }).join('');
 
@@ -549,6 +634,7 @@ function goTab(v){
   document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
   document.getElementById('view-'+v).classList.add('on');
   if(v==='all' && !ALL_LOADED) loadAllClients();
+  if(v==='inq' && !INQ_LOADED) loadInq();
 }
 
 async function loadAllClients(){
@@ -591,7 +677,7 @@ function renderAll(){
       + toA(list.length)+' عميل'+(list.length!==ALL.length?' من '+toA(ALL.length):'')+'</div>'
       + '<div class="table-wrap" style="border:none;border-radius:0">'
       + '<table><thead><tr><th style="width:40px">#</th><th>اسم العميل</th><th>آخر تسجيل</th>'
-      + '<th>اسم الدورة</th><th>حالة الشهادة</th><th>القطاع</th><th></th></tr></thead><tbody>';
+      + '<th>اسم الدورة</th><th>حالة الشهادة</th><th>القطاع</th><th>المسؤول</th><th></th></tr></thead><tbody>';
 
   list.forEach((c,i)=>{
     h+='<tr>'
@@ -604,7 +690,8 @@ function renderAll(){
       + '<td style="font-weight:700;min-width:180px">'+esc(c.lastCourse||'—')+'</td>'
       + '<td>'+certTag(c.certStatus)+'</td>'
       + '<td>'+secTag(c.sector)+'</td>'
-      + '<td><a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+waNum(c.phone)+'">واتساب</a></td>'
+      + '<td>'+(ownTag(c.phone)||'<span class="mini-n">—</span>')+'</td>'
+      + '<td>'+waBtn(c.phone,c.name,'','مسار','تواصل — كل العملاء')+'</td>'
       + '</tr>';
   });
 
@@ -661,8 +748,17 @@ function tierTag(t){
   return '<span class="tag '+(m[t]||'t-lo')+'">'+esc(t)+'</span>';
 }
 
+function sortVisible(){
+  const hide = document.getElementById('hideTaken');
+  if(hide && !hide.checked) return SORTED;
+  return SORTED.filter(c=>!takenByOther(c.phone));
+}
+
 function renderSort(r){
+  r = r || LAST_SORT_R; LAST_SORT_R = r;
   const box=document.getElementById('sortResult');
+  const hideWas = document.getElementById('hideTaken');
+  const hideOn = hideWas ? hideWas.checked : true;
   if(!SORTED.length){
     box.innerHTML='<div class="card"><div class="empty">ما فيه مرشّحين — يمكن الكل مسجّل بالدورة أصلاً ('+toA(r.already)+')</div></div>';
     return;
@@ -678,12 +774,14 @@ function renderSort(r){
   h+='<div class="card" style="padding:0;overflow:hidden">'
     + '<div style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--border)">'
     + '<div style="font-size:13px;font-weight:800;color:var(--muted)">قطاع الدورة: '+secTag(r.sector)+'</div>'
+    + '<label class="chk"><input type="checkbox" id="hideTaken" '+(hideOn?'checked':'')+' onchange="renderSort()"> إخفاء العملاء اللي مع غيري ('+toA(SORTED.filter(c=>takenByOther(c.phone)).length)+')</label>'
     + '<button class="csvbtn" onclick="downloadSortCSV()">تحميل CSV للأرقام</button></div>'
     + '<div class="table-wrap" style="border:none;border-radius:0">'
     + '<table><thead><tr><th style="width:40px">#</th><th>العميل</th><th>الأولوية</th>'
-    + '<th>سبب الترشيح</th><th>آخر دورة</th><th>حالة الشهادة</th><th></th></tr></thead><tbody>';
+    + '<th>سبب الترشيح</th><th>آخر دورة</th><th>حالة الشهادة</th><th>المسؤول</th><th></th></tr></thead><tbody>';
 
-  SORTED.forEach((c,i)=>{
+  const vis = hideOn ? SORTED.filter(c=>!takenByOther(c.phone)) : SORTED;
+  vis.forEach((c,i)=>{
     const msg='السلام عليكم '+(String(c.name||'').split(' ')[0])+'، عندنا دورة «'+SORT_COURSE+'» — حاب أرسل لك التفاصيل؟';
     h+='<tr>'
       + '<td class="row-num">'+toA(i+1)+'</td>'
@@ -692,7 +790,8 @@ function renderSort(r){
       + '<td class="why" style="min-width:170px">'+esc(c.why||'—')+'</td>'
       + '<td style="font-weight:700;min-width:160px">'+esc(c.lastCourse||'—')+'<div class="mini-n">'+esc(c.lastDate||'')+'</div></td>'
       + '<td>'+certTag(c.certStatus)+'</td>'
-      + '<td><a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+waNum(c.phone)+'?text='+encodeURIComponent(msg)+'">واتساب</a></td>'
+      + '<td>'+(ownTag(c.phone)||'<span class="mini-n">—</span>')+'</td>'
+      + '<td>'+waBtn(c.phone,c.name,msg,'مسار','تسويق دورة — '+SORT_COURSE)+'</td>'
       + '</tr>';
   });
 
@@ -700,13 +799,325 @@ function renderSort(r){
 }
 
 function downloadSortCSV(){
-  if(!SORTED.length) return;
-  const rows=[['الاسم','رقم الواتساب','الأولوية','سبب الترشيح','آخر دورة','حالة الشهادة']];
-  SORTED.forEach(c=>rows.push([c.name,'+965'+waNum(c.phone).slice(-8),c.tier,c.why,c.lastCourse,c.certStatus]));
+  const vis = sortVisible();
+  if(!vis.length) return;
+  const rows=[['الاسم','رقم الواتساب','الأولوية','سبب الترشيح','آخر دورة','حالة الشهادة','المسؤول']];
+  vis.forEach(c=>{ const o=ownOf(c.phone); rows.push([c.name,'+965'+waNum(c.phone).slice(-8),c.tier,c.why,c.lastCourse,c.certStatus,o?o.owner:'']); });
   const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
   a.download='مرشحين - '+SORT_COURSE+'.csv';
+  a.click();
+  toast('تم تحميل الملف','ok');
+}
+
+/* ══════════════════════════════════════════
+   وحدة المتابعة: ملكية العملاء + الاستفسارات
+   ══════════════════════════════════════════ */
+const ADMINS = ['عتيق'];          // نفس CRM_ADMINS في SalesCRM.gs
+let IS_ADMIN = false;
+let OWN = {};                     // آخر ٨ أرقام ← {owner,last,lastBy,result,active}
+let STAFF = [];
+let CRM_OK = true;
+let WAQ = [];
+let LAST_SORT_R = null;
+let INQ = [], INQ_LOADED = false, INQ_TODAY = '';
+let INQ_KIND = '';
+
+const DEPTS = {
+  'مسار':               ['اشتراك / عضوية','دورة مجانية','شهادة','باقة الذكاء الاصطناعي','باقة الإدارة','دورة خاصة','أخرى'],
+  'EDUCLOUD — المطلاع': ['حصص / تقوية','تأسيس','مراجعة اختبارات','تسجيل فصل','أخرى'],
+  'المذكرات':           ['شراء مذكرة','توريد مكتبة / حضانة','أخرى'],
+  'تمكين — جهات':       ['تدريب جهة حكومية','تدريب شركة','اعتماد مدرب','أخرى']
+};
+const STATUSES = ['جديد','قيد المتابعة','ما رد','مؤجل','تم البيع / التسجيل','غير مهتم'];
+const CLOSED = ['تم البيع / التسجيل','غير مهتم'];
+
+function p8(s){ const d=digits(s); return d.length>8 ? d.slice(-8) : d; }
+function ownOf(phone){ const o=OWN[p8(phone)]; return (o && o.active && o.owner) ? o : null; }
+function takenByOther(phone){ const o=ownOf(phone); return !!(o && o.owner!==CUR.name); }
+function ownTag(phone){
+  const o=ownOf(phone); if(!o) return '';
+  return o.owner===CUR.name
+    ? '<span class="tag t-mine">عميلك</span>'
+    : '<span class="tag t-lock" title="آخر تواصل '+esc(o.last||'')+'">🔒 مع '+esc(o.owner)+'</span>';
+}
+function fmtDT(s){ const m=String(s||'').match(/(\d{4})-(\d{1,2})-(\d{1,2})(?:\s+(\d{1,2}:\d{2}))?/); return m ? toA(Number(m[3])+'/'+Number(m[2])+(m[4]?' — '+m[4]:'')) : (s||''); }
+
+async function loadOwners(){
+  try{
+    const r = await api({ type:'crmOwners' });
+    if(!r || !r.ok) throw new Error((r&&r.error)||'');
+    OWN = r.owners || {};
+    STAFF = r.staff || [];
+    if(STAFF.indexOf(CUR.name)===-1) STAFF.push(CUR.name);
+    document.getElementById('staffList').innerHTML = STAFF.map(n=>'<option value="'+esc(n)+'">').join('');
+    CRM_OK = true;
+  }catch(e){
+    CRM_OK = false;   // السكربت ما انربط بعد — الصفحة تشتغل عادي بدون أقفال
+  }
+}
+
+/* زر واتساب يحجز العميل لك قبل ما يفتح المحادثة */
+function waBtn(phone,name,msg,dept,act){
+  if(!phone) return '';
+  const o = ownOf(phone);
+  const i = WAQ.push({phone,name,msg,dept,act})-1;
+  if(o && o.owner!==CUR.name){
+    if(!IS_ADMIN) return '<span class="tag t-lock" title="آخر تواصل '+esc(o.last||'')+'">🔒 مع '+esc(o.owner)+'</span>';
+    return '<button class="wa ghost" onclick="claimWA('+i+',this,true)">نقل لي</button>';
+  }
+  return '<button class="wa" onclick="claimWA('+i+',this)">واتساب</button>';
+}
+
+async function claimWA(i,btn,force){
+  const q = WAQ[i];
+  if(force && !confirm('هذا العميل مع '+(ownOf(q.phone)||{}).owner+' — تبي تنقله لك؟')) return;
+  const url = 'https://wa.me/'+waNum(q.phone)+(q.msg?'?text='+encodeURIComponent(q.msg):'');
+  if(!CRM_OK){ window.open(url,'_blank'); return; }
+  const w = window.open('about:blank','_blank');   // نفتح النافذة فوراً عشان المتصفح ما يمنعها
+  btn.disabled = true;
+  try{
+    const r = await api({ type:'crmClaim', phone:q.phone, name:q.name||'', dept:q.dept||'', action:q.act||'تواصل واتساب', force:force?1:0 });
+    if(!r || !r.ok){
+      if(r && r.taken){
+        if(w) w.close();
+        OWN[p8(q.phone)] = { owner:r.owner, last:r.last, lastBy:r.lastBy, active:true };
+        btn.outerHTML = '<span class="tag t-lock">🔒 مع '+esc(r.owner)+'</span>';
+        toast('هذا العميل مع '+r.owner+' — تواصل معه قبل','bad');
+        return;
+      }
+      throw new Error((r&&r.error)||'تعذّر الحجز');
+    }
+    OWN[r.phone] = r.own;
+    if(w) w.location.href = url; else location.href = url;
+    btn.textContent = '✓ عميلك'; btn.className = 'wa';
+    btn.onclick = ()=>window.open(url,'_blank');
+  }catch(e){
+    if(w) w.close();
+    toast('تعذّر: '+e.message,'bad');
+  }
+  btn.disabled = false;
+}
+
+/* ── نموذج الاستفسار ── */
+function initInqForm(){
+  const d = document.getElementById('iDept');
+  d.innerHTML = Object.keys(DEPTS).map(k=>'<option>'+esc(k)+'</option>').join('');
+  document.getElementById('qDept').innerHTML = '<option value="">كل الأقسام</option>'+Object.keys(DEPTS).map(k=>'<option>'+esc(k)+'</option>').join('');
+  const kinds = [...new Set([].concat(...Object.values(DEPTS)))];
+  document.getElementById('qKind').innerHTML = '<option value="">كل الأنواع</option>'+kinds.map(k=>'<option>'+esc(k)+'</option>').join('');
+  document.getElementById('qStatus').innerHTML = '<option value="">كل الحالات</option><option value="open">المفتوحة فقط</option>'+STATUSES.map(s=>'<option>'+esc(s)+'</option>').join('');
+  fillKinds();
+}
+function fillKinds(){
+  const dept = document.getElementById('iDept').value;
+  INQ_KIND = '';
+  document.getElementById('iKinds').innerHTML = (DEPTS[dept]||[]).map(k=>
+    '<button type="button" class="chip" onclick="pickKind(this)">'+esc(k)+'</button>').join('');
+}
+function pickKind(b){
+  document.querySelectorAll('#iKinds .chip').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); INQ_KIND = b.textContent;
+}
+
+let LOOK_T = null, LOOK_LAST = '';
+function lookupSoon(){ clearTimeout(LOOK_T); LOOK_T = setTimeout(lookupPhone, 700); }
+async function lookupPhone(){
+  const ph = p8(document.getElementById('iPhone').value);
+  const box = document.getElementById('iLook');
+  if(ph.length<8){ box.className='look'; LOOK_LAST=''; return; }
+  if(ph===LOOK_LAST || !CRM_OK) return;
+  LOOK_LAST = ph;
+  box.className='look info on'; box.textContent='جاري البحث عن الرقم…';
+  try{
+    const r = await api({ type:'crmLookup', phone:ph });
+    if(!r || !r.ok) throw new Error((r&&r.error)||'');
+    if(ph !== p8(document.getElementById('iPhone').value)) return;
+    let h='', cls='new';
+    const nm = document.getElementById('iName');
+    const known = (r.own && r.own.name) || (r.inquiries[0] && r.inquiries[0].name) || '';
+    if(known && !nm.value) nm.value = known;
+
+    if(r.own && r.own.active){
+      cls = r.own.owner===CUR.name ? 'info' : 'lock';
+      h += (r.own.owner===CUR.name ? '✓ <b>هذا عميلك</b>' : '🔒 <b>هذا العميل مع '+esc(r.own.owner)+'</b> — لا تبيع له، حوّله له')
+         + ' · آخر تواصل '+esc(fmtDT(r.own.last))+(r.own.lastBy?' ('+esc(r.own.lastBy)+')':'')
+         + (r.own.result?' · آخر نتيجة: '+esc(r.own.result):'')+'<br>';
+    }
+    if(r.inquiries.length){
+      if(cls==='new') cls='info';
+      h += '<b>استفسر قبل '+toA(r.inquiries.length)+(r.inquiries.length>=5?'+':'')+' مرة:</b><ul>'
+         + r.inquiries.map(q=>'<li>'+esc(fmtDT(q.date))+' — '+esc(q.dept)+' / '+esc(q.kind)+(q.detail?' ('+esc(q.detail)+')':'')+' — '+esc(q.status)+'</li>').join('')
+         + '</ul>';
+    }
+    const reg = ALL_LOADED ? ALL.find(c=>p8(c.phone)===ph) : null;
+    if(reg){
+      if(cls==='new') cls='info';
+      h += '<b>مسجّل في مسار:</b> '+toA(reg.courses||1)+' دورة — آخرها «'+esc(reg.lastCourse||'')+'» · '+esc(reg.certStatus||'')+'<br>';
+    }
+    if(!h) h = '✦ <b>عميل جديد</b> — أول مرة يتواصل معنا';
+    box.className = 'look '+cls+' on'; box.innerHTML = h;
+  }catch(e){
+    box.className='look'; LOOK_LAST='';
+  }
+}
+
+async function addInq(){
+  if(!CRM_OK){ toast('سكربت الاستفسارات مو منشور بعد','bad'); return; }
+  const g = id=>document.getElementById(id);
+  const phone = p8(g('iPhone').value);
+  if(phone.length<8){ g('iPhone').focus(); toast('اكتب رقم الواتساب صح','bad'); return; }
+  if(!INQ_KIND){ toast('اختر نوع الاستفسار','bad'); return; }
+  const btn = g('iBtn'); btn.disabled=true; btn.textContent='جاري الحفظ…';
+  try{
+    const r = await api({ type:'crmInqAdd', phone, name:g('iName').value.trim(), dept:g('iDept').value, kind:INQ_KIND,
+      detail:g('iDetail').value.trim(), source:g('iSrc').value, owner:g('iOwner').value.trim(),
+      next:g('iNext').value, note:g('iNote').value.trim() });
+    if(!r || !r.ok) throw new Error((r&&r.error)||'تعذّر الحفظ');
+    OWN[r.phone] = r.own;
+    if(r.own.owner && STAFF.indexOf(r.own.owner)===-1) STAFF.push(r.own.owner);
+    toast(r.warn ? r.warn : 'تم تسجيل الاستفسار', r.warn ? 'bad' : 'ok');
+    ['iPhone','iName','iDetail','iOwner','iNext','iNote'].forEach(id=>g(id).value='');
+    document.querySelectorAll('#iKinds .chip').forEach(x=>x.classList.remove('on')); INQ_KIND='';
+    g('iLook').className='look'; LOOK_LAST='';
+    loadInq(true);
+  }catch(e){ toast(e.message,'bad'); }
+  btn.disabled=false; btn.textContent='حفظ الاستفسار';
+}
+
+/* ── قائمة الاستفسارات ── */
+async function loadInq(force){
+  const box = document.getElementById('inqBox');
+  if(!force) box.innerHTML='<div class="loading">جاري التحميل…</div>';
+  try{
+    const r = await api({ type:'crmInqList' });
+    if(!r || !r.ok) throw new Error((r&&r.error)||'تعذّر التحميل');
+    INQ = r.list||[]; INQ_TODAY = r.today||''; INQ_LOADED = true; CRM_OK = true;
+    INQ.forEach(q=>{ if(q.owner) OWN[q.phone] = Object.assign({}, OWN[q.phone]||{}, {owner:q.owner, active:true}); });
+    renderInq();
+  }catch(e){
+    box.innerHTML='<div class="empty">تعذّر التحميل: '+esc(e.message)+'<br><span class="mini-n">تأكد إن ملف SalesCRM.gs مضاف للسكربت ومنشور بنسخة جديدة</span></div>';
+  }
+}
+
+function isOpen(q){ return CLOSED.indexOf(q.status)===-1; }
+function isDue(q){ return isOpen(q) && q.next && INQ_TODAY && q.next <= INQ_TODAY; }
+
+function renderInq(){
+  const box = document.getElementById('inqBox');
+  const fo=document.getElementById('qOwner').value, fd=document.getElementById('qDept').value,
+        fk=document.getElementById('qKind').value, fs=document.getElementById('qStatus').value,
+        q=document.getElementById('qQ').value.trim(), qd=digits(q);
+
+  const month = (INQ_TODAY||'').slice(0,7);
+  const st = {
+    pool: INQ.filter(x=>!x.owner && isOpen(x)).length,
+    mine: INQ.filter(x=>x.owner===CUR.name && isOpen(x)).length,
+    due:  INQ.filter(x=>isDue(x) && (!x.owner || x.owner===CUR.name)).length,
+    sold: INQ.filter(x=>x.status==='تم البيع / التسجيل' && String(x.last).slice(0,7)===month).length
+  };
+  document.getElementById('inqStats').innerHTML =
+      '<div class="stat-box"><div class="n" style="color:#8A5A00">'+toA(st.pool)+'</div><div class="l">بدون مسؤول</div></div>'
+    + '<div class="stat-box"><div class="n">'+toA(st.mine)+'</div><div class="l">عملائي المفتوحين</div></div>'
+    + '<div class="stat-box"><div class="n" style="color:#C62828">'+toA(st.due)+'</div><div class="l">متابعة اليوم / متأخرة</div></div>'
+    + '<div class="stat-box"><div class="n" style="color:var(--green)">'+toA(st.sold)+'</div><div class="l">تم البيع هالشهر</div></div>';
+
+  let list = INQ;
+  if(fo==='me')   list=list.filter(x=>x.owner===CUR.name);
+  if(fo==='pool') list=list.filter(x=>!x.owner && isOpen(x));
+  if(fo==='due')  list=list.filter(isDue);
+  if(fd) list=list.filter(x=>x.dept===fd);
+  if(fk) list=list.filter(x=>x.kind===fk);
+  if(fs==='open') list=list.filter(isOpen); else if(fs) list=list.filter(x=>x.status===fs);
+  if(q)  list=list.filter(x=>(x.name||'').indexOf(q)!==-1 || (x.detail||'').indexOf(q)!==-1 || (qd && x.phone.indexOf(qd)!==-1));
+  INQ_VIS = list;
+
+  if(!list.length){ box.innerHTML='<div class="empty">ما فيه استفسارات بهذي الفلاتر</div>'; return; }
+
+  let h='<div style="padding:14px 16px;font-size:13px;font-weight:800;color:var(--muted);border-bottom:1px solid var(--border)">'
+      + toA(list.length)+' استفسار'+(list.length!==INQ.length?' من '+toA(INQ.length):'')+'</div>'
+      + '<div class="table-wrap" style="border:none;border-radius:0"><table style="min-width:1100px"><thead><tr>'
+      + '<th style="width:40px">#</th><th>العميل</th><th>الطلب</th><th>المسؤول</th><th>الحالة</th>'
+      + '<th>المتابعة القادمة</th><th>ملاحظات</th><th></th></tr></thead><tbody>';
+
+  list.slice(0,500).forEach((x,i)=>{
+    const mineOrFree = !x.owner || x.owner===CUR.name || IS_ADMIN;
+    const ownCell = x.owner
+      ? (x.owner===CUR.name ? '<span class="tag t-mine">عميلك</span>' : '<span class="tag t-lock">🔒 '+esc(x.owner)+'</span>')
+      : '<span class="tag t-pool">بدون مسؤول</span><div style="margin-top:6px"><button class="claim" onclick="claimInq('+x.row+',this)">استلم</button></div>';
+    h+='<tr id="iq-'+x.row+'">'
+      + '<td class="row-num">'+toA(i+1)+'</td>'
+      + '<td><div class="nm">'+esc(x.name||'—')+'</div><div class="ph" style="text-align:right">'+esc(x.phone)+'</div>'
+      +   '<div class="mini-n">'+esc(fmtDT(x.date))+' · '+esc(x.source||'')+' · '+esc(x.by||'')+'</div>'
+      +   (x.prev>1?'<div class="mini-n" style="color:var(--crimson)">استفسر '+toA(x.prev)+' مرات</div>':'')
+      +   (x.reg?'<div style="margin-top:5px"><span class="tag t-mine" title="'+esc(x.reg.day)+'">سجّل ✓ '+esc(x.reg.course)+'</span></div>':'')+'</td>'
+      + '<td style="min-width:170px"><span class="tag t-dept">'+esc(x.dept)+'</span> <span class="tag t-kind">'+esc(x.kind)+'</span>'
+      +   (x.detail?'<div style="font-size:12.5px;font-weight:700;margin-top:6px">'+esc(x.detail)+'</div>':'')+'</td>'
+      + '<td>'+ownCell+(x.last?'<div class="mini-n" style="margin-top:4px">آخر تواصل '+esc(fmtDT(x.last))+'</div>':'')+'</td>'
+      + '<td><select class="cell-sel '+stCls(x.status)+'" '+(mineOrFree?'':'disabled')+' onchange="updInq('+x.row+',{status:this.value},this)">'
+      +   STATUSES.map(s=>'<option'+(s===x.status?' selected':'')+'>'+esc(s)+'</option>').join('')+'</select></td>'
+      + '<td><input type="date" class="date-in'+(isDue(x)?' due':'')+'" value="'+esc(x.next||'')+'" '+(mineOrFree?'':'disabled')+' onchange="updInq('+x.row+',{next:this.value},this)"></td>'
+      + '<td style="min-width:220px"><textarea class="note-in" rows="1" placeholder="'+(mineOrFree?'أضف ملاحظة تواصل…':'العميل مع '+esc(x.owner))+'" '+(mineOrFree?'':'disabled')+' onchange="updInq('+x.row+',{note:this.value.trim()},this)"></textarea>'
+      +   (x.notes?'<div class="hist">'+esc(x.notes)+'</div>':'')+'</td>'
+      + '<td>'+waBtn(x.phone,x.name,'',x.dept,'متابعة استفسار — '+x.kind)+'</td>'
+      + '</tr>';
+  });
+  if(list.length>500) h+='<tr><td colspan="8" class="empty">يعرض أول ٥٠٠ — استخدم الفلاتر</td></tr>';
+  box.innerHTML = h+'</tbody></table></div>';
+}
+let INQ_VIS = [];
+
+function stCls(s){
+  if(s==='تم البيع / التسجيل') return 'yes';
+  if(s==='غير مهتم' || s==='ما رد') return 'no';
+  if(s==='جديد') return '';
+  return 'mid';
+}
+
+async function updInq(row, patch, el){
+  if(patch.note==='') return;
+  el.disabled=true; el.classList.add('saving');
+  try{
+    const r = await api(Object.assign({ type:'crmInqUpdate', row }, patch));
+    if(!r || !r.ok){
+      if(r && r.taken){ toast('هذا العميل مع '+r.owner,'bad'); loadInq(true); return; }
+      throw new Error((r&&r.error)||'تعذّر الحفظ');
+    }
+    const x = INQ.find(q=>q.row===row);
+    if(x){ Object.assign(x,{status:r.status, owner:r.owner, last:r.last, lastBy:r.lastBy, next:r.next, notes:r.notes}); OWN[x.phone]=r.own; }
+    toast('تم الحفظ','ok');
+    renderInq();
+  }catch(e){
+    toast('تعذّر الحفظ: '+e.message,'bad');
+    el.disabled=false; el.classList.remove('saving');
+  }
+}
+
+async function claimInq(row, btn){
+  const x = INQ.find(q=>q.row===row); if(!x) return;
+  btn.disabled=true; btn.textContent='…';
+  try{
+    const r = await api({ type:'crmClaim', phone:x.phone, name:x.name, dept:x.dept, action:'استلام استفسار — '+x.kind });
+    if(!r || !r.ok){
+      if(r && r.taken){ toast('سبقك '+r.owner+' واستلمه','bad'); loadInq(true); return; }
+      throw new Error((r&&r.error)||'تعذّر');
+    }
+    OWN[r.phone]=r.own;
+    INQ.forEach(q=>{ if(q.phone===r.phone){ q.owner=r.own.owner; q.last=r.own.last; } });
+    toast('صار عميلك','ok');
+    renderInq();
+  }catch(e){ toast(e.message,'bad'); btn.disabled=false; btn.textContent='استلم'; }
+}
+
+function downloadInqCSV(){
+  if(!INQ_VIS.length){ toast('ما فيه بيانات','bad'); return; }
+  const rows=[['التاريخ','الاسم','رقم الواتساب','القسم','نوع الاستفسار','التفاصيل','المصدر','الحالة','المسؤول','المتابعة القادمة']];
+  INQ_VIS.forEach(x=>rows.push([x.date,x.name,'+965'+x.phone,x.dept,x.kind,x.detail,x.source,x.status,x.owner,x.next]));
+  const csv='﻿'+rows.map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
+  a.download='استفسارات - '+(INQ_TODAY||'')+'.csv';
   a.click();
   toast('تم تحميل الملف','ok');
 }
@@ -747,12 +1158,15 @@ function openPage(){
   document.getElementById('page').style.display='block';
   document.getElementById('hName').textContent=CUR.name;
   document.getElementById('hRole').textContent=CUR.role||'';
-  loadCourses();
+  IS_ADMIN = ADMINS.some(a=>a && CUR.name.indexOf(a)!==-1);
+  initInqForm();
+  loadOwners().then(loadCourses);
 }
 
 function logout(){
   CUR={name:'',pass:'',role:''};
   ALL=[]; ALL_LOADED=false; SORTED=[];
+  INQ=[]; INQ_LOADED=false; OWN={}; IS_ADMIN=false;
   document.getElementById('sortResult').innerHTML='';
   goTab('courses');
   try{ sessionStorage.removeItem('masar_clients'); }catch(e){}
