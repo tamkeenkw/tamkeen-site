@@ -178,6 +178,8 @@ textarea.fin{resize:vertical;min-height:44px;line-height:1.7}
 .course-card.empty0{opacity:.72}
 .add-box{background:var(--cream);border:1.5px dashed var(--gold);border-radius:14px;padding:16px;margin-bottom:14px;display:none}
 .add-box.on{display:block}
+.add-box.pkg .m-course{display:none}
+.add-box:not(.pkg) .m-pkg{display:none}
 .add-box .fin{background:#fff}
 .add-hint{font-size:12px;font-weight:700;color:var(--muted);margin-top:8px;line-height:1.8}
 .addbtn{background:var(--crimson);color:#fff;border:none;border-radius:100px;padding:10px 20px;font-family:'Cairo',sans-serif;font-size:13.5px;font-weight:900;cursor:pointer;white-space:nowrap}
@@ -234,7 +236,7 @@ textarea.fin{resize:vertical;min-height:44px;line-height:1.7}
 
   <div class="wip">
     <b>طريقة العمل:</b> اختر الشهر ← الدورة ← تطلع لك قائمة المسجّلين. غيّر <b>«يبي شهادة»</b> أو <b>«الدفع»</b> من القائمة المنسدلة — ينحفظ في الشيت مباشرة. اللي يصير <b>تم الدفع</b> يصير صفّه أخضر.<br>اكتب <b>ملاحظتك</b> بعد التواصل — تنحفظ أول ما تطلع من الخانة، و<b>آخر تواصل</b> يصير تاريخ اليوم باسمك.<br>كل دفعة من الدورة تطلع <b>لحالها</b> بمسجّلينها بس.<br>
-    <b>الباقات</b> أول خيار في قائمة الشهر — تطلع كلها مرة وحدة مو حسب الشهر. ولإضافة متدرب: افتح الدورة واضغط <b>«＋ إضافة متدرب»</b> — ينضاف في شيت التسجيلات مباشرة.
+    <b>الباقات</b> أول خيار في قائمة الشهر — تطلع كلها مرة وحدة مو حسب الشهر. ولإضافة متدرب: افتح الدورة أو الباقة واضغط <b>«＋ إضافة»</b> — ينضاف في الشيت مباشرة.
   </div>
 
   <div class="card">
@@ -264,13 +266,16 @@ textarea.fin{resize:vertical;min-height:44px;line-height:1.7}
         <label>رقم الواتساب *<input class="fin" id="aPhone" inputmode="tel" dir="ltr" placeholder="9xxxxxxx" onblur="findAddClient()"></label>
         <label>الاسم الكامل *<input class="fin" id="aName" placeholder="مثل ما يطلع بالشهادة"></label>
         <label>الإيميل<input class="fin" id="aEmail" dir="ltr" placeholder="name@mail.com"></label>
-        <label>نوع التسجيل<select class="fin" id="aType">
+        <label class="m-pkg">حالة الاشتراك<select class="fin" id="aStatus"></select></label>
+        <label class="m-pkg">الدفع<select class="fin" id="aPkgPay"></select></label>
+        <label class="m-pkg">تاريخ البداية<input class="fin" type="date" id="aStart"></label>
+        <label class="m-course">نوع التسجيل<select class="fin" id="aType">
           <option>مجاني</option><option>مشترك</option><option>دورة خاصة</option>
         </select></label>
-        <label>يبي شهادة؟<select class="fin" id="aCert" onchange="syncAddPay()">
+        <label class="m-course">يبي شهادة؟<select class="fin" id="aCert" onchange="syncAddPay()">
           <option>لا</option><option>نعم</option>
         </select></label>
-        <label>الدفع<select class="fin" id="aPay">
+        <label class="m-course">الدفع<select class="fin" id="aPay">
           <option value="">— بدون —</option><option>لم يتم الدفع</option><option>قيد الدفع</option><option>تم الدفع</option>
         </select></label>
       </div>
@@ -529,9 +534,9 @@ function payTags(c, pkg){
 /* ── ٣. فتح دورة ── */
 async function openCourse(i,el){
   const c = VIEW[i];
-  CURRENT = c; CURRENT_EL = el; CURRENT_I = i;
+  CURRENT = c; CURRENT_EL = el; CURRENT_I = i; PKG_LIST = [];
   toggleAdd(false);
-  document.getElementById('addToggle').style.display = MODE==='pkg' ? 'none' : '';
+  document.getElementById('addToggle').textContent = MODE==='pkg' ? '＋ إضافة مشترك' : '＋ إضافة متدرب';
 
   document.querySelectorAll('.course-card').forEach(x=>x.classList.remove('active'));
   if(el) el.classList.add('active');
@@ -585,7 +590,9 @@ function payCls(v){
 const HEAD_COURSE = '<tr><th style="width:40px">#</th><th>الاسم</th><th>الواتساب</th><th>يبي شهادة</th><th>الدفع</th><th>آخر تواصل</th><th>ملاحظة الموظف</th><th></th></tr>';
 const HEAD_PKG    = '<tr><th style="width:40px">#</th><th>الاسم</th><th>الواتساب</th><th>الحالة</th><th>الدفع</th><th>آخر تواصل</th><th>ملاحظة الموظف</th><th></th></tr>';
 
+let PKG_LIST = [];
 function renderPkgStudents(list){
+  PKG_LIST = list;
   const c0 = CURRENT || {};
   document.getElementById('stHead').innerHTML = HEAD_PKG;
   const paid = list.filter(s=>s.pay==='paid').length;
@@ -687,10 +694,17 @@ function toggleAdd(on){
   const box = document.getElementById('addBox');
   const show = (on===undefined) ? !box.classList.contains('on') : !!on;
   box.classList.toggle('on', show);
+  box.classList.toggle('pkg', MODE==='pkg');
+  if(show && MODE==='pkg') fillPkgOpts();
   if(show){
     ['aPhone','aName','aEmail'].forEach(id=>document.getElementById(id).value='');
+    FIND_LAST='';
     document.getElementById('aCert').value='لا'; document.getElementById('aPay').value=''; document.getElementById('aType').value='مجاني';
-    document.getElementById('aHint').textContent='ينضاف في شيت التسجيلات على «'+((CURRENT&&CURRENT.name)||'')+'»'+(CURRENT&&CURRENT.dateLabel?' — '+CURRENT.dateLabel:'')+'، ومكتوب بالملاحظات «إضافة يدوية» باسمك.';
+    document.getElementById('aHint').textContent = MODE==='pkg'
+      ? 'ينضاف في ورقة «تسجيل الباقات» على «'+((CURRENT&&CURRENT.name)||'')+'»، ومكتوب بملاحظة الموظف «إضافة يدوية» باسمك.'
+      : 'ينضاف في شيت التسجيلات على «'+((CURRENT&&CURRENT.name)||'')+'»'+(CURRENT&&CURRENT.dateLabel?' — '+CURRENT.dateLabel:'')+'، ومكتوب بالملاحظات «إضافة يدوية» باسمك.';
+    document.getElementById('aBtn').textContent = MODE==='pkg' ? 'إضافة للباقة' : 'إضافة للدورة';
+    document.getElementById('aStart').value='';
     setTimeout(()=>document.getElementById('aPhone').focus(),50);
   }
 }
@@ -713,20 +727,35 @@ async function findAddClient(){
     }
   }catch(e){}
 }
+/* قوائم الحالة والدفع من القيم المستخدمة فعلاً في الباقة */
+function fillPkgOpts(){
+  const uniq = (arr)=>[...new Set(arr.filter(Boolean))];
+  const sts = uniq(['معلق'].concat(PKG_LIST.map(s=>s.status)));
+  const pays = uniq(PKG_LIST.map(s=>s.payment).concat(['لم يتم الدفع','قيد الدفع','تم الدفع']));
+  document.getElementById('aStatus').innerHTML = sts.map(v=>'<option>'+esc(v)+'</option>').join('');
+  document.getElementById('aPkgPay').innerHTML = '<option value="">— بدون —</option>'+pays.map(v=>'<option>'+esc(v)+'</option>').join('');
+}
+
 async function addStudent(){
-  if(!CURRENT || MODE!=='course') return;
+  if(!CURRENT) return;
   const g=id=>document.getElementById(id);
   const phone=p8(g('aPhone').value), name=g('aName').value.trim();
   if(phone.length<8){ g('aPhone').focus(); toast('رقم الواتساب لازم ٨ أرقام','bad'); return; }
   if(!name){ g('aName').focus(); toast('اكتب الاسم','bad'); return; }
   const btn=g('aBtn'); btn.disabled=true; btn.textContent='جاري الإضافة…';
   try{
-    const r = await api({ type:'salesAddStudent', key:CURRENT.key, name, phone, email:g('aEmail').value.trim(),
-      regType:g('aType').value, wantCert:g('aCert').value, payment:g('aPay').value });
+    const isPkg = MODE==='pkg';
+    const r = await api(isPkg
+      ? { type:'salesAddPkgStudent', key:CURRENT.key, name, phone, email:g('aEmail').value.trim(),
+          status:g('aStatus').value, payment:g('aPkgPay').value, start:g('aStart').value }
+      : { type:'salesAddStudent', key:CURRENT.key, name, phone, email:g('aEmail').value.trim(),
+          regType:g('aType').value, wantCert:g('aCert').value, payment:g('aPay').value });
     if(!r || !r.ok) throw new Error((r&&r.error)||'تعذّر الإضافة');
-    toast('انضاف '+name.split(' ')[0]+' للدورة ✓','ok');
+    toast('انضاف '+name.split(' ')[0]+(isPkg?' للباقة ✓':' للدورة ✓'),'ok');
     // حدّث عدّاد الكرت
-    const pay=g('aPay').value;
+    const pay = isPkg ? (/تم الدفع|مدفوع/.test(g('aPkgPay').value)||/مفع|فعال|نشط/.test(g('aStatus').value) ? 'تم الدفع'
+                        : /معلق|قيد/.test(g('aStatus').value+g('aPkgPay').value) ? 'قيد الدفع' : g('aPkgPay').value)
+                      : g('aPay').value;
     CURRENT.total++; if(pay==='تم الدفع') CURRENT.paid=(CURRENT.paid||0)+1; else { CURRENT.unpaid++;
       if(pay==='قيد الدفع') CURRENT.pending=(CURRENT.pending||0)+1; else if(pay) CURRENT.notPaid=(CURRENT.notPaid||0)+1; else CURRENT.other=(CURRENT.other||0)+1; }
     const keep = CURRENT;
@@ -735,7 +764,7 @@ async function addStudent(){
     if(idx!==-1) openCourse(idx, document.querySelectorAll('#courseGrid .course-card')[idx]);
     if(ALL_LOADED){ ALL_LOADED=false; }
   }catch(e){ toast(e.message,'bad'); }
-  btn.disabled=false; btn.textContent='إضافة للدورة';
+  btn.disabled=false; btn.textContent = MODE==='pkg' ? 'إضافة للباقة' : 'إضافة للدورة';
 }
 
 /* ── ٥. الحفظ الفوري ── */
