@@ -174,6 +174,15 @@ textarea.fin{resize:vertical;min-height:44px;line-height:1.7}
 .hist{font-size:11.5px;font-weight:600;color:var(--muted);white-space:pre-line;max-height:70px;overflow:auto;margin-top:5px;line-height:1.7}
 .chk{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--muted);cursor:pointer}
 
+.course-card.pkg{border-right-color:#5E35B1}
+.course-card.empty0{opacity:.72}
+.add-box{background:var(--cream);border:1.5px dashed var(--gold);border-radius:14px;padding:16px;margin-bottom:14px;display:none}
+.add-box.on{display:block}
+.add-box .fin{background:#fff}
+.add-hint{font-size:12px;font-weight:700;color:var(--muted);margin-top:8px;line-height:1.8}
+.addbtn{background:var(--crimson);color:#fff;border:none;border-radius:100px;padding:10px 20px;font-family:'Cairo',sans-serif;font-size:13.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.addbtn.ghost{background:#fff;color:var(--crimson);border:1.5px solid var(--border)}
+
 @media(max-width:600px){
   .course-grid{grid-template-columns:1fr}
   .main{padding:14px 10px 40px}
@@ -224,7 +233,8 @@ textarea.fin{resize:vertical;min-height:44px;line-height:1.7}
   <div class="view on" id="view-courses">
 
   <div class="wip">
-    <b>طريقة العمل:</b> اختر الشهر ← الدورة ← تطلع لك قائمة المسجّلين. غيّر <b>«يبي شهادة»</b> أو <b>«الدفع»</b> من القائمة المنسدلة — ينحفظ في الشيت مباشرة. اللي يصير <b>تم الدفع</b> يصير صفّه أخضر.<br>اكتب <b>ملاحظتك</b> بعد التواصل — تنحفظ أول ما تطلع من الخانة، و<b>آخر تواصل</b> يصير تاريخ اليوم باسمك.<br>كل دفعة من الدورة تطلع <b>لحالها</b> بمسجّلينها بس.
+    <b>طريقة العمل:</b> اختر الشهر ← الدورة ← تطلع لك قائمة المسجّلين. غيّر <b>«يبي شهادة»</b> أو <b>«الدفع»</b> من القائمة المنسدلة — ينحفظ في الشيت مباشرة. اللي يصير <b>تم الدفع</b> يصير صفّه أخضر.<br>اكتب <b>ملاحظتك</b> بعد التواصل — تنحفظ أول ما تطلع من الخانة، و<b>آخر تواصل</b> يصير تاريخ اليوم باسمك.<br>كل دفعة من الدورة تطلع <b>لحالها</b> بمسجّلينها بس.<br>
+    <b>الباقات</b> أول خيار في قائمة الشهر — تطلع كلها مرة وحدة مو حسب الشهر. ولإضافة متدرب: افتح الدورة واضغط <b>«＋ إضافة متدرب»</b> — ينضاف في شيت التسجيلات مباشرة.
   </div>
 
   <div class="card">
@@ -246,20 +256,34 @@ textarea.fin{resize:vertical;min-height:44px;line-height:1.7}
         <div class="results-title" id="stTitle">—</div>
         <div class="results-count" id="stCount">—</div>
       </div>
+      <button class="addbtn" id="addToggle" onclick="toggleAdd()">＋ إضافة متدرب</button>
+    </div>
+
+    <div class="add-box" id="addBox">
+      <div class="fgrid">
+        <label>رقم الواتساب *<input class="fin" id="aPhone" inputmode="tel" dir="ltr" placeholder="9xxxxxxx" onblur="findAddClient()"></label>
+        <label>الاسم الكامل *<input class="fin" id="aName" placeholder="مثل ما يطلع بالشهادة"></label>
+        <label>الإيميل<input class="fin" id="aEmail" dir="ltr" placeholder="name@mail.com"></label>
+        <label>نوع التسجيل<select class="fin" id="aType">
+          <option>مجاني</option><option>مشترك</option><option>دورة خاصة</option>
+        </select></label>
+        <label>يبي شهادة؟<select class="fin" id="aCert" onchange="syncAddPay()">
+          <option>لا</option><option>نعم</option>
+        </select></label>
+        <label>الدفع<select class="fin" id="aPay">
+          <option value="">— بدون —</option><option>لم يتم الدفع</option><option>قيد الدفع</option><option>تم الدفع</option>
+        </select></label>
+      </div>
+      <div class="add-hint" id="aHint">ينضاف في شيت التسجيلات على هالدفعة بالضبط، ومكتوب بالملاحظات «إضافة يدوية» باسمك.</div>
+      <div class="form-foot">
+        <button class="gobtn" id="aBtn" onclick="addStudent()">إضافة للدورة</button>
+        <button class="addbtn ghost" onclick="toggleAdd(false)">إلغاء</button>
+      </div>
     </div>
     <div class="loading" id="stLoading" style="display:none">جاري التحميل…</div>
     <div class="table-wrap" id="stTableWrap" style="display:none">
       <table>
-        <thead><tr>
-          <th style="width:40px">#</th>
-          <th>الاسم</th>
-          <th>الواتساب</th>
-          <th>يبي شهادة</th>
-          <th>الدفع</th>
-          <th>آخر تواصل</th>
-          <th>ملاحظة الموظف</th>
-          <th></th>
-        </tr></thead>
+        <thead id="stHead"></thead>
         <tbody id="stBody"></tbody>
       </table>
     </div>
@@ -389,7 +413,8 @@ const WA_MSG = {
 let COURSES = [];
 let BY_MONTH = {};      // دورات فيها تسجيلات — تبويب "حسب الدورة"
 let BY_MONTH_ALL = {};  // كل الدورات حتى الفاضية — تبويب "فرز العملاء"
-let CURRENT = null;
+let CURRENT = null, CURRENT_EL = null, CURRENT_I = -1;
+let PKGS = [];
 
 /* ── أدوات ── */
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
@@ -411,9 +436,13 @@ async function api(p){
 /* ── ١. تحميل الدورات ── */
 async function loadCourses(){
   try{
-    const r = await api({ type:'salesCoursesB' });
+    const [r, rp] = await Promise.all([
+      api({ type:'salesCoursesB' }),
+      api({ type:'salesPackages' }).catch(()=>null)
+    ]);
     if(!r || !r.ok) throw new Error((r&&r.error)||'تعذّر جلب الدورات');
     COURSES = r.courses||[];
+    PKGS = (rp && rp.ok && rp.packages) || [];
 
     BY_MONTH = {}; BY_MONTH_ALL = {};
     COURSES.forEach(c=>{
@@ -423,17 +452,21 @@ async function loadCourses(){
 
     fillSortMonths();
 
-    const months = Object.keys(BY_MONTH);
+    const months = Object.keys(BY_MONTH_ALL);
     const sel = document.getElementById('monthSelect');
-    if(!months.length){ sel.innerHTML='<option value="">لا توجد تسجيلات</option>'; return; }
+    const pkgUn = PKGS.reduce((s,p)=>s+p.unpaid,0);
+    const pkgOpt = PKGS.length ? '<option value="__pkg">📦 الباقات — '+toA(PKGS.length)+' باقة، '+toA(pkgUn)+' ما دفعوا</option>' : '';
+    if(!months.length && !PKGS.length){ sel.innerHTML='<option value="">لا توجد تسجيلات</option>'; return; }
 
-    sel.innerHTML = months.map(m=>{
-      const un = BY_MONTH[m].reduce((s,c)=>s+c.unpaid,0);
-      return '<option value="'+esc(m)+'">'+esc(BY_MONTH[m][0].monthLabel)+' — '+toA(un)+' ما دفعوا</option>';
+    sel.innerHTML = pkgOpt + months.map(m=>{
+      const arr = BY_MONTH_ALL[m];
+      const un = arr.reduce((s,c)=>s+c.unpaid,0);
+      const reg = arr.reduce((s,c)=>s+c.total,0);
+      return '<option value="'+esc(m)+'">'+esc(arr[0].monthLabel)+' — '+(reg?toA(un)+' ما دفعوا':'ما فيه تسجيلات')+'</option>';
     }).join('');
     const now = new Date();
     const curM = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
-    sel.value = months.indexOf(curM)!==-1 ? curM : months[0];
+    sel.value = months.indexOf(curM)!==-1 ? curM : (months[0] || '__pkg');
     renderCourses();
   }catch(e){
     showErr('تعذّر التحميل: '+e.message);
@@ -442,51 +475,69 @@ async function loadCourses(){
 }
 
 /* ── ٢. عرض الدورات ── */
+let VIEW = [];          // الكروت المعروضة حالياً (دورات أو باقات)
+let MODE = 'course';    // course | pkg
+
 function renderCourses(){
   const m = document.getElementById('monthSelect').value;
   if(!m) return;
-  const list = BY_MONTH[m] || [];
+  MODE = (m==='__pkg') ? 'pkg' : 'course';
+
+  if(MODE==='pkg') VIEW = PKGS.slice();
+  else {
+    // اللي فيها تسجيل أول، بعدها الفاضية (عشان تقدر تضيف فيها)
+    VIEW = (BY_MONTH_ALL[m]||[]).slice().sort((a,b)=> (b.total>0)-(a.total>0) || b.sort-a.sort);
+  }
 
   document.getElementById('coursesCard').style.display='block';
+  document.querySelector('#coursesCard .card-title').textContent = MODE==='pkg' ? 'الباقات' : 'الدورات';
   document.getElementById('studentsCard').style.display='none';
   CURRENT = null;
 
   const grid=document.getElementById('courseGrid'), empty=document.getElementById('coursesEmpty');
-  if(!list.length){ grid.innerHTML=''; empty.style.display='block'; return; }
+  if(!VIEW.length){ grid.innerHTML=''; empty.textContent = MODE==='pkg'?'لا توجد باقات':'لا توجد دورات في هذا الشهر'; empty.style.display='block'; return; }
   empty.style.display='none';
 
-  grid.innerHTML = list.map((c,i)=>
-    '<div class="course-card" onclick="openCourse(\''+esc(m)+'\','+i+',this)">'
-    + '<div class="cc-name">'+esc(c.name||'—')+'</div>'
-    + (c.dateLabel?'<div class="cc-line">'+esc(c.dateLabel)+(c.fromSheet?'':' (تقديري)')+'</div>':'')
-    + (c.trainer?'<div class="cc-line">'+esc(c.trainer)+'</div>':'')
-    + '<div class="cc-line">'+toA(c.total)+' مسجّل</div>'
-    + payTags(c)
-    + '</div>'
+  grid.innerHTML = VIEW.map((c,i)=> MODE==='pkg'
+    ? '<div class="course-card pkg" onclick="openCourse('+i+',this)">'
+      + '<div class="cc-name">📦 '+esc(c.name||'—')+'</div>'
+      + (c.lastLabel?'<div class="cc-line">آخر اشتراك: '+esc(c.lastLabel)+'</div>':'')
+      + '<div class="cc-line">'+toA(c.total)+' مشترك</div>'
+      + payTags(c, true)
+      + '</div>'
+    : '<div class="course-card'+(c.total?'':' empty0')+'" onclick="openCourse('+i+',this)">'
+      + '<div class="cc-name">'+esc(c.name||'—')+'</div>'
+      + (c.dateLabel?'<div class="cc-line">'+esc(c.dateLabel)+(c.fromSheet?'':' (تقديري)')+'</div>':'')
+      + (c.trainer?'<div class="cc-line">'+esc(c.trainer)+'</div>':'')
+      + '<div class="cc-line">'+toA(c.total)+' مسجّل</div>'
+      + payTags(c)
+      + '</div>'
   ).join('');
 }
 
 /* حالة الدفع من عمود M — كل حالة بعددها */
-function payTags(c){
+function payTags(c, pkg){
   if(!c.total) return '<div class="pt-row"><span class="pt pt-none">ما فيه مسجّلين</span></div>';
   let h='<div class="pt-row">';
-  if(c.paid)    h+='<span class="pt pt-paid">تم الدفع '+toA(c.paid)+'</span>';
-  if(c.pending) h+='<span class="pt pt-pend">قيد الدفع '+toA(c.pending)+'</span>';
-  if(c.notPaid) h+='<span class="pt pt-no">لم يتم الدفع '+toA(c.notPaid)+'</span>';
+  if(c.paid)    h+='<span class="pt pt-paid">'+(pkg?'مفعّل / مدفوع':'تم الدفع')+' '+toA(c.paid)+'</span>';
+  if(c.pending) h+='<span class="pt pt-pend">'+(pkg?'معلق':'قيد الدفع')+' '+toA(c.pending)+'</span>';
+  if(c.notPaid) h+='<span class="pt pt-no">'+(pkg?'ملغي / لم يدفع':'لم يتم الدفع')+' '+toA(c.notPaid)+'</span>';
   if(c.other)   h+='<span class="pt pt-none">بدون حالة '+toA(c.other)+'</span>';
   return h+'</div>';
 }
 
 /* ── ٣. فتح دورة ── */
-async function openCourse(month,i,el){
-  const c = BY_MONTH[month][i];
-  CURRENT = c;
+async function openCourse(i,el){
+  const c = VIEW[i];
+  CURRENT = c; CURRENT_EL = el; CURRENT_I = i;
+  toggleAdd(false);
+  document.getElementById('addToggle').style.display = MODE==='pkg' ? 'none' : '';
 
   document.querySelectorAll('.course-card').forEach(x=>x.classList.remove('active'));
   if(el) el.classList.add('active');
 
   document.getElementById('studentsCard').style.display='block';
-  document.getElementById('stTitle').textContent = c.name + (c.dateLabel ? ' — ' + c.dateLabel : '');
+  document.getElementById('stTitle').textContent = MODE==='pkg' ? '📦 '+c.name : c.name + (c.dateLabel ? ' — ' + c.dateLabel : '');
   document.getElementById('stCount').textContent = 'جاري التحميل…';
   document.getElementById('stTableWrap').style.display='none';
   document.getElementById('stEmpty').style.display='none';
@@ -494,17 +545,17 @@ async function openCourse(month,i,el){
   document.getElementById('studentsCard').scrollIntoView({behavior:'smooth',block:'nearest'});
 
   try{
-    const r = await api({ type:'salesStudentsB', key:c.key });
+    const r = await api({ type: MODE==='pkg' ? 'salesPkgStudents' : 'salesStudentsB', key:c.key });
     document.getElementById('stLoading').style.display='none';
     if(!r || !r.ok) throw new Error((r&&r.error)||'تعذّر جلب المسجّلين');
 
     const list = r.list||[];
     if(!list.length){
-      document.getElementById('stCount').textContent='لا يوجد مسجّلون';
+      document.getElementById('stCount').textContent='لا يوجد مسجّلون — تقدر تضيف من «＋ إضافة متدرب»';
       document.getElementById('stEmpty').style.display='block';
       return;
     }
-    renderStudents(list);
+    if(MODE==='pkg') renderPkgStudents(list); else renderStudents(list);
   }catch(e){
     document.getElementById('stLoading').style.display='none';
     document.getElementById('stCount').textContent='خطأ في التحميل';
@@ -531,8 +582,36 @@ function payCls(v){
   return 'no';
 }
 
+const HEAD_COURSE = '<tr><th style="width:40px">#</th><th>الاسم</th><th>الواتساب</th><th>يبي شهادة</th><th>الدفع</th><th>آخر تواصل</th><th>ملاحظة الموظف</th><th></th></tr>';
+const HEAD_PKG    = '<tr><th style="width:40px">#</th><th>الاسم</th><th>الواتساب</th><th>الحالة</th><th>الدفع</th><th>آخر تواصل</th><th>ملاحظة الموظف</th><th></th></tr>';
+
+function renderPkgStudents(list){
+  const c0 = CURRENT || {};
+  document.getElementById('stHead').innerHTML = HEAD_PKG;
+  const paid = list.filter(s=>s.pay==='paid').length;
+  document.getElementById('stCount').textContent = toA(list.length)+' مشترك — '+toA(paid)+' مفعّل/مدفوع، '+toA(list.length-paid)+' باقين';
+  const cls = {paid:'yes', pending:'mid', no:'no'};
+  document.getElementById('stBody').innerHTML = list.map((s,i)=>{
+    const isPaid = s.pay==='paid';
+    const msg = 'السلام عليكم '+String(s.name||'').split(' ')[0]+'، بخصوص اشتراكك في «'+(s.course||'')+'»…';
+    return '<tr class="'+(isPaid?'paid':'')+'">'
+      + '<td class="row-num">'+toA(i+1)+'</td>'
+      + '<td><div class="nm">'+esc(s.name||'—')+'</div>'+ownTag(s.phone)
+      +   '<div class="mini-n">'+esc(s.regDate||'')+(s.start?' · يبدأ '+esc(s.start):'')+'</div></td>'
+      + '<td class="ph">'+esc(s.phone||'—')+'</td>'
+      + '<td><span class="tag '+(s.pay==='paid'?'t-issued':s.pay==='pending'?'t-pending':'t-none')+'">'+esc(s.status||'—')+'</span></td>'
+      + '<td><span class="tag '+(s.pay==='paid'?'t-issued':s.pay==='pending'?'t-pending':s.pay==='no'?'t-want':'t-none')+'">'+esc(s.payment||'—')+'</span></td>'
+      + '<td>'+lastCell(s)+'</td>'
+      + '<td><textarea class="note-in" rows="1" placeholder="اكتب ملاحظتك…" data-sheet="pkg" data-row="'+s.row+'" data-phone="'+esc(s.phone)+'" data-old="'+esc(s.note||'')+'" onchange="saveNote(this)">'+esc(s.note||'')+'</textarea></td>'
+      + '<td>'+(isPaid?'':waBtn(s.phone,s.name,msg,'مسار','متابعة باقة — '+(c0.name||'')))+'</td>'
+      + '</tr>';
+  }).join('');
+  document.getElementById('stTableWrap').style.display='block';
+}
+
 function renderStudents(list){
   const c0 = CURRENT || {};
+  document.getElementById('stHead').innerHTML = HEAD_COURSE;
   const paid = list.filter(s=>payState(s.payment)==='paid').length;
   document.getElementById('stCount').textContent = toA(list.length)+' مسجّل — '+toA(paid)+' دفعوا، '+toA(list.length-paid)+' باقين';
 
@@ -572,7 +651,7 @@ async function saveNote(el){
   if(v === el.dataset.old) return;
   el.classList.remove('saved'); el.classList.add('saving');
   try{
-    const r = await api({ type:'salesNote', row:Number(el.dataset.row), phone:el.dataset.phone, note:v });
+    const r = await api({ type:'salesNote', sheet:el.dataset.sheet||'', row:Number(el.dataset.row), phone:el.dataset.phone, note:v });
     if(!r || !r.ok) throw new Error((r&&r.error)||'تعذّر الحفظ');
     el.dataset.old = v;
     el.classList.add('saved');
@@ -600,6 +679,63 @@ function payCls2(v){ return v ? payCls(v) : ''; }
 
 function opt(arr,cur){
   return arr.map(v=>'<option value="'+esc(v)+'"'+(String(cur).indexOf(v)!==-1?' selected':'')+'>'+esc(v)+'</option>').join('');
+}
+
+
+/* ══ إضافة متدرب يدوياً ══ */
+function toggleAdd(on){
+  const box = document.getElementById('addBox');
+  const show = (on===undefined) ? !box.classList.contains('on') : !!on;
+  box.classList.toggle('on', show);
+  if(show){
+    ['aPhone','aName','aEmail'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('aCert').value='لا'; document.getElementById('aPay').value=''; document.getElementById('aType').value='مجاني';
+    document.getElementById('aHint').textContent='ينضاف في شيت التسجيلات على «'+((CURRENT&&CURRENT.name)||'')+'»'+(CURRENT&&CURRENT.dateLabel?' — '+CURRENT.dateLabel:'')+'، ومكتوب بالملاحظات «إضافة يدوية» باسمك.';
+    setTimeout(()=>document.getElementById('aPhone').focus(),50);
+  }
+}
+function syncAddPay(){
+  const p = document.getElementById('aPay');
+  if(document.getElementById('aCert').value==='نعم' && !p.value) p.value='لم يتم الدفع';
+}
+let FIND_LAST='';
+async function findAddClient(){
+  const ph = p8(document.getElementById('aPhone').value);
+  if(ph.length<8 || ph===FIND_LAST) return;
+  FIND_LAST = ph;
+  try{
+    const r = await api({ type:'salesFindClient', phone:ph });
+    if(r && r.ok && r.found){
+      const n=document.getElementById('aName'), e=document.getElementById('aEmail');
+      if(!n.value) n.value=r.name;
+      if(!e.value && r.email) e.value=r.email;
+      document.getElementById('aHint').innerHTML='✓ <b>عميل سابق</b> — عبّيت اسمه وإيميله من آخر تسجيل. '+(ownOf(ph)&&ownOf(ph).owner!==CUR.name?'🔒 <b>مسؤوله '+esc(ownOf(ph).owner)+'</b>':'');
+    }
+  }catch(e){}
+}
+async function addStudent(){
+  if(!CURRENT || MODE!=='course') return;
+  const g=id=>document.getElementById(id);
+  const phone=p8(g('aPhone').value), name=g('aName').value.trim();
+  if(phone.length<8){ g('aPhone').focus(); toast('رقم الواتساب لازم ٨ أرقام','bad'); return; }
+  if(!name){ g('aName').focus(); toast('اكتب الاسم','bad'); return; }
+  const btn=g('aBtn'); btn.disabled=true; btn.textContent='جاري الإضافة…';
+  try{
+    const r = await api({ type:'salesAddStudent', key:CURRENT.key, name, phone, email:g('aEmail').value.trim(),
+      regType:g('aType').value, wantCert:g('aCert').value, payment:g('aPay').value });
+    if(!r || !r.ok) throw new Error((r&&r.error)||'تعذّر الإضافة');
+    toast('انضاف '+name.split(' ')[0]+' للدورة ✓','ok');
+    // حدّث عدّاد الكرت
+    const pay=g('aPay').value;
+    CURRENT.total++; if(pay==='تم الدفع') CURRENT.paid=(CURRENT.paid||0)+1; else { CURRENT.unpaid++;
+      if(pay==='قيد الدفع') CURRENT.pending=(CURRENT.pending||0)+1; else if(pay) CURRENT.notPaid=(CURRENT.notPaid||0)+1; else CURRENT.other=(CURRENT.other||0)+1; }
+    const keep = CURRENT;
+    renderCourses();
+    const idx = VIEW.indexOf(keep);
+    if(idx!==-1) openCourse(idx, document.querySelectorAll('#courseGrid .course-card')[idx]);
+    if(ALL_LOADED){ ALL_LOADED=false; }
+  }catch(e){ toast(e.message,'bad'); }
+  btn.disabled=false; btn.textContent='إضافة للدورة';
 }
 
 /* ── ٥. الحفظ الفوري ── */
