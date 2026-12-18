@@ -23,6 +23,11 @@ src="https://www.facebook.com/tr?id=2012479919334361&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel -->
 
+<!-- اتصال مسبق بمصادر البيانات والصور — يختصر وقت أول تحميل -->
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link rel="preconnect" href="https://drive.google.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -50,7 +55,18 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
 .nav-links a:hover{color:var(--crimson);background:var(--cream-2);}
 .nav-cta{background:var(--crimson)!important;color:#fff!important;}
 .nav-cta:hover{background:var(--crimson-2)!important;color:#fff!important;}
-@media(max-width:620px){.nav-links a:not(.nav-cta){display:none;}}
+.nav-in{position:relative;}
+.burger{display:none;background:var(--cream-2);border:1.5px solid rgba(92,15,15,.1);border-radius:12px;
+  width:42px;height:42px;font-size:19px;color:var(--crimson);cursor:pointer;align-items:center;justify-content:center;}
+@media(max-width:620px){
+  .nav-links a:not(.nav-cta){display:none;}
+  .burger{display:inline-flex;}
+  .nav-right{display:flex;align-items:center;gap:8px;}
+  .nav-links.open{position:absolute;top:100%;left:12px;right:12px;flex-direction:column;align-items:stretch;
+    background:#fff;border-radius:16px;padding:10px;box-shadow:0 14px 34px rgba(92,15,15,.18);gap:4px;}
+  .nav-links.open a{display:block!important;text-align:center;padding:13px 15px;font-size:15px;}
+}
+.nav-right{display:flex;align-items:center;gap:8px;}
 
 /* ===== BANNER ===== */
 .banner{position:relative;max-width:1100px;margin:22px auto 0;padding:0 20px;}
@@ -108,7 +124,7 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
 .bprog{position:absolute;bottom:0;right:0;height:2px;background:rgba(255,255,255,.85);width:0;z-index:5;}
 
 /* ===== STATS ===== */
-.stats{max-width:1100px;margin:14px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+.stats{width:calc(100% - 40px);max-width:1060px;margin:14px auto 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
   background:rgba(92,15,15,.07);border:1px solid rgba(92,15,15,.07);border-radius:16px;overflow:hidden;}
 @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr);}}
 .stat{background:#fff;padding:18px 10px;text-align:center;}
@@ -272,12 +288,16 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
 .dov{position:fixed;inset:0;background:rgba(26,8,8,.66);display:none;align-items:flex-start;justify-content:center;
   padding:0;z-index:120;overflow-y:auto;backdrop-filter:blur(3px);}
 .dov.on{display:flex;}
-.dbox{background:var(--cream);width:100%;max-width:720px;margin:auto;border-radius:24px;overflow:hidden;position:relative;}
+/* بدون overflow:hidden على الصندوق — عشان شريط السعر والزر يثبت تحت الشاشة وقت السكرول */
+.dbox{background:var(--cream);width:100%;max-width:720px;margin:auto;border-radius:24px;position:relative;}
 @media(max-width:760px){.dov{padding:0;} .dbox{border-radius:0;min-height:100vh;}}
 .dclose{position:absolute;top:16px;left:16px;z-index:6;background:rgba(26,8,8,.55);color:#fff;border:none;
   width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer;backdrop-filter:blur(4px);}
 .dhero{position:relative;background:linear-gradient(135deg,var(--crimson) 0%,var(--crimson-3) 100%);
-  padding:clamp(30px,5vw,42px) clamp(20px,4vw,34px);color:#fff;}
+  padding:clamp(30px,5vw,42px) clamp(20px,4vw,34px);color:#fff;overflow:hidden;border-radius:24px 24px 0 0;}
+@media(max-width:760px){.dhero{border-radius:0;}}
+.dloc{margin-top:10px;font-size:13px;font-weight:700;color:rgba(255,255,255,.85);}
+.dloc a{color:#fff;}
 .dhero-img{position:absolute;inset:-20px;background-size:cover;background-position:center;
   opacity:.3;filter:blur(20px) saturate(1.2);}
 .dhero-full{position:relative;z-index:1;display:block;max-width:190px;width:42%;
@@ -322,8 +342,11 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
 .dcert{background:var(--gold-bg);border-radius:14px;padding:15px 17px;font-size:13.5px;font-weight:800;
   color:var(--gold);line-height:1.75;}
 
-.dbar{position:sticky;bottom:0;background:#fff;border-top:1.5px solid rgba(92,15,15,.08);
-  padding:15px clamp(20px,4vw,34px);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.dbar{position:sticky;bottom:0;z-index:5;background:#fff;border-top:1.5px solid rgba(92,15,15,.08);
+  box-shadow:0 -8px 24px rgba(92,15,15,.08);border-radius:0 0 24px 24px;
+  padding:15px clamp(20px,4vw,34px);padding-bottom:max(15px, env(safe-area-inset-bottom));
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+@media(max-width:760px){.dbar{border-radius:0;}}
 .dbar-p{font-size:21px;font-weight:900;color:var(--crimson);}
 .dbar-p small{font-size:12px;font-weight:700;color:var(--muted);}
 .dbar-s{font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px;}
@@ -428,7 +451,7 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
   .card-noimg{height:100%;min-height:100%;aspect-ratio:auto;}
   .card-noimg span{font-size:28px;}
   .card-badge{display:none;}
-  .card-days{top:6px;right:6px;left:auto;font-size:9px;padding:2px 7px;}
+  .card-days{top:6px;right:6px;left:auto;font-size:10.5px;padding:3px 8px;}
   .img-hint{display:none;}
 
   .card-body{flex:1;min-width:0;padding:11px 13px;display:flex;flex-direction:column;}
@@ -436,32 +459,36 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
   .card-trainer{gap:6px;margin-bottom:7px;}
   .tr-av{width:21px;height:21px;font-size:10px;}
-  .tr-name{font-size:11.5px;}
+  .tr-name{font-size:12.5px;}
   .tr-role{display:none;}
   .card-meta{gap:4px;margin-bottom:0;}
-  .card-meta .m{font-size:10px;padding:3px 7px;}
+  .card-meta .m{font-size:11.5px;padding:3px 8px;}
   .card-meta .m:nth-child(n+3){display:none;}
 
   .card-foot{margin-top:auto;padding-top:9px;flex-direction:row;
     align-items:center;justify-content:space-between;gap:8px;}
-  .price{font-size:15px;}
-  .price small{font-size:10px;}
-  .seats{font-size:9.5px;margin-top:1px;}
-  .btn{padding:8px 15px;font-size:12px;white-space:nowrap;}
-  .card-more{width:100%;padding:9px;font-size:11.5px;}
+  .price{font-size:16px;}
+  .price small{font-size:11.5px;}
+  .seats{font-size:11px;margin-top:1px;}
+  .btn{padding:10px 16px;font-size:13px;white-space:nowrap;min-height:40px;}
+  .card-more{width:100%;padding:11px;font-size:12.5px;}
 
-  /* البنر أقصر */
-  .bwrap{height:clamp(250px,62vw,300px);}
+  /* البنر */
+  .bwrap{height:clamp(270px,70vw,310px);}
   .s-title{font-size:19px;-webkit-line-clamp:2;}
-  .s-meta{font-size:12px;gap:4px 12px;margin-bottom:10px;}
-  .s-price{font-size:12.5px;margin-bottom:14px;}
-  .s-btn{padding:11px 22px;font-size:13px;}
-  .s-pill{font-size:10.5px;padding:5px 11px;}
+  .s-meta{font-size:12.5px;gap:4px 12px;margin-bottom:10px;}
+  .s-feat{display:none;}
+  .s-price{font-size:13px;margin-bottom:14px;}
+  .s-btn{padding:11px 22px;font-size:13.5px;}
+  .s-pill{font-size:12px;padding:5px 11px;}
 
-  /* الإحصائيات أنحف */
+  /* الإحصائيات */
   .stat{padding:13px 8px;}
   .stat-n{font-size:18px;}
-  .stat-l{font-size:9.5px;}
+  .stat-l{font-size:11.5px;}
+
+  /* بالجوال: مميزات الاشتراك مكررة في الكروت — نخفي الشرائح فوق ونخلي القائمة */
+  .sub-ben{display:none;}
 
   /* الاشتراكات مضغوطة */
   .subsec{padding:26px 16px;border-radius:20px;}
@@ -475,7 +502,7 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
   .sub-val{padding:10px;margin:12px 0;}
   .sub-val-a{font-size:11px;}
   .sub-val-b{font-size:12.5px;}
-  .sub-list li{font-size:12px;padding:5px 20px 5px 0;}
+  .sub-list li{font-size:13px;padding:5px 20px 5px 0;}
   .sub-btn{padding:12px;font-size:13.5px;}
 
   /* الباقات */
@@ -495,8 +522,16 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
 @media(max-width:380px){
   .card-imgwrap{flex:0 0 92px;width:92px;}
   .card-title{font-size:14px;}
-  .btn{padding:7px 12px;font-size:11.5px;}
+  .btn{padding:9px 12px;font-size:12.5px;}
 }
+
+/* iOS: أي حقل خطه أقل من 16px يسوي زوم تلقائي — نمنعه */
+@media(max-width:760px){ input, select, textarea{font-size:16px!important;} }
+
+/* أوصاف الباقة بالبنر — سطرين بالكثير */
+.s-feat{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:46ch;}
+@media(max-width:700px){ .s-feat{display:none;} }
+.brand-s{font-size:10px;}
 </style>
 </head>
 <body>
@@ -511,12 +546,15 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
         <div class="brand-s">MASAR ACADEMY</div>
       </div>
     </div>
-    <div class="nav-links">
-      <a href="#browse" onclick="setView('courses')">الدورات</a>
-      <a href="#browse" onclick="setView('packages')" id="navPkg" style="display:none;">الباقات</a>
-      <a href="#subs">الاشتراك</a>
-      <a href="https://www.instagram.com/bymasar/" target="_blank">إنستغرام</a>
-      <a class="nav-cta" href="#browse" onclick="setView('courses')">سجّل الآن</a>
+    <div class="nav-right">
+      <div class="nav-links" id="navLinks">
+        <a href="#browse" onclick="setView('courses');closeMenu()">الدورات</a>
+        <a href="#browse" onclick="setView('packages');closeMenu()" id="navPkg" style="display:none;">الباقات</a>
+        <a href="#subs" onclick="closeMenu()">الاشتراك السنوي</a>
+        <a href="https://www.instagram.com/bymasar/" target="_blank" onclick="closeMenu()">إنستغرام</a>
+        <a class="nav-cta" href="#browse" onclick="setView('courses');closeMenu()">سجّل الآن</a>
+      </div>
+      <button class="burger" id="burger" onclick="toggleMenu()" aria-label="القائمة">☰</button>
     </div>
   </div>
 </div>
@@ -542,25 +580,8 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
 
 <a class="cartfab" id="cartFab" href="/masar-cart">🛒 السلة <b id="cartN">٠</b></a>
 
-<!-- SUBSCRIPTION -->
-<div class="wrap" id="subs" style="display:none;padding-bottom:0;">
-  <div class="subsec">
-    <div class="sub-tag">الاشتراك السنوي</div>
-    <h2 class="sub-h">احضر عدد غير محدود من الدورات المجانية<br>طول السنة</h2>
-    <p class="sub-p">اشتراك واحد يفتح لك كل الدورات المجانية سنة كاملة بلا سقف شهري — مع شهادات معتمدة مشمولة وخصم ١٠٪ على الدورات المدفوعة والباقات</p>
-    <div class="sub-ben">
-      <span>♾️ دورات مجانية بلا حدود</span>
-      <span>🎓 شهادات معتمدة مشمولة</span>
-      <span>💰 خصم ١٠٪ على الدورات المدفوعة والباقات</span>
-      <span>🎫 خصم ١٠٪ على أي شهادة إضافية</span>
-    </div>
-    <div class="sub-cards" id="subCards"></div>
-    <div class="sub-note">الاشتراك سنة كاملة من تاريخ الدفع · الشهادات تُستخرج وقت ما تبي خلال السنة · الدورات المدفوعة والباقات تُشترى بخصم ١٠٪</div>
-  </div>
-</div>
-
 <!-- ===== المفتاح + اللوحتان ===== -->
-<div class="wrap" id="browse">
+<div class="wrap" id="browse" style="padding-bottom:40px;">
 
   <div class="switch" id="switchBox">
     <div class="switch-in">
@@ -600,6 +621,23 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
 
 </div>
 
+<!-- SUBSCRIPTION -->
+<div class="wrap" id="subs" style="display:none;padding-top:0;">
+  <div class="subsec">
+    <div class="sub-tag">الاشتراك السنوي</div>
+    <h2 class="sub-h">احضر عدد غير محدود من الدورات المجانية<br>طول السنة</h2>
+    <p class="sub-p">اشتراك واحد يفتح لك كل الدورات المجانية سنة كاملة بلا سقف شهري — مع شهادات معتمدة مشمولة وخصم ١٠٪ على الدورات المدفوعة والباقات</p>
+    <div class="sub-ben">
+      <span>♾️ دورات مجانية بلا حدود</span>
+      <span>🎓 شهادات معتمدة مشمولة</span>
+      <span>💰 خصم ١٠٪ على الدورات المدفوعة والباقات</span>
+      <span>🎫 خصم ١٠٪ على أي شهادة إضافية</span>
+    </div>
+    <div class="sub-cards" id="subCards"></div>
+    <div class="sub-note">الاشتراك سنة كاملة من تاريخ الدفع · الشهادات تُستخرج وقت ما تبي خلال السنة · الدورات المدفوعة والباقات تُشترى بخصم ١٠٪</div>
+  </div>
+</div>
+
 <footer class="footer">
   <img id="logoFoot" alt="">
   <div class="footer-logo">أكاديمية مسار</div>
@@ -622,26 +660,74 @@ const MAIN_URL    = 'https://script.google.com/macros/s/AKfycbzYWuZ_NmulpprbueA0
 let ALL = [], PKGS = [], PLANS = [], CERTP = 15, CART = [], BAN = [], IDX = 0, TMR = null, FILTER = 'all', CUR = null, WANT = 'لا';
 
 /* ===== LOAD ===== */
-async function load(){
-  try{
-    const res  = await fetch(COURSES_URL + '?action=getPublic');
-    const data = await res.json();
-    ALL  = (data.courses || []).filter(function(c){ return c.system !== 'خاصة'; });
-    PKGS = data.packages || [];
-  }catch(e){ ALL = []; PKGS = []; }
+/* آخر نسخة من البيانات تنحفظ بالجهاز — الزائر الراجع يشوف الدورات فوراً
+   وبعدين تتحدث بصمت من السكربت */
+const DKEY = 'masar_data_v1';
 
-  try{
-    const rp = await fetch(COURSES_URL + '?action=plans');
-    const dp = await rp.json();
-    PLANS = dp.plans || [];
-    CERTP = dp.certPrice || 15;
-  }catch(e){ PLANS = []; }
+function readData(){
+  try{ return JSON.parse(localStorage.getItem(DKEY) || 'null'); }catch(e){ return null; }
+}
+function saveData(d){
+  try{ localStorage.setItem(DKEY, JSON.stringify(d)); }catch(e){}
+}
+
+/* الطلبين بنفس الوقت بدل ما واحد ينطر الثاني */
+async function fetchData(){
+  const get = function(action){
+    return fetch(COURSES_URL + '?action=' + action)
+      .then(function(r){ return r.json(); })
+      .catch(function(){ return null; });
+  };
+  const res = await Promise.all([get('getPublic'), get('plans')]);
+  const pub = res[0], pl = res[1];
+  if(!pub && !pl) return null;
+  return {
+    courses:   pub ? (pub.courses  || []) : null,
+    packages:  pub ? (pub.packages || []) : null,
+    plans:     pl  ? (pl.plans     || []) : null,
+    certPrice: pl  ? (pl.certPrice || 15) : null
+  };
+}
+
+async function load(){
+  const cached = readData();
+  if(cached) applyData(cached);
+
+  const fresh = await fetchData();
+  if(fresh){
+    /* لو طلب واحد فشل نكمّل من النسخة المحفوظة */
+    const old = cached || {};
+    const merged = {
+      courses:   fresh.courses   !== null ? fresh.courses   : (old.courses   || []),
+      packages:  fresh.packages  !== null ? fresh.packages  : (old.packages  || []),
+      plans:     fresh.plans     !== null ? fresh.plans     : (old.plans     || []),
+      certPrice: fresh.certPrice !== null ? fresh.certPrice : (old.certPrice || 15)
+    };
+    /* نعيد الرسم بس إذا البيانات تغيّرت — عشان ما ترمش الصفحة */
+    if(!cached || JSON.stringify(merged) !== JSON.stringify(cached)) applyData(merged);
+    saveData(merged);
+  }else if(!cached){
+    applyData({ courses:[], packages:[], plans:[], certPrice:15 });
+  }
+
+  handleLinks();
+}
+
+function applyData(d){
+  /* نسخة جديدة كل مرة — ما نعدّل على البيانات المحفوظة */
+  const src = JSON.parse(JSON.stringify(d || {}));
+  PLANS = src.plans || [];
+  CERTP = src.certPrice || 15;
+  PKGS  = src.packages || [];
 
   /* مفتاح داخلي فريد — يضمن فتح العنصر الصحيح حتى لو رقم التعريف ناقص */
+  ALL = (src.courses || []).filter(function(c){ return c.system !== 'خاصة'; });
   ALL.forEach(function(c, i){
     c.days = daysLeft(c.date);
     c._key = c.id || ('TMPC-' + i);
   });
+  /* الدورات الي تاريخها راح ما تنعرض ولا تنضاف للسلة */
+  ALL = ALL.filter(function(c){ return c.days === null || c.days >= 0; });
   PKGS.forEach(function(p, i){ p._key = p.id || ('TMPP-' + i); });
 
   const soon = ALL.filter(function(c){ return c.days !== null && c.days >= 0; });
@@ -662,7 +748,10 @@ async function load(){
     console.warn('⚠ ' + broken.length + ' دورة بلا رقم تعريف — شغّل backfillIds في Apps Script:',
                  broken.map(function(c){ return c.name; }));
   }
+}
 
+/* روابط المشاركة ?c= / ?p= — تنفذ مرة وحدة بعد ما توصل البيانات الكاملة */
+function handleLinks(){
   const qs = new URLSearchParams(location.search);
   /* الشكل الجديد القصير: ?c=K7M2  /  ?p=K7M2
      والقديم يظل يشتغل: ?course=C26... / ?package=P26... */
@@ -821,6 +910,8 @@ function pkgFull(p){
 
 function buildBanner(){
   const w = document.getElementById('bwrap');
+  clearInterval(TMR);
+  IDX = 0;
 
   if(BAN.length === 0){
     w.innerHTML = '<div class="slide on"><div class="slide-veil"></div><div class="slide-body">' +
@@ -832,11 +923,11 @@ function buildBanner(){
   let h = '';
   BAN.forEach(function(c, i){
     const bg = c.image
-      ? '<div class="slide-bg" style="background-image:url(\'' + esc(c.image) + '\')"></div>'
+      ? '<div class="slide-bg" style="background-image:url(\'' + esc(imgSz(c.image, 900)) + '\')"></div>'
       : '<div class="slide-bg" style="background:linear-gradient(135deg,#5C0F0F 0%,#3A0808 100%)"></div>';
 
     const poster = c.image
-      ? '<img class="slide-poster" src="' + esc(c.image) + '" alt="" loading="lazy">'
+      ? '<img class="slide-poster" src="' + esc(imgSz(c.image, 500)) + '" alt="" loading="lazy">'
       : '';
 
     /* ===== شريحة باقة ===== */
@@ -855,7 +946,7 @@ function buildBanner(){
           '<div class="s-title">' + esc(c.name) + '</div>' +
           '<div class="s-meta">' +
             '<span>📦 باقة تدريبية</span>' +
-            (feats ? '<span>✓ ' + esc(feats) + '</span>' : '') +
+            (feats ? '<span class="s-feat">✓ ' + esc(feats) + '</span>' : '') +
           '</div>' +
           '<div class="s-price">' +
             (c.hasCertFee ? 'شهادات الباقة برسوم ' + ar(c.certFee) + ' <small>د.ك</small>'
@@ -871,8 +962,8 @@ function buildBanner(){
 
     if(c.days !== null && c.days >= 0){
       if(c.days === 0)      pills += '<span class="s-pill soon">تبدأ اليوم</span>';
-      else if(c.days <= 3)  pills += '<span class="s-pill soon">باقي ' + ar(c.days) + ' أيام — التسجيل يقفل قريباً</span>';
-      else                  pills += '<span class="s-pill days">باقي <b>' + ar(c.days) + '</b> يوم</span>';
+      else if(c.days <= 3)  pills += '<span class="s-pill soon">' + daysTxt(c.days) + ' — التسجيل يقفل قريباً</span>';
+      else                  pills += '<span class="s-pill days">' + daysTxt(c.days) + '</span>';
     }
 
     const line = c.isFree
@@ -998,14 +1089,14 @@ function render(){
     const online = c.link && c.link.indexOf('http') === 0;
 
     const head = c.image
-      ? '<div class="card-blur" style="background-image:url(\'' + esc(c.image) + '\')"></div>' +
-        '<img class="card-img" src="' + esc(c.image) + '" alt="" loading="lazy">'
+      ? '<div class="card-blur" style="background-image:url(\'' + esc(imgSz(c.image, 120)) + '\')"></div>' +
+        '<img class="card-img" src="' + esc(imgSz(c.image, 400)) + '" alt="" loading="lazy" decoding="async">'
       : '<div class="card-noimg"><span>' + esc(initial(c.trainer)) + '</span></div>';
 
     let days = '';
     if(c.days !== null && c.days >= 0){
       days = '<span class="card-days' + (c.days <= 3 ? ' urgent' : '') + '">' +
-        (c.days === 0 ? 'اليوم' : 'باقي ' + ar(c.days) + ' يوم') + '</span>';
+        (c.days === 0 ? 'اليوم' : daysTxt(c.days)) + '</span>';
     }
 
     let seats = '';
@@ -1039,7 +1130,7 @@ function render(){
         '</div>' +
         '<button class="btn' + (added ? ' added' : '') + '" ' +
           (full ? 'disabled' : 'onclick="addCart(\'course\',\'' + c.id + '\',this)"') + '>' +
-          (full ? 'مكتملة' : (added ? '✓ في السلة' : 'أضف للسلة')) + '</button>' +
+          (full ? 'مكتملة' : (added ? '✓ في السلة' : addLabel(c))) + '</button>' +
       '</div>' +
       '<button class="card-more" onclick="openDetail(\'' + c._key + '\')">التفاصيل والمحاور ←</button>' +
       '</div></div>';
@@ -1171,8 +1262,8 @@ function openDetail(key){
     : '<span class="dpill paid">' + ar(c.price) + ' د.ك</span>';
   if(c.days !== null && c.days >= 0){
     if(c.days === 0)     pills += '<span class="dpill soon">تبدأ اليوم</span>';
-    else if(c.days <= 3) pills += '<span class="dpill soon">باقي ' + ar(c.days) + ' أيام</span>';
-    else                 pills += '<span class="dpill">باقي ' + ar(c.days) + ' يوم</span>';
+    else if(c.days <= 3) pills += '<span class="dpill soon">' + daysTxt(c.days) + '</span>';
+    else                 pills += '<span class="dpill">' + daysTxt(c.days) + '</span>';
   }
   if(c.accred) pills += '<span class="dpill">معتمدة رقم ' + esc(c.accred) + '</span>';
 
@@ -1224,8 +1315,8 @@ function openDetail(key){
   document.getElementById('dbox').innerHTML =
     '<button class="dclose" onclick="closeDetail()">✕</button>' +
     '<div class="dhero">' +
-      (c.image ? '<div class="dhero-img" style="background-image:url(\'' + esc(c.image) + '\')"></div>' +
-                 '<img class="dhero-full" src="' + esc(c.image) + '" alt="">' : '') +
+      (c.image ? '<div class="dhero-img" style="background-image:url(\'' + esc(imgSz(c.image, 200)) + '\')"></div>' +
+                 '<img class="dhero-full" src="' + esc(imgSz(c.image, 600)) + '" alt="">' : '') +
       '<div class="dhero-in">' +
         '<div class="dpills">' + pills + '</div>' +
         '<div class="dtitle">' + esc(c.name) + '</div>' +
@@ -1235,6 +1326,9 @@ function openDetail(key){
           (c.duration ? '<span>⏱ ' + esc(c.duration) + '</span>' : '') +
           '<span>' + (online ? '💻 أونلاين عبر زوم' : '🏛️ حضوري') + '</span>' +
         '</div>' +
+        /* مكان الدورة الحضورية — يطلع تلقائياً إذا عمود المكان معبّى بالشيت */
+        (!online && (c.location || c.place)
+          ? '<div class="dloc">📍 ' + locHtml(c.location || c.place) + '</div>' : '') +
       '</div>' +
     '</div>' +
     '<div class="dbody">' + body + '</div>' +
@@ -1244,11 +1338,12 @@ function openDetail(key){
         '<button class="dshare" onclick="shareCourse(\'' + c._key + '\')" title="شارك الدورة">🔗 شارك</button>' +
         '<button class="dadd' + (added ? ' added' : '') + '" id="dAdd" ' +
           (full ? 'disabled' : 'onclick="addFromDetail(\'' + c.id + '\')"') + '>' +
-          (full ? 'المقاعد مكتملة' : (added ? '✓ في السلة — اذهب للسلة' : 'أضف للسلة')) + '</button>' +
+          (full ? 'المقاعد مكتملة' : (added ? '✓ في السلة — اذهب للسلة' : addLabel(c))) + '</button>' +
       '</div>' +
     '</div>';
 
   document.getElementById('dov').classList.add('on');
+  document.getElementById('dov').scrollTop = 0;
   document.body.style.overflow = 'hidden';
   history.replaceState({}, '', shareUrl('course', c));
 }
@@ -1364,7 +1459,7 @@ function openPkg(key){
   document.getElementById('dbox').innerHTML =
     '<button class="dclose" onclick="closeDetail()">✕</button>' +
     '<div class="dhero">' +
-      (p.image ? '<div class="dhero-img" style="background-image:url(\'' + esc(p.image) + '\')"></div>' : '') +
+      (p.image ? '<div class="dhero-img" style="background-image:url(\'' + esc(imgSz(p.image, 200)) + '\')"></div>' : '') +
       '<div class="dhero-in">' +
         '<div class="dpills">' + pills + '</div>' +
         '<div class="dtitle">' + esc(p.name) + '</div>' +
@@ -1383,6 +1478,7 @@ function openPkg(key){
     '</div>';
 
   document.getElementById('dov').classList.add('on');
+  document.getElementById('dov').scrollTop = 0;
   document.body.style.overflow = 'hidden';
   history.replaceState({}, '', shareUrl('package', p));
 }
@@ -1423,12 +1519,12 @@ function renderSubs(){
 
     return '<div class="sub-card' + (best ? ' best' : '') + '">' +
       (best ? '<div class="sub-flag">الأوفر — السنة مجاناً</div>' : '') +
-      '<div class="sub-certs">' + ar(p.certs) + ' شهادة معتمدة</div>' +
+      '<div class="sub-certs">' + nCerts(p.certs) + '</div>' +
       '<div class="sub-price">' + ar(p.price) + ' <small>د.ك</small></div>' +
       '<div class="sub-val">' + val + '</div>' +
       '<ul class="sub-list">' +
         '<li>حضور غير محدود للدورات المجانية طول السنة</li>' +
-        '<li>' + ar(p.certs) + ' شهادة معتمدة من اختيارك</li>' +
+        '<li>' + nCerts(p.certs) + ' من اختيارك</li>' +
         '<li>خصم ١٠٪ على الدورات المدفوعة والباقات</li>' +
         '<li>خصم ١٠٪ على أي شهادة إضافية</li>' +
       '</ul>' +
@@ -1449,7 +1545,7 @@ function renderPkgs(){
 
     return '<div class="pcard">' +
       '<div class="pcard-top" onclick="openPkg(\'' + p._key + '\')">' +
-        (p.image ? '<div class="pcard-bg" style="background-image:url(\'' + esc(p.image) + '\')"></div>' : '') +
+        (p.image ? '<div class="pcard-bg" style="background-image:url(\'' + esc(imgSz(p.image, 500)) + '\')"></div>' : '') +
         '<div class="pcard-tin">' +
           '<span class="pcard-k">باقة' + (nC ? ' · ' + nCourses(nC) : '') + '</span>' +
           '<div class="pcard-n">' + esc(p.name) + '</div>' +
@@ -1469,6 +1565,59 @@ function renderPkgs(){
 }
 
 /* ===== HELPERS ===== */
+/* العدّ بالعربي الصحيح: باقي يوم / يومين / ٣ أيام / ١١ يوم */
+function daysTxt(n){
+  n = Number(n) || 0;
+  if(n === 1) return 'باقي يوم واحد';
+  if(n === 2) return 'باقي يومين';
+  if(n >= 3 && n <= 10) return 'باقي ' + ar(n) + ' أيام';
+  return 'باقي ' + ar(n) + ' يوم';
+}
+
+function nCerts(n){
+  n = Number(n) || 0;
+  if(n === 1) return 'شهادة معتمدة واحدة';
+  if(n === 2) return 'شهادتين معتمدتين';
+  if(n >= 3 && n <= 10) return ar(n) + ' شهادات معتمدة';
+  return ar(n) + ' شهادة معتمدة';
+}
+
+/* الدورة المجانية: "احجز مقعدك" أوضح من "أضف للسلة" */
+function addLabel(c){
+  return (c && c.isFree) ? 'احجز مجاناً' : 'أضف للسلة';
+}
+
+/* صور درايف: نطلب الحجم المناسب للعرض بدل الصورة الكاملة */
+function imgSz(u, w){
+  u = String(u || '');
+  if(u.indexOf('drive.google.com/thumbnail') === -1) return u;
+  if(/[?&]sz=/.test(u)) return u.replace(/([?&]sz=)[^&]*/, '$1w' + w);
+  return u + (u.indexOf('?') > -1 ? '&' : '?') + 'sz=w' + w;
+}
+
+/* المكان: لو رابط خرائط نخليه زر، ولو نص نعرضه كما هو */
+function locHtml(v){
+  v = String(v || '').trim();
+  if(/^https?:\/\//.test(v)) return '<a href="' + esc(v) + '" target="_blank" rel="noopener">افتح الموقع على الخريطة</a>';
+  return esc(v);
+}
+
+/* قائمة الجوال */
+function toggleMenu(){
+  const n = document.getElementById('navLinks');
+  const open = n.classList.toggle('open');
+  document.getElementById('burger').textContent = open ? '✕' : '☰';
+}
+function closeMenu(){
+  const n = document.getElementById('navLinks');
+  if(n) n.classList.remove('open');
+  const b = document.getElementById('burger');
+  if(b) b.textContent = '☰';
+}
+document.addEventListener('click', function(e){
+  const n = document.getElementById('navLinks');
+  if(n && n.classList.contains('open') && !e.target.closest('.nav-right')) closeMenu();
+});
 function daysLeft(d){
   const p = String(d || '').split('-');
   if(p.length < 3) return null;

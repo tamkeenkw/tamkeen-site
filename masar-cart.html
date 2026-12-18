@@ -23,6 +23,9 @@ src="https://www.facebook.com/tr?id=2012479919334361&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel -->
 
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -259,6 +262,41 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
 .dots span{display:inline-block;width:8px;height:8px;background:var(--crimson);border-radius:50%;margin:0 3px;animation:b 1.2s infinite;}
 .dots span:nth-child(2){animation-delay:.2s} .dots span:nth-child(3){animation-delay:.4s}
 @keyframes b{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-8px);opacity:1}}
+
+/* ===== تحسينات الجوال ===== */
+.f input[type=tel],.f input[type=email]{direction:ltr;text-align:right;}
+.f-hint{font-size:12px;font-weight:700;color:var(--muted);margin:-4px 0 12px;line-height:1.6;}
+.gone{background:var(--gold-bg);border-radius:14px;padding:12px 15px;margin-bottom:14px;
+  font-size:13px;font-weight:800;color:var(--gold);line-height:1.7;}
+
+/* شريط الدفع الثابت تحت الشاشة — بالجوال بس، ويختفي لما زر الدفع الأصلي يكون قدامه */
+.mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;
+  border-top:1.5px solid rgba(92,15,15,.1);box-shadow:0 -8px 24px rgba(92,15,15,.1);
+  padding:11px 16px;padding-bottom:max(11px, env(safe-area-inset-bottom));
+  align-items:center;justify-content:space-between;gap:12px;}
+.mbar-l{font-size:12px;font-weight:800;color:var(--muted);}
+.mbar-v{font-size:19px;font-weight:900;color:var(--crimson);line-height:1.2;}
+.mbar-b{background:var(--crimson);color:#fff;border:none;border-radius:100px;padding:13px 24px;
+  font-family:'Tajawal',sans-serif;font-size:14.5px;font-weight:900;cursor:pointer;white-space:nowrap;}
+.mbar-b.locked{background:var(--cream-2);color:var(--muted);}
+
+@media(max-width:840px){
+  .mbar.show{display:flex;}
+  .wrap{padding-bottom:110px;}
+  .side{position:static;}
+  input, select, textarea{font-size:16px!important;}  /* يمنع زوم الآيفون التلقائي */
+  .item-k{font-size:11px;}
+  .item-m{font-size:12.5px;}
+  .cp b{font-size:13.5px;}
+  .cp span{font-size:12.5px;}
+  .cp{padding:12px 8px;}
+  .rm{font-size:13px;padding:8px 10px;}
+  .plan-b{font-size:11px;}
+  .plan-add{padding:10px;font-size:13px;}
+  .note{font-size:12px;}
+  .f .er{font-size:12px;}
+  .padd{width:38px;height:38px;}
+}
 </style>
 </head>
 <body>
@@ -276,6 +314,11 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
   <div id="resView" style="display:none;"></div>
 </div>
 
+<div class="mbar" id="mbar">
+  <div><div class="mbar-l">المجموع</div><div class="mbar-v" id="mbarV">—</div></div>
+  <button class="mbar-b" id="mbarB" onclick="goPay()">أكمل الطلب ←</button>
+</div>
+
 <script>
 const API  = 'https://script.google.com/macros/s/AKfycbzdbbZqhVSENHtXhF366KpzZRDKMazE3hKJlrhxUSzS9h3r945KL7eqtxAAWHYcX-yCMA/exec';
 const KEY  = 'masar_cart';
@@ -289,29 +332,98 @@ function readCart(){ try{ return JSON.parse(localStorage.getItem(KEY) || '[]'); 
 function writeCart(c){ try{ localStorage.setItem(KEY, JSON.stringify(c)); }catch(e){} }
 
 /* ===== بداية ===== */
-(async function init(){
+/* تنفذ في آخر السكربت — بعد ما كل المتغيرات تنعرّف */
+async function init(){
   const q = new URLSearchParams(location.search);
   if(q.get('order')){ await verify(q.get('order'), q.get('tap_id')); return; }
 
   CART = readCart();
-  try{
-    const r = await fetch(API + '?action=getPublic');
-    const d = await r.json();
-    DATA.courses  = d.courses  || [];
-    DATA.packages = d.packages || [];
-  }catch(e){}
-  try{
-    const r2 = await fetch(API + '?action=plans');
-    const d2 = await r2.json();
-    PLANS = d2.plans || [];
-    CERTP = d2.certPrice || 15;
-    if(d2.bnpl) BNPL = d2.bnpl;
-  }catch(e){}
 
+  /* السلة فاضية؟ نعرض الرسالة فوراً بدون ما ننطر السكربت */
+  if(CART.length === 0){
+    showCart();
+    render();
+    return;
+  }
+
+  /* نفس النسخة الي حفظتها صفحة الدورات — السلة تطلع فوراً */
+  const cached = readData();
+  if(cached){
+    applyData(cached);
+    showCart();
+    render(true);   /* true = لا نشيل شي من السلة على بيانات قديمة */
+  }
+
+  const fresh = await fetchData();
+  if(fresh){
+    const old = cached || {};
+    const merged = {
+      courses:   fresh.courses   !== null ? fresh.courses   : (old.courses   || []),
+      packages:  fresh.packages  !== null ? fresh.packages  : (old.packages  || []),
+      plans:     fresh.plans     !== null ? fresh.plans     : (old.plans     || []),
+      certPrice: fresh.certPrice !== null ? fresh.certPrice : (old.certPrice || 15),
+      bnpl:      fresh.bnpl      !== null ? fresh.bnpl      : (old.bnpl      || null)
+    };
+    saveData(merged);
+    applyData(merged);
+    showCart();
+    render();
+  }else if(!cached){
+    showCart();
+    render();
+  }
+}
+
+function showCart(){
   document.getElementById('loading').style.display = 'none';
   document.getElementById('cartView').style.display = 'block';
-  render();
-})();
+}
+
+/* ===== البيانات ===== */
+const DKEY = 'masar_data_v1';
+function readData(){ try{ return JSON.parse(localStorage.getItem(DKEY) || 'null'); }catch(e){ return null; } }
+function saveData(d){ try{ localStorage.setItem(DKEY, JSON.stringify(d)); }catch(e){} }
+
+/* الطلبين بنفس الوقت */
+async function fetchData(){
+  const get = function(action){
+    return fetch(API + '?action=' + action)
+      .then(function(r){ return r.json(); })
+      .catch(function(){ return null; });
+  };
+  const res = await Promise.all([get('getPublic'), get('plans')]);
+  const pub = res[0], pl = res[1];
+  if(!pub && !pl) return null;
+  return {
+    courses:   pub ? (pub.courses  || []) : null,
+    packages:  pub ? (pub.packages || []) : null,
+    plans:     pl  ? (pl.plans     || []) : null,
+    certPrice: pl  ? (pl.certPrice || 15) : null,
+    bnpl:      pl  ? (pl.bnpl      || null) : null
+  };
+}
+
+function applyData(d){
+  const src = JSON.parse(JSON.stringify(d || {}));
+  /* الدورات الي تاريخها راح ما تنعرض ولا تنضاف */
+  DATA.courses  = (src.courses || []).filter(function(c){
+    const n = daysLeft(c.date);
+    return n === null || n >= 0;
+  });
+  DATA.packages = src.packages || [];
+  PLANS = src.plans || [];
+  CERTP = src.certPrice || 15;
+  if(src.bnpl) BNPL = src.bnpl;
+}
+
+function daysLeft(d){
+  const p = String(d || '').split('-');
+  if(p.length < 3) return null;
+  const t = new Date(Number(p[2]), Number(p[1]) - 1, Number(p[0]));
+  if(isNaN(t.getTime())) return null;
+  const now = new Date(); now.setHours(0,0,0,0);
+  return Math.round((t - now) / 86400000);
+}
 
 /* ═════════ قناة واتساب ═════════
    تظهر بعد نجاح التسجيل فقط — مو وقت فشل الدفع */
@@ -512,15 +624,32 @@ function calc(){
 }
 
 /* ===== العرض ===== */
-function render(){
+let GONE = 0;   /* كم عنصر انشال لأنه انتهى أو اختفى */
+
+function render(soft){
   const v = document.getElementById('cartView');
-  CART = CART.filter(function(it){ return !!find(it.kind, it.id); });
-  writeCart(CART);
+
+  /* نحفظ الي كتبه العميل — عشان تطبيق الكود أو حذف دورة ما يمسح بياناته */
+  const keep = {};
+  ['iPhone','iName','iEmail'].forEach(function(id){
+    const el = document.getElementById(id);
+    if(el) keep[id] = el.value;
+  });
+
+  if(!soft){
+    const before = CART.length;
+    CART = CART.filter(function(it){ return !!find(it.kind, it.id); });
+    GONE += before - CART.length;
+    writeCart(CART);
+  }
 
   if(CART.length === 0){
+    setMbar(null);
     v.innerHTML = '<div class="empty"><div class="empty-i">🛒</div>' +
       '<div class="empty-t">السلة فارغة</div>' +
-      '<div class="empty-s">اختر دوراتك أو باقتك وارجع هنا لإتمام التسجيل</div>' +
+      '<div class="empty-s">' + (GONE > 0
+        ? 'الدورات الي كانت بسلتك انتهى موعدها — شوف الجدول الجديد'
+        : 'اختر دوراتك أو باقتك وارجع هنا لإتمام التسجيل') + '</div>' +
       '<a href="/masar">تصفح الدورات ←</a></div>';
     return;
   }
@@ -528,6 +657,8 @@ function render(){
   v.innerHTML =
     '<div class="h1">سلة التسجيل</div>' +
     '<div class="sub">راجع اختياراتك قبل إتمام الدفع</div>' +
+    (GONE > 0 ? '<div class="gone">ℹ️ شلنا ' + (GONE === 1 ? 'دورة وحدة' : ar(GONE) + ' عناصر') +
+      ' من سلتك لأن موعدها انتهى أو ما عادت متاحة.</div>' : '') +
     '<div id="memBox"></div>' +
     '<div class="grid"><div><div id="itemsBox"></div>' +
       '<button class="addbtn" id="addBtn" onclick="togglePicker()">+ أضف دورة إضافية</button>' +
@@ -538,19 +669,63 @@ function render(){
       '<div id="cpBox"></div>' +
       '<div id="bnplBox"></div>' +
       '<div style="height:14px;"></div>' +
-      '<div class="f" id="w-p"><label>رقم الواتساب *</label>' +
-        '<input type="tel" id="iPhone" placeholder="XXXXXXXX" oninput="onPhone()">' +
-        '<div class="er">أدخل رقم واتساب صحيح</div></div>' +
-      '<div class="f" id="w-n"><label>الاسم الكامل *</label>' +
-        '<input type="text" id="iName" placeholder="الاسم الكامل"><div class="er">أدخل اسمك الكامل</div></div>' +
-      '<div class="f" id="w-e"><label>البريد الإلكتروني *</label>' +
-        '<input type="email" id="iEmail" placeholder="example@email.com"><div class="er">أدخل بريد إلكتروني صحيح</div></div>' +
+      '<div class="f" id="w-p"><label for="iPhone">رقم الواتساب *</label>' +
+        '<input type="tel" id="iPhone" placeholder="مثال: 9xxxxxxx" inputmode="tel" autocomplete="tel" oninput="onPhone()">' +
+        '<div class="er">أدخل رقم واتساب صحيح (٨ أرقام)</div></div>' +
+      '<div class="f-hint">لو سجّلت عندنا قبل، نعبّي اسمك وإيميلك تلقائياً من رقمك</div>' +
+      '<div class="f" id="w-n"><label for="iName">الاسم الكامل *</label>' +
+        '<input type="text" id="iName" placeholder="الاسم كما تبيه بالشهادة" autocomplete="name"><div class="er">أدخل اسمك الكامل</div></div>' +
+      '<div class="f" id="w-e"><label for="iEmail">البريد الإلكتروني *</label>' +
+        '<input type="email" id="iEmail" placeholder="example@email.com" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false"><div class="er">أدخل بريد إلكتروني صحيح</div></div>' +
       '<button class="pay" id="payBtn" onclick="checkout()">' +
         '<span id="payTxt">إتمام الطلب</span><div class="sp" id="paySp"></div></button>' +
       '<div class="note">الدفع عبر بوابة تاب الآمنة<br>ما ينحسب الطلب إلا بعد تأكيد الدفع</div>' +
     '</div></div>';
 
+  Object.keys(keep).forEach(function(id){
+    const el = document.getElementById(id);
+    if(el && keep[id]) el.value = keep[id];
+  });
+
   paint();
+  watchPay();
+}
+
+/* ===== شريط الدفع الثابت بالجوال ===== */
+let PAY_VISIBLE = false, PAY_IO = null;
+
+function watchPay(){
+  const btn = document.getElementById('payBtn');
+  if(!btn || !('IntersectionObserver' in window)) return;
+  if(PAY_IO) PAY_IO.disconnect();
+  PAY_IO = new IntersectionObserver(function(en){
+    PAY_VISIBLE = en[0].isIntersecting;
+    const m = document.getElementById('mbar');
+    if(m) m.classList.toggle('show', !PAY_VISIBLE && CART.length > 0);
+  }, { threshold:.1 });
+  PAY_IO.observe(btn);
+}
+
+function setMbar(total, locked){
+  const m = document.getElementById('mbar');
+  if(!m) return;
+  if(total === null){ m.classList.remove('show'); return; }
+  document.getElementById('mbarV').textContent = (total === 0 ? 'مجاني' : ar(total) + ' د.ك');
+  const b = document.getElementById('mbarB');
+  b.textContent = locked ? 'اختر نوع تسجيلك' : 'أكمل الطلب ←';
+  b.className = 'mbar-b' + (locked ? ' locked' : '');
+  m.classList.toggle('show', !PAY_VISIBLE);
+}
+
+/* الزر يودّيه للخطوة الناقصة: اختيار الشهادة، ولا البيانات */
+function goPay(){
+  const need = document.querySelector('.certpick.need');
+  if(need){ need.scrollIntoView({ behavior:'smooth', block:'center' }); return; }
+  const ph = document.getElementById('iPhone');
+  if(ph){
+    ph.scrollIntoView({ behavior:'smooth', block:'center' });
+    setTimeout(function(){ if(!ph.value) ph.focus(); }, 450);
+  }
 }
 
 function paint(){
@@ -583,7 +758,7 @@ function paintMember(c){
 
   if(c.subPlan){
     b.innerHTML = '<div class="mem on"><div class="mem-t">🎫 اشتراكك مضاف للسلة</div>' +
-      '<div class="mem-s">خصم ١٠٪ و' + ar(c.subPlan.certs) + ' شهادة مطبّقين على هذا الطلب — والدورات المجانية مفتوحة لك بلا حدود</div></div>';
+      '<div class="mem-s">خصم ١٠٪ و' + nCerts(c.subPlan.certs) + ' مطبّقين على هذا الطلب — والدورات المجانية مفتوحة لك بلا حدود</div></div>';
     return;
   }
 
@@ -605,7 +780,7 @@ function paintMember(c){
       return '<div class="plan' + (best ? ' best' : '') + '">' +
         (best ? '<div class="plan-b">الأوفر</div>' : '') +
         '<div class="plan-p">' + ar(p.price) + ' <small>د.ك</small></div>' +
-        '<div class="plan-c">' + ar(p.certs) + ' شهادة معتمدة</div>' + val +
+        '<div class="plan-c">' + nCerts(p.certs) + '</div>' + val +
         '<button class="plan-add" onclick="addSub(\'' + p.id + '\')">أضف للسلة</button>' +
       '</div>';
     }).join('') + '</div></div>';
@@ -624,14 +799,14 @@ function paintItems(c){
       return '<div class="item"><div class="item-ph">🎫</div><div class="item-b">' +
         '<span class="item-k k-s">اشتراك سنوي</span>' +
         '<div class="item-n">' + esc(o.name) + '</div>' +
-        '<div class="item-m">دورات مجانية بلا حدود سنة كاملة · ' + ar(o.certs) +
-          ' شهادة معتمدة · خصم ١٠٪ على الدورات المدفوعة والباقات والشهادات الإضافية</div>' +
+        '<div class="item-m">دورات مجانية بلا حدود سنة كاملة · ' + nCerts(o.certs) +
+          ' · خصم ١٠٪ على الدورات المدفوعة والباقات والشهادات الإضافية</div>' +
         '<div class="item-f"><span class="item-p">' + ar(o.price) + ' د.ك</span>' +
         '<button class="rm" onclick="rm(' + i + ')">✕ إزالة</button></div>' +
         '</div></div>';
     }
 
-    const img = o.image ? '<img src="' + esc(o.image) + '" alt="">'
+    const img = o.image ? '<img src="' + esc(imgSz(o.image, 240)) + '" alt="" decoding="async">'
       : '<div class="item-ph">' + (it.kind === 'package' ? '📦' : esc(initial(o.trainer))) + '</div>';
 
     let meta = '', cert = '', inc = '';
@@ -689,6 +864,8 @@ function paintSummary(c){
 
   const t   = document.getElementById('payTxt');
   const btn = document.getElementById('payBtn');
+
+  setMbar(after, c.undecided > 0);
 
   if(c.undecided > 0){
     if(t) t.textContent = 'اختر نوع تسجيلك أولاً';
@@ -955,7 +1132,7 @@ function paintList(){
 
   el.innerHTML = rows.map(function(o){
     const img = o.image
-      ? '<img src="' + esc(o.image) + '" alt="">'
+      ? '<img src="' + esc(imgSz(o.image, 140)) + '" alt="" loading="lazy">'
       : '<div class="prow-ph">' + (PICK_TAB === 'package' ? '📦' : esc(initial(o.trainer))) + '</div>';
 
     let meta, price;
@@ -1008,10 +1185,15 @@ async function checkout(){
   const email = document.getElementById('iEmail').value.trim();
 
   let bad = false;
-  if(name.length < 3){ document.getElementById('w-n').classList.add('bad'); bad = true; }
   if(phone.length < 8){ document.getElementById('w-p').classList.add('bad'); bad = true; }
-  if(email.indexOf('@') < 1){ document.getElementById('w-e').classList.add('bad'); bad = true; }
-  if(bad) return;
+  if(name.length < 3){ document.getElementById('w-n').classList.add('bad'); bad = true; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ document.getElementById('w-e').classList.add('bad'); bad = true; }
+  if(bad){
+    /* نوديه لأول حقل ناقص بدل ما يدوّر بنفسه */
+    const first = document.querySelector('.f.bad input');
+    if(first){ first.scrollIntoView({ behavior:'smooth', block:'center' }); setTimeout(function(){ first.focus(); }, 400); }
+    return;
+  }
 
   document.getElementById('payBtn').disabled = true;
   document.getElementById('payTxt').style.display = 'none';
@@ -1041,6 +1223,7 @@ async function checkout(){
 
   if(d && d.ok && d.installment){
     writeCart([]);
+    setMbar(null);
     /* طلب تقسيط = عميل محتمل، مو شراء — الفلوس ما وصلت بعد */
     pxTrack('Lead', { value:Number(d.total || 0), currency:'KWD',
                       content_name:'طلب تقسيط ٤ دفعات' });
@@ -1099,6 +1282,7 @@ async function checkout(){
   }
 
   if(d && d.pending && d.order){
+    setMbar(null);
     document.getElementById('cartView').innerHTML =
       '<div class="res"><div class="res-i">⏳</div><div class="res-t">تم حفظ طلبك</div>' +
       '<div class="res-s">تعذّر فتح بوابة الدفع الآن — طلبك محفوظ وبيتواصل معك الفريق.</div>' +
@@ -1112,6 +1296,21 @@ async function checkout(){
 }
 
 /* ===== أدوات ===== */
+function nCerts(n){
+  n = Number(n) || 0;
+  if(n === 1) return 'شهادة معتمدة واحدة';
+  if(n === 2) return 'شهادتين معتمدتين';
+  if(n >= 3 && n <= 10) return ar(n) + ' شهادات معتمدة';
+  return ar(n) + ' شهادة معتمدة';
+}
+/* صور درايف بالحجم المطلوب بدل الصورة الكاملة */
+function imgSz(u, w){
+  u = String(u || '');
+  if(u.indexOf('drive.google.com/thumbnail') === -1) return u;
+  if(/[?&]sz=/.test(u)) return u.replace(/([?&]sz=)[^&]*/, '$1w' + w);
+  return u + (u.indexOf('?') > -1 ? '&' : '?') + 'sz=w' + w;
+}
+
 function r3(n){ return Math.round(Number(n) * 1000) / 1000; }
 function initial(t){ return String(t || '').replace(/أ\.|د\.|\s/g,'').charAt(0) || 'م'; }
 
@@ -1129,6 +1328,8 @@ function esc(s){
     return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c];
   });
 }
+
+init();
 </script>
 </body>
 </html>
