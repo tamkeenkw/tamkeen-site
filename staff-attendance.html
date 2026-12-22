@@ -263,6 +263,12 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
 .shift-list{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
 .shift-list div{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:700;color:var(--muted);padding:3px 2px}
 .shift-list b{color:var(--crimson)}
+
+/* ===== الدوام المرن ===== */
+.flx{display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--cream);border:1.6px solid var(--line);border-radius:14px;padding:12px 15px;margin:4px 0 12px;font-weight:800;font-size:13.5px;color:var(--crimson)}
+.flx .tm{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+.flx.done{background:var(--green-bg);border-color:rgba(46,125,50,.25);color:var(--green)}
+.flx small{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px}
 </style>
 </head>
 <body>
@@ -348,6 +354,7 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
         <button class="btn" id="btnIn" onclick="punch('checkin')">
           <span id="inTxt">تسجيل الدخول الآن</span><div class="spinner" id="inSp"></div>
         </button>
+        <div class="flx" id="flxBox"><span><span id="flxTxt">دوامك ينتهي الساعة —</span><small id="flxSub"></small></span><span class="tm" id="flxTimer"></span></div>
         <div class="brk" id="brkBox" style="display:none">
           <div class="brk-live" id="brkLive"><span>☕ بالبريك من <b id="brkSince">—</b></span><span class="tm" id="brkTimer">00:00</span></div>
           <button class="btn brk-btn" id="btnBrk" onclick="doBreak()">
@@ -625,6 +632,7 @@ function applyStatus(st){
   }
 
   applyBreak(st);
+  applyFlex(st);
 
   // المدة
   if(st.checkedOut && st.duration){
@@ -716,6 +724,12 @@ function getLocation(){
 /* ================== التسجيل ================== */
 function punch(action){
   var which = action==='checkin' ? 'in' : 'out';
+  /* الدوام المرن: تنبيه لو طلع قبل ما يكمّل ساعاته */
+  if(which==='out' && FLX.end && Date.now() < FLX.end){
+    var left = Math.ceil((FLX.end - Date.now())/60000);
+    var lt = left >= 60 ? Math.floor(left/60)+' ساعة و '+(left%60)+' دقيقة' : left+' دقيقة';
+    if(!confirm('باقي لك '+lt+' عشان تكمّل ساعات دوامك (ينتهي '+FLX.endTxt+').\n\nلو طلعت الحين ينحسب خروج مبكر. متأكد؟')) return;
+  }
   setBtn(which, true);
 
   getLocation().then(function(loc){
@@ -763,6 +777,31 @@ function punch(action){
   });
 }
 
+
+
+/* ================== الدوام المرن ================== */
+var FLX = { end:0, endTxt:'', timer:null };
+function flxAr(t){ var m = String(t||'').match(/(\d{1,2}):(\d{2})\s*(AM|PM)?/i); if(!m) return t||''; return (+m[1])+':'+m[2]+' '+((m[3]||'').toUpperCase()==='PM'?'م':'ص'); }
+function applyFlex(st){
+  var box = document.getElementById('flxBox'); if(!box) return;
+  if(FLX.timer){ clearInterval(FLX.timer); FLX.timer = null; }
+  FLX.end = 0;
+  var f = st.flex, working = st.onShift !== undefined ? !!st.onShift : (st.checkedIn && !st.checkedOut);
+  if(!f || !working || !f.endTime){ box.style.display = 'none'; return; }
+  FLX.endTxt = flxAr(f.endTime);
+  FLX.end = Date.now() + (f.leftSec||0)*1000;
+  document.getElementById('flxTxt').textContent = 'دوامك المرن ينتهي الساعة ' + FLX.endTxt;
+  document.getElementById('flxSub').textContent = (f.lateMin ? 'متأخر ' + f.lateMin + ' دقيقة عن آخر وقت للبصمة · ' : '') + f.hours + ' ساعات والبريك داخلها';
+  box.style.display = 'flex';
+  flxTick(); FLX.timer = setInterval(flxTick, 1000);
+}
+function flxTick(){
+  var sec = Math.max(0, Math.floor((FLX.end - Date.now())/1000)), box = document.getElementById('flxBox');
+  if(!sec){ box.classList.add('done'); document.getElementById('flxTimer').textContent = 'كمّلت ✓'; return; }
+  box.classList.remove('done');
+  var h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s2 = sec%60;
+  document.getElementById('flxTimer').textContent = h + ':' + ('0'+m).slice(-2) + ':' + ('0'+s2).slice(-2);
+}
 
 /* ================== البريك ================== */
 var BRK = { on:false, start:0, limit:30, done:0, timer:null };
@@ -1243,6 +1282,35 @@ var RP_FORMS = {
   }
 };
 
+/* النماذج الافتراضية — اللوحة (TMadmin) تقدر تعدّلها أو تضيف نماذج وتوزعها على الموظفين */
+var RP_DEFAULT = JSON.parse(JSON.stringify(RP_FORMS));
+var RP_LBL = {};            /* أسماء بنود انحذفت من النماذج (لعرض التقارير القديمة) */
+var RP_CFG = { name:'' };   /* إعدادات النماذج المحمّلة لهالموظف */
+function rpNormForm(f){
+  var out = { label: String(f.label||'تقرير'), sections: [] };
+  (f.sections||[]).forEach(function(x, i){
+    var sec = JSON.parse(JSON.stringify(x));
+    sec.num = rpAr(i+1);
+    sec.cols = (sec.cols||[]).map(function(c){ c.opts = Array.isArray(c.opts) ? c.opts : []; return c; });
+    if(!sec.freeText && !sec.fields){ sec.unit = sec.unit || 'صف'; sec.add = sec.add || ('إضافة ' + sec.unit + ' آخر'); }
+    if(sec.freeText && !sec.placeholder) sec.placeholder = 'اكتب هنا...';
+    out.sections.push(sec);
+  });
+  return out;
+}
+function rpApplyCfg(res){
+  RP_FORMS = JSON.parse(JSON.stringify(RP_DEFAULT));
+  RP_LBL = {};
+  if(res && res.forms){
+    Object.keys(res.forms).forEach(function(id){ if(res.forms[id] && (res.forms[id].sections||[]).length) RP_FORMS[id] = rpNormForm(res.forms[id]); });
+    RP_LBL = res.labels || {};
+  }
+  RP_CFG.mine = (res && res.mine) || '';
+  RP_CFG.loading = false;
+  RP.built = false;
+  rpInit();
+}
+
 /* أسماء أقسام وحقول النماذج القديمة (لعرض التقارير القديمة) */
 var RP_OLD = {"sec": {"inquiries": "الاستفسارات والتواصل", "topics": "أكثر استفسار كان على", "rooms": "التشغيل — القاعات المشغّلة", "staff": "حضور الموظفين", "newsubs": "الاشتراكات الجديدة اليوم", "expiring": "اشتراكات قاربت على الانتهاء", "solved": "مشكلة تم حلها", "urgent": "مشكلة تحتاج حل سريع", "income": "الأهداف — المدخول اليومي", "contacts": "التواصل مع الأعضاء", "bookings": "طلبات حجز الدورات", "tomorrow": "دورات الغد", "certs": "الشهادات قيد الدفع", "inst": "الدورات المؤسسية", "visits": "زيارات ولقاءات الجهات", "requests": "طلبات الجهات", "sales": "بيانات البيع اليوم", "followup": "عملاء المتابعة", "notinterested": "عملاء لم يهتموا", "recommend": "توصيات لتحسين البيع", "problems": "أبرز مشكلات اليوم"}, "col": {"inquiries.total": "إجمالي الاستفسارات", "inquiries.calls": "عدد الاتصالات", "inquiries.wa": "رسائل الواتساب", "topics.topic": "نوع الاستفسار", "topics.detail": "تفصيل (اختياري)", "topics.count": "العدد التقريبي", "rooms.room": "القاعة أو الشعبة", "rooms.stage": "المرحلة / المادة", "rooms.teacher": "المعلم", "rooms.students": "عدد الطلبة", "rooms.present": "الحضور الفعلي", "rooms.note": "ملاحظة (اختياري)", "staff.name": "اسم الموظف", "staff.state": "الحالة", "staff.note": "ملاحظة (اختياري)", "newsubs.student": "اسم الطالب", "newsubs.stage": "المرحلة", "newsubs.plan": "نوع الاشتراك", "newsubs.fee": "الرسوم", "newsubs.pay": "طريقة الدفع", "expiring.student": "اسم الطالب", "expiring.ends": "تاريخ الانتهاء", "expiring.contacted": "تم التواصل؟", "expiring.reply": "الرد", "expiring.advice": "التوصية", "solved.problem": "المشكلة", "solved.solution": "كيف تم الحل", "urgent.problem": "المشكلة", "urgent.need": "المطلوب من الإدارة", "urgent.level": "الأولوية", "income.cash": "كاش", "income.knet": "كي نت", "income.link": "لنك", "income.taly": "تالي", "income.total": "إجمالي المدخول", "contacts.member": "اسم العضو", "contacts.reason": "سبب التواصل", "contacts.result": "الوصف النهائي", "bookings.trainer": "اسم المدرب", "bookings.course": "اسم الدورة", "bookings.membership": "حالة العضوية", "bookings.date": "تاريخ الدورة", "bookings.mode": "نظام الدورة", "bookings.ctype": "نوع الدورة", "tomorrow.course": "اسم الدورة", "tomorrow.regs": "عدد المسجلين", "tomorrow.certs": "مستخرجو الشهادة", "tomorrow.remind": "حالة التذكير", "tomorrow.confirm": "التأكيد مع المدرب", "tomorrow.mode": "نظام الدورة", "certs.client": "اسم العميل", "certs.course": "اسم الدورة", "certs.contact": "حالة التواصل", "inst.course": "اسم الدورة", "inst.provider": "مقدم الدورة", "inst.membership": "حالة العضوية", "inst.org": "اسم الجهة", "visits.entity": "الجهة", "visits.dept": "القسم", "visits.withwho": "مع مَن", "visits.offered": "ما عُرض عليهم", "visits.reaction": "ردة الفعل", "requests.entity": "الجهة", "requests.request": "الطلب المحدد", "sales.client": "اسم العميل", "sales.phone": "رقم التلفون", "sales.course": "الدورة المسجّل فيها", "sales.before": "حالته قبل الاتصال", "followup.client": "اسم العميل", "followup.phone": "رقم التلفون", "followup.next": "تاريخ التواصل القادم", "notinterested.client": "اسم العميل", "notinterested.phone": "رقم التلفون", "notinterested.service": "اسم الخدمة", "notinterested.reason": "سبب الرفض", "problems.problem": "المشكلة", "problems.solution": "كيف تم الحل"}};
 
@@ -1273,7 +1341,19 @@ function rpAr(n){ var d='٠١٢٣٤٥٦٧٨٩'; return String(n).replace(/[0-9]/
 
 /* بناء النموذج عند فتح التبويب */
 function rpInit(){
-  RP.type = rpTypeFor(CUR.role || '');
+  document.getElementById('rpDateTxt').textContent = rpPretty(rpTodayISO());
+  /* أول مرة: نجيب نموذج هالموظف من النظام (لو الإدارة عدّلت البنود) */
+  if(RP_CFG.name !== CUR.name){
+    RP_CFG = { name:CUR.name, loading:true };
+    document.getElementById('rpForm').innerHTML = '<div class="rp-empty"><div class="rp-sp"></div>جاري تحميل النموذج...</div>';
+    api({ action:'forms', name:CUR.name, pass:CUR.pass }, 20000)
+      .then(function(res){ rpApplyCfg(res && res.ok ? res : null); })
+      .catch(function(){ rpApplyCfg(null); });
+    return;
+  }
+  if(RP_CFG.loading) return;
+  RP.type = (RP_CFG.mine && RP_FORMS[RP_CFG.mine]) ? RP_CFG.mine : rpTypeFor(CUR.role || '');
+  if(!RP_FORMS[RP.type]) RP.type = 'operations';
   document.getElementById('rpFormTitle').textContent = rpForm().label;
   if(!RP.built){ rpBuild(); RP.built=true; }
   document.getElementById('rpDateTxt').textContent = rpPretty(rpTodayISO());
@@ -1551,8 +1631,8 @@ function rpOpen(id){
     var rows=r.sections[k]; if(known[k] || !Array.isArray(rows) || !rows.length) return;
     var keys=[]; rows.forEach(function(o){ Object.keys(o||{}).forEach(function(c){ if(keys.indexOf(c)<0 && String(o[c]||'').trim()) keys.push(c); }); });
     if(!keys.length) return;
-    h += '<div class="rp-view-tt">'+esc(RP_OLD.sec[k]||k)+' — '+rpAr(rows.length)+'</div><div class="rp-tbwrap"><table class="rp-tb"><thead><tr>'
-      + keys.map(function(c){ return '<th>'+esc(RP_OLD.col[k+'.'+c]||c)+'</th>'; }).join('')+'</tr></thead><tbody>'
+    h += '<div class="rp-view-tt">'+esc(RP_OLD.sec[k]||RP_LBL[k]||k)+' — '+rpAr(rows.length)+'</div><div class="rp-tbwrap"><table class="rp-tb"><thead><tr>'
+      + keys.map(function(c){ return '<th>'+esc(RP_OLD.col[k+'.'+c]||RP_LBL[k+'.'+c]||c)+'</th>'; }).join('')+'</tr></thead><tbody>'
       + rows.map(function(o){ return '<tr>'+keys.map(function(c){ return '<td>'+esc(o[c]||'—')+'</td>'; }).join('')+'</tr>'; }).join('')
       + '</tbody></table></div>';
   });

@@ -314,6 +314,9 @@ th.num{text-align:center}
 .set-lim{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);font-weight:700}
 .set-lim input{width:70px;padding:6px 8px;border-radius:9px;border:1.5px solid var(--line);background:var(--cream);text-align:center;outline:none}
 .set-lim input:disabled{opacity:.4}
+.flex-box{display:none;align-items:center;gap:6px;flex-wrap:wrap;width:100%;background:#FFFCF8;border:1px dashed rgba(92,15,15,.2);border-radius:10px;padding:8px 10px;margin-top:4px;font-size:12.5px;color:var(--muted);font-weight:700}
+.flex-box.on{display:flex}
+.flex-box input{padding:6px 8px;border-radius:9px;border:1.5px solid var(--line);background:#fff;outline:none;font-size:13px}
 
 /* ===== PDF التقارير ===== */
 .rep-pdf{margin-right:auto;border:1px solid var(--line);background:#fff;color:var(--crimson);border-radius:8px;padding:3px 10px;font-size:12px;font-weight:800;cursor:pointer}
@@ -370,24 +373,6 @@ th.num{text-align:center}
 nav button .nb{background:#fff;color:var(--crimson);border-radius:20px;padding:0 7px;font-size:11px;font-weight:900;margin-right:5px}
 nav button.on .nb{background:var(--crimson);color:#fff}
 
-
-/* ===== طلبات الاسترجاع ===== */
-.rf-card{border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:10px;background:#fff;border-right:4px solid var(--yellow)}
-.rf-card.ok{border-right-color:var(--green)}
-.rf-card.no{border-right-color:var(--red);opacity:.85}
-.rf-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
-.rf-top b{font-size:16px}
-.rf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}
-.rf-grid div{background:var(--cream);border-radius:10px;padding:8px 11px}
-.rf-grid small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
-.rf-grid b{font-size:14px;word-break:break-word}
-.rf-iban{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--blue-bg);border:1px solid rgba(21,101,192,.15);border-radius:10px;padding:9px 12px;margin-top:9px}
-.rf-iban code{font-size:15px;font-weight:800;letter-spacing:1px;direction:ltr;unicode-bidi:isolate;flex:1;min-width:220px;color:var(--blue)}
-.rf-dec{margin-top:10px}
-.rf-dec textarea{width:100%;min-height:56px;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);outline:none;resize:vertical}
-.rf-dec textarea:focus{border-color:var(--crimson);background:#fff}
-.btn.ok{background:var(--green)} .btn.ok:hover{background:#1F6A24}
-.btn.no{background:var(--red)} .btn.no:hover{background:#A51F1F}
 /* ===== إيديو كلاود ===== */
 .edu-tbl tr.click{cursor:pointer}
 .edu-tbl tr.open td{background:#FFFCF8}
@@ -398,6 +383,28 @@ nav button.on .nb{background:var(--crimson);color:#fff}
 .edu-x{opacity:.5;text-decoration:line-through}
 .edu-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .edu-tools .search{margin:0;flex:1;min-width:200px}
+
+/* ===== بنود التقارير (منشئ النماذج) ===== */
+.fb-assign td{vertical-align:middle}
+.fb-assign select{padding:7px 9px;border-radius:9px;border:1.5px solid var(--line);background:var(--cream);font-size:13px;min-width:210px}
+.fb-forms{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.fb-sec{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#fff}
+.fb-sec-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fb-num{width:28px;height:28px;border-radius:50%;background:var(--crimson);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex-shrink:0}
+.fb-in{padding:8px 10px;border-radius:9px;border:1.5px solid var(--line);background:var(--cream);outline:none;font-size:13.5px}
+.fb-in:focus{border-color:var(--crimson);background:#fff}
+.fb-in.t{flex:1;min-width:180px;font-weight:800;font-size:14.5px}
+.fb-ic{border:0;background:var(--cream);border-radius:8px;padding:6px 9px;cursor:pointer;font-size:12.5px;font-weight:800;color:var(--muted)}
+.fb-ic:hover{background:var(--cream-2);color:var(--crimson)}
+.fb-ic.del:hover{background:var(--red-bg);color:var(--red)}
+.fb-cols{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.fb-col{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:5px 0}
+.fb-col .fb-in{font-size:13px;padding:6px 8px}
+.fb-col .lbl{flex:1;min-width:150px}
+.fb-col .opts{flex:1.4;min-width:180px}
+.fb-tot{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.fb-tot input{accent-color:var(--crimson)}
+.fb-hint{font-size:12px;color:var(--muted);margin-top:6px}
 </style>
 </head>
 <body>
@@ -432,7 +439,6 @@ nav button.on .nb{background:var(--crimson);color:#fff}
     <button data-v="trainers">المدربين</button>
     <button data-v="tasks">المهام</button>
     <button data-v="notices">النشرات والاستفسارات</button>
-    <button data-v="refunds">طلبات الاسترجاع <span class="nb" id="rfBadge" style="display:none"></span></button>
   </nav>
 </header>
 
@@ -446,7 +452,6 @@ nav button.on .nb{background:var(--crimson);color:#fff}
   <section class="view" id="v-trainers"></section>
   <section class="view" id="v-tasks"></section>
   <section class="view" id="v-notices"></section>
-  <section class="view" id="v-refunds"></section>
 </main>
 
 <div class="toast" id="toast"></div>
@@ -510,7 +515,6 @@ async function login(){
     fillMonths(d.months || []);
     $('gate').style.display = 'none';
     show(VIEW);
-    if (VIEW !== 'refunds') loadRefunds(true, true);   // عداد الطلبات بالقائمة
   }catch(e){
     PIN = '';
     $('pinErr').textContent = e.message;
@@ -542,8 +546,8 @@ $('nav').addEventListener('click', e => {
 function show(v){
   VIEW = v;
   document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v));
-  $('month').style.visibility = (v === 'trainers' || v === 'tasks' || v === 'notices' || v === 'mywork' || v === 'refunds') ? 'hidden' : 'visible';
-  ({ mywork: loadWork, edu: loadEdu, courses: loadCourses, demand: loadCourses, staff: loadStaff, reports: loadReports, trainers: loadTrainers, tasks: loadTasks, notices: loadNotices, refunds: loadRefunds })[v]();
+  $('month').style.visibility = (v === 'trainers' || v === 'tasks' || v === 'notices' || v === 'mywork') ? 'hidden' : 'visible';
+  ({ mywork: loadWork, edu: loadEdu, courses: loadCourses, demand: loadCourses, staff: loadStaff, reports: loadReports, trainers: loadTrainers, tasks: loadTasks, notices: loadNotices })[v]();
 }
 function onMonth(){ show(VIEW); }
 function refresh(){ Object.keys(CACHE).forEach(k => { if (k !== 'staffList') delete CACHE[k]; }); show(VIEW); }
@@ -927,7 +931,9 @@ function daysTxt(days){
   return run ? DAY_SHORT[d[0]] + ' – ' + DAY_SHORT[d[d.length - 1]] : d.map(x => DAY_SHORT[x]).join('، ');
 }
 const ltr = x => `<span dir="ltr" style="unicode-bidi:isolate">${x}</span>`;
-const perTxt = sh => (sh.periods || []).map(p => ltr(p.start + ' – ' + p.end)).join(' و ');
+const perTxt = sh => sh.flex ? 'مرن: يبصم ' + ltr(sh.flex.from + ' – ' + sh.flex.to) + ' ويكمّل ' + sh.flex.hours + ' ساعات'
+  : (sh.periods || []).map(p => ltr(p.start + ' – ' + p.end)).join(' و ');
+const hm12 = t => { const m = String(t || '').match(/^(\d{1,2}):(\d{2})/); if (!m) return t || ''; const h = +m[1]; return (h % 12 || 12) + ':' + m[2] + ' ' + (h < 12 ? 'ص' : 'م'); };
 function shiftTxt(sh){ return `<b>${daysTxt(sh.days)}</b> · <b>${perTxt(sh)}</b> · سماحية ${sh.grace} د`; }
 
 async function loadStaff(){
@@ -970,7 +976,7 @@ function renderStaff(d){
     h += `<div class="card"><h3>حضور اليوم <span class="sub">${DAYS_AR[new Date(d.today + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long' })] || ''} ${fmtDate(d.today)} · الساعة ${esc(d.now)}</span></h3>` +
       d.staff.map(s => `<div class="today-row"><b>${esc(s.name)}</b>
         <span class="t">${s.today && s.today.sessions ? s.today.sessions.map(x => esc(x.in || '—') + ' ← ' + esc(x.out || '…')).join('<br>') : ''}</span>
-        <span class="t">${perTxt(s.shift)}</span>${todayPill(s.today)}${(() => {
+        <span class="t">${perTxt(s.shift)}</span>${todayPill(s.today)}${s.today && s.today.flexOut ? ` <span class="pill p-blue">${s.today.inside ? 'ينتهي دوامه' : 'كان ينتهي'} ${ltr(hm12(s.today.flexOut))}</span>` : ''}${(() => {
           const t = bOf(s.name).days[d.today];
           if (!t) return '';
           if (t.open) return ` <span class="pill p-blue">☕ بالبريك من ${esc(t.since)}</span>`;
@@ -1064,6 +1070,11 @@ function renderPunchSet(){
         <label class="tg"><input type="checkbox" ${x.multi ? 'checked' : ''} onchange="PSET.list[${i}].multi=this.checked"><i></i>شفتين</label>
         <label class="tg"><input type="checkbox" ${x.breakAllowed ? 'checked' : ''} onchange="PSET.list[${i}].breakAllowed=this.checked;document.getElementById('lim${i}').disabled=!this.checked"><i></i>البريك</label>
         <span class="set-lim">الحد <input id="lim${i}" type="number" min="1" max="480" value="${x.breakLimit}" ${x.breakAllowed ? '' : 'disabled'} onchange="PSET.list[${i}].breakLimit=+this.value||${PSET.def}"> دقيقة باليوم</span>
+        <label class="tg"><input type="checkbox" ${x.flex ? 'checked' : ''} onchange="PSET.list[${i}].flex=this.checked;document.getElementById('fx${i}').classList.toggle('on',this.checked)"><i></i>دوام مرن</label>
+        <div class="flex-box ${x.flex ? 'on' : ''}" id="fx${i}">يبصم من <input type="time" value="${x.flexFrom || '09:00'}" onchange="PSET.list[${i}].flexFrom=this.value">
+          إلى <input type="time" value="${x.flexTo || '11:00'}" onchange="PSET.list[${i}].flexTo=this.value">
+          ويكمّل <input type="number" min="1" max="16" step="0.5" style="width:64px" value="${x.flexHours || 8}" onchange="PSET.list[${i}].flexHours=+this.value||8"> ساعات (البريك داخلها)
+          <span style="width:100%;font-weight:500">التأخير يبدأ بعد آخر وقت للبصمة، ووقت خروجه = دخوله + الساعات (لو بصم قبل البداية تنحسب من البداية).</span></div>
       </div>`;
     }).join('') + `</div>
     <div class="sch-save"><button class="btn" id="psBtn" onclick="savePunchSet()">حفظ الإعدادات</button><button class="btn ghost" style="background:#fff" onclick="openPunchSet()">تراجع</button></div>`;
@@ -1073,7 +1084,7 @@ async function savePunchSet(){
   $('psBtn').disabled = true;
   try{
     await napi({ action: 'admin_saveSettings', list: PSET.list });
-    Object.keys(CACHE).forEach(k => { if (k.indexOf('b_') === 0) delete CACHE[k]; });
+    Object.keys(CACHE).forEach(k => { if (k.indexOf('b_') === 0 || k.indexOf('s_') === 0) delete CACHE[k]; });
     PSET = null; toast('تم حفظ الإعدادات ✓'); loadStaff();
   }catch(e){ toast(e.message); $('psBtn').disabled = false; }
 }
@@ -1196,11 +1207,216 @@ async function loadReports(){
   try{
     const ym = M() === 'all' ? new Date().toISOString().slice(0, 7) : M();
     const k = 'r_' + ym;
-    if (!CACHE[k]) CACHE[k] = await api({ action: 'reports', month: ym });
+    await Promise.all([
+      CACHE[k] ? null : api({ action: 'reports', month: ym }).then(d => { CACHE[k] = d; }),
+      CACHE.formsCfg ? null : napi({ action: 'admin_forms_get' }).then(d => { CACHE.formsCfg = d; fbMergeLabels(d.cfg); }, () => { CACHE.formsCfg = { cfg: null }; })
+    ]);
     renderReports(CACHE[k]);
   }catch(e){ errBox('v-reports', e.message); }
 }
 /* أسماء أقسام وحقول التقارير بالعربي (من نماذج صفحة الموظف) */
+
+/* ===== بنود التقارير — تتحكم بنموذج تقرير كل موظف (تنحفظ بسكربت الحضور) ===== */
+const FB_DEFAULT = {"center":{"label":"تقرير منسق العمليات التعليمية","sections":[{"key":"contacts","title":"التواصل مع أولياء الأمور والطلاب","add":"إضافة تواصل آخر","unit":"تواصل","cols":[{"k":"name","label":"الاسم"},{"k":"phone","label":"الرقم","type":"tel"},{"k":"reason","label":"السبب"},{"k":"status","label":"الحالة","type":"select","opts":["تم","بانتظار الرد","يحتاج متابعة","تم التحويل للإدارة"]}]},{"key":"sessToday","title":"حصص اليوم","add":"إضافة حصة أخرى","unit":"حصة","totals":[{"k":"students","label":"طالب"},{"k":"present","label":"حاضر"}],"cols":[{"k":"teacher","label":"المدرس"},{"k":"subject","label":"المادة"},{"k":"kind","label":"النوع","type":"select","opts":["خاصة","شعبة"]},{"k":"students","label":"عدد الطلاب","type":"number"},{"k":"present","label":"الحضور","type":"number"},{"k":"state","label":"حالة الحصة","type":"select","opts":["تمت","ألغيت","تأجلت"]}]},{"key":"sessTomorrow","title":"حصص الغد","add":"إضافة حصة أخرى","unit":"حصة","cols":[{"k":"teacher","label":"المدرس"},{"k":"subject","label":"المادة"},{"k":"remindTeacher","label":"تذكير المدرس","type":"select","opts":["تم","لم يتم"]},{"k":"remindStudents","label":"تذكير الطلاب","type":"select","opts":["تم","لم يتم"]},{"k":"room","label":"القاعة"},{"k":"state","label":"حالة الحصة","type":"select","opts":["مؤكدة","بانتظار التأكيد","مؤجلة","ملغية"]}]},{"key":"newsubs","title":"الاشتراكات الجديدة","add":"إضافة اشتراك آخر","unit":"اشتراك","totals":[{"k":"fee","label":"د.ك"}],"cols":[{"k":"student","label":"اسم الطالب"},{"k":"stage","label":"المرحلة","type":"select","opts":["ابتدائي","متوسط","ثانوي"]},{"k":"plan","label":"الباقة","type":"select","opts":["شهري","كورس","خاصة","مكثف"]},{"k":"fee","label":"المبلغ","type":"number"},{"k":"pay","label":"طريقة الدفع","type":"select","opts":["كاش","كي نت","لنك","تالي","آجل"]}]},{"key":"expiring","title":"اشتراكات قاربت على الانتهاء","add":"إضافة طالب آخر","unit":"طالب","cols":[{"k":"student","label":"اسم الطالب"},{"k":"ends","label":"تاريخ الانتهاء","type":"date"},{"k":"contacted","label":"تم التواصل؟","type":"select","opts":["تم التواصل","لم يتم","لم يرد"]},{"k":"reply","label":"الرد","type":"select","opts":["سيجدد","يفكر","لن يجدد","لم يرد"]}]},{"key":"needs","title":"الاحتياجات والنواقص","add":"إضافة بند آخر","unit":"بند","cols":[{"k":"item","label":"المطلوب / الناقص"},{"k":"level","label":"الأولوية","type":"select","opts":["عاجل اليوم","خلال أسبوع","متابعة"]}]},{"key":"issues","title":"المشكلات والشكاوى","add":"إضافة مشكلة أخرى","unit":"مشكلة","cols":[{"k":"client","label":"اسم العميل"},{"k":"phone","label":"رقم التلفون","type":"tel"},{"k":"problem","label":"المشكلة"},{"k":"state","label":"حالة المشكلة","type":"select","opts":["تم حلها","تم تحويلها للإدارة"]}]}]},"operations":{"label":"تقرير منسق العمليات التدريبية","sections":[{"key":"trainers","title":"التواصل مع المدربين","add":"إضافة مدرب آخر","unit":"مدرب","cols":[{"k":"trainer","label":"اسم المدرب"},{"k":"reason","label":"السبب"},{"k":"status","label":"الحالة","type":"select","opts":["تم","بانتظار الرد","يحتاج متابعة","تم التحويل للإدارة"]}]},{"key":"coursesToday","title":"دورات اليوم","add":"إضافة دورة أخرى","unit":"دورة","totals":[{"k":"attended","label":"حاضر"},{"k":"certs","label":"شهادة"}],"cols":[{"k":"course","label":"اسم الدورة"},{"k":"trainer","label":"المدرب"},{"k":"regs","label":"المسجلين","type":"number"},{"k":"attended","label":"الحضور","type":"number"},{"k":"certs","label":"الشهادات المستخرجة","type":"number"}]},{"key":"tomorrow","title":"دورات الغد","add":"إضافة دورة أخرى","unit":"دورة","cols":[{"k":"course","label":"اسم الدورة"},{"k":"regs","label":"المسجلين","type":"number"},{"k":"remindTrainer","label":"تذكير المدرب","type":"select","opts":["تم","لم يتم"]},{"k":"remindTrainees","label":"تذكير المتدربين","type":"select","opts":["تم","لم يتم"]},{"k":"room","label":"القاعة التدريبية"},{"k":"state","label":"حالة الدورة","type":"select","opts":["مؤكدة","بانتظار التأكيد","مؤجلة","ملغية"]}]},{"key":"certsIssued","title":"الشهادات الصادرة","add":"إضافة دورة أخرى","unit":"دورة","totals":[{"k":"count","label":"شهادة"}],"cols":[{"k":"course","label":"اسم الدورة"},{"k":"from","label":"من رقم","type":"number"},{"k":"to","label":"إلى رقم","type":"number"},{"k":"count","label":"العدد","type":"number","readonly":true,"calc":"range"}]},{"key":"bookings","title":"طلبات حجز الدورات","add":"إضافة طلب آخر","unit":"طلب","cols":[{"k":"trainer","label":"اسم المدرب"},{"k":"course","label":"اسم الدورة"},{"k":"membership","label":"حالة العضوية","type":"select","opts":["عضوية فعالة","عضوية منتهية","غير عضو"]},{"k":"date","label":"تاريخ الدورة","type":"date"}]},{"key":"certs","title":"الشهادات قيد الدفع","add":"إضافة عميل آخر","unit":"شهادة","cols":[{"k":"client","label":"اسم العميل"},{"k":"course","label":"اسم الدورة"},{"k":"contact","label":"حالة التواصل","type":"select","opts":["تم التواصل","لم يرد","وعد بالدفع","رفض"]}]},{"key":"needs","title":"الاحتياجات والنواقص","add":"إضافة بند آخر","unit":"بند","cols":[{"k":"item","label":"المطلوب / الناقص"},{"k":"level","label":"الأولوية","type":"select","opts":["عاجل اليوم","خلال أسبوع","متابعة"]}]},{"key":"issues","title":"المشكلات والشكاوى","add":"إضافة مشكلة أخرى","unit":"مشكلة","cols":[{"k":"client","label":"اسم العميل"},{"k":"phone","label":"رقم التلفون","type":"tel"},{"k":"problem","label":"المشكلة"},{"k":"state","label":"حالة المشكلة","type":"select","opts":["تم حلها","تم تحويلها للإدارة"]}]}]},"reception":{"label":"تقرير خدمة العملاء","sections":[{"key":"counts","title":"أرقام اليوم","fields":true,"cols":[{"k":"visitors","label":"الزوار","type":"number"},{"k":"calls","label":"المكالمات","type":"number"},{"k":"wa","label":"رسائل الواتساب","type":"number"},{"k":"insta","label":"رسائل الإنستقرام","type":"number"}]},{"key":"leads","title":"العملاء المحتملين (تواصلوا معانا)","add":"إضافة عميل آخر","unit":"عميل","counts":[{"k":"state","v":"سجّل","label":"سجّل"}],"cols":[{"k":"name","label":"الاسم"},{"k":"phone","label":"الرقم","type":"tel"},{"k":"interest","label":"مهتم بـ","type":"select","opts":["تأسيس","تقوية","مذكرات","دورة تمكين","مسار","أخرى"]},{"k":"source","label":"من وين سمع عنا","type":"select","opts":["إنستقرام","واتساب","صديق","إعلان","مرّ على المعهد","أخرى"]},{"k":"state","label":"الحالة","type":"select","opts":["سجّل","يفكر","ما يناسبه"]}]},{"key":"marketing","title":"الاتصال بقائمة التسويق","add":"إضافة اتصال آخر","unit":"اتصال","counts":[{"k":"result","v":"رد","label":"رد"},{"k":"state","v":"سجّل","label":"سجّل"}],"cols":[{"k":"list","label":"اسم القائمة / الحملة"},{"k":"name","label":"اسم العميل"},{"k":"phone","label":"الرقم","type":"tel"},{"k":"result","label":"نتيجة الاتصال","type":"select","opts":["رد","ما رد","الرقم غلط","مغلق"]},{"k":"state","label":"الحالة","type":"select","opts":["سجّل","مهتم ويبي متابعة","حجز موعد","مو مهتم"]},{"k":"follow","label":"موعد المتابعة","type":"date"},{"k":"note","label":"ملاحظة (اختياري)"}]},{"key":"appointments","title":"المواعيد والحجوزات","add":"إضافة موعد آخر","unit":"موعد","cols":[{"k":"name","label":"الاسم"},{"k":"phone","label":"الرقم","type":"tel"},{"k":"service","label":"الخدمة"},{"k":"date","label":"التاريخ","type":"date"},{"k":"time","label":"الوقت","type":"time"},{"k":"confirmed","label":"تم التأكيد؟","type":"select","opts":["تم","لم يتم"]}]},{"key":"followups","title":"المتابعات المطلوبة","add":"إضافة متابعة أخرى","unit":"متابعة","cols":[{"k":"name","label":"الاسم"},{"k":"phone","label":"الرقم","type":"tel"},{"k":"reason","label":"سبب المتابعة"},{"k":"date","label":"موعد المتابعة","type":"date"}]},{"key":"needs","title":"الاحتياجات والنواقص","add":"إضافة بند آخر","unit":"بند","cols":[{"k":"item","label":"المطلوب / الناقص"},{"k":"level","label":"الأولوية","type":"select","opts":["عاجل اليوم","خلال أسبوع","متابعة"]}]},{"key":"issues","title":"المشكلات والشكاوى","add":"إضافة مشكلة أخرى","unit":"مشكلة","cols":[{"k":"client","label":"اسم العميل"},{"k":"phone","label":"رقم التلفون","type":"tel"},{"k":"problem","label":"المشكلة"},{"k":"state","label":"حالة المشكلة","type":"select","opts":["تم حلها","تم تحويلها للإدارة"]}]}]},"pr":{"label":"تقرير العلاقات العامة","sections":[{"key":"visits","title":"زيارات ولقاءات الجهات","add":"إضافة جهة أخرى","unit":"جهة","cols":[{"k":"entity","label":"الجهة"},{"k":"dept","label":"القسم"},{"k":"withwho","label":"مع مَن"},{"k":"offered","label":"ما عُرض عليهم"},{"k":"reaction","label":"ردة الفعل","type":"select","opts":["تواصل قريب","قيد الدراسة","رفض"]}]},{"key":"requests","title":"طلبات الجهات","add":"إضافة طلب آخر","unit":"طلب","cols":[{"k":"entity","label":"الجهة"},{"k":"request","label":"الطلب المحدد"}]}]},"sales":{"label":"تقرير المبيعات","sections":[{"key":"sales","title":"بيانات البيع اليوم","add":"إضافة عميل آخر","unit":"عميل","cols":[{"k":"client","label":"اسم العميل"},{"k":"phone","label":"رقم التلفون"},{"k":"course","label":"الدورة المسجّل فيها"},{"k":"before","label":"حالته قبل الاتصال","type":"select","opts":["عميل جديد","متابعة سابقة","مهتم سابقاً","استفسار قديم"]}]},{"key":"followup","title":"عملاء المتابعة","add":"إضافة عميل آخر","unit":"عميل","cols":[{"k":"client","label":"اسم العميل"},{"k":"phone","label":"رقم التلفون"},{"k":"next","label":"تاريخ التواصل القادم","type":"date"}]},{"key":"notinterested","title":"عملاء لم يهتموا","add":"إضافة عميل آخر","unit":"عميل","cols":[{"k":"client","label":"اسم العميل"},{"k":"phone","label":"رقم التلفون"},{"k":"service","label":"اسم الخدمة"},{"k":"reason","label":"سبب الرفض"}]},{"key":"recommend","title":"توصيات لتحسين البيع","freeText":true,"placeholder":"اكتب توصياتك لتحسين عملية البيع..."},{"key":"problems","title":"أبرز مشكلات اليوم","add":"إضافة مشكلة أخرى","unit":"مشكلة","cols":[{"k":"problem","label":"المشكلة"},{"k":"solution","label":"كيف تم الحل"}]}]}};
+const FB_TYPES = [['text', 'نص'], ['number', 'رقم'], ['date', 'تاريخ'], ['time', 'وقت'], ['tel', 'رقم تلفون'], ['select', 'قائمة اختيار']];
+const FB_KINDS = [['rows', 'جدول (صفوف تنضاف)'], ['fields', 'خانات (صف واحد)'], ['text', 'نص حر']];
+let FB = null;
+const fbClone = o => JSON.parse(JSON.stringify(o));
+const fbId = p => p + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+const fbKind = x => x.freeText ? 'text' : x.fields ? 'fields' : 'rows';
+function fbAuto(title){
+  const r = String(title || '');
+  if (/خدمة|عملاء|استقبال/.test(r)) return 'reception';
+  if (r.indexOf('علاقات') > -1) return 'pr';
+  if (r.indexOf('مبيعات') > -1) return 'sales';
+  if (/تعليمي|تدريس|مركز/.test(r)) return 'center';
+  return 'operations';
+}
+/* أسماء البنود الجديدة عشان تقارير الموظفين تنعرض صح باللوحة والـ PDF */
+function fbMergeLabels(cfg){
+  if (!cfg || !cfg.forms) return;
+  Object.keys(cfg.forms).forEach(id => {
+    const f = cfg.forms[id]; REP_TYPES[id] = f.label;
+    REP_TSEC[id] = REP_TSEC[id] || {}; REP_TCOL[id] = REP_TCOL[id] || {};
+    (f.sections || []).forEach(x => {
+      REP_TSEC[id][x.key] = x.title; REP_SEC[x.key] = REP_SEC[x.key] || x.title;
+      REP_TCOL[id][x.key] = REP_TCOL[id][x.key] || {};
+      (x.cols || []).forEach(c => { REP_TCOL[id][x.key][c.k] = c.label; REP_COL[c.k] = REP_COL[c.k] || c.label; });
+    });
+  });
+  Object.keys(cfg.labels || {}).forEach(k => { if (k.indexOf('.') < 0) REP_SEC[k] = REP_SEC[k] || cfg.labels[k]; });
+}
+async function openFormBuilder(){
+  loading('v-reports');
+  try{
+    const d = await napi({ action: 'admin_forms_get' });
+    const cfg = d.cfg ? fbClone(d.cfg) : { forms: {}, assign: {}, labels: {} };
+    Object.keys(FB_DEFAULT).forEach(id => { if (!cfg.forms[id]) cfg.forms[id] = fbClone(FB_DEFAULT[id]); });
+    cfg.assign = cfg.assign || {}; cfg.labels = cfg.labels || {};
+    /* نحفظ أسماء البنود الحالية قبل أي تعديل — لو انحذف بند، تقاريره القديمة تنعرض باسمه */
+    [FB_DEFAULT, cfg.forms].forEach(F => Object.keys(F).forEach(id => (F[id].sections || []).forEach(x => {
+      cfg.labels[x.key] = cfg.labels[x.key] || x.title;
+      (x.cols || []).forEach(c => { cfg.labels[x.key + '.' + c.k] = cfg.labels[x.key + '.' + c.k] || c.label; });
+    })));
+    FB = { cfg, staff: d.staff || [], sel: FB && cfg.forms[FB.sel] ? FB.sel : 'operations', fresh: !d.cfg };
+    renderFB();
+  }catch(e){ errBox('v-reports', e.message); }
+}
+function fbForm(){ return FB.cfg.forms[FB.sel]; }
+function renderFB(){
+  const forms = FB.cfg.forms, ids = Object.keys(forms), f = fbForm();
+  let h = `<div class="staff-bar"><h2 style="font-size:19px;font-weight:900;color:var(--crimson);flex:1">⚙︎ بنود التقارير</h2>
+      <button class="btn ghost sm" onclick="FB=null;loadReports()">رجوع للتقارير</button></div>
+    ${FB.fresh ? '<p class="note-line" style="margin:0 0 12px">هذي النماذج الحالية. عدّل اللي تبيه واضغط «حفظ» — الموظف يشوف التعديل أول ما يفتح تبويب «تقريري».</p>' : ''}
+    <div class="card"><h3>مين يعبي أي تقرير <span class="sub">«تلقائي» = حسب المسمى بتبويب الموظفين</span></h3>
+      <div class="tbl-wrap"><table class="fb-assign"><thead><tr><th>الموظف</th><th>المسمى</th><th>التقرير</th></tr></thead><tbody>` +
+      FB.staff.map((x, i) => {
+        const k = nqN(x.name), cur = FB.cfg.assign[k] || '', auto = fbAuto(x.title);
+        return `<tr><td><b>${esc(x.name)}</b></td><td style="color:var(--muted);font-size:13px">${esc(x.title || '—')}</td>
+          <td><select onchange="fbAssign(${i}, this.value)"><option value="">تلقائي ← ${esc((forms[auto] || {}).label || auto)}</option>
+          ${ids.map(id => `<option value="${id}" ${cur === id ? 'selected' : ''}>${esc(forms[id].label)}</option>`).join('')}</select></td></tr>`;
+      }).join('') + `</tbody></table></div></div>
+
+    <div class="card"><h3>النماذج <span class="sub">اختر نموذج عشان تعدّل بنوده</span></h3>
+      <div class="fb-forms">${ids.map(id => `<button class="chip ${FB.sel === id ? 'on' : ''}" onclick="fbSel('${id}')">${esc(forms[id].label)} <small>${forms[id].sections.length} بند</small></button>`).join('')}
+        <button class="chip" onclick="fbNewForm(false)">+ نموذج جديد</button>
+        <button class="chip" onclick="fbNewForm(true)">⎘ نسخة من هالنموذج</button></div>
+      <div class="fb-sec-h" style="margin-bottom:12px"><label style="font-size:12.5px;font-weight:800;color:var(--muted)">اسم النموذج</label>
+        <input class="fb-in t" value="${esc(f.label)}" oninput="fbForm().label=this.value">
+        ${FB_DEFAULT[FB.sel] ? `<button class="fb-ic" onclick="fbResetForm()">↺ رجّعه للأصلي</button>` : `<button class="fb-ic del" onclick="fbDelForm()">🗑 حذف النموذج</button>`}</div>` +
+      f.sections.map((x, i) => fbSecHtml(x, i, f.sections.length)).join('') +
+      `<button class="btn ghost sm" onclick="fbAddSec()">+ بند جديد</button>
+      <p class="fb-hint">«الملاحظات» موجودة تلقائياً آخر كل تقرير، فما تحتاج تضيفها كبند.</p>
+    </div>
+    <div class="sch-save"><button class="btn" id="fbBtn" onclick="fbSave()">حفظ بنود التقارير</button><button class="btn ghost" style="background:#fff" onclick="openFormBuilder()">تراجع عن التعديلات</button></div>`;
+  $('v-reports').innerHTML = h;
+}
+function fbSecHtml(x, i, n){
+  const kind = fbKind(x), tot = (x.totals || []).map(t => t.k);
+  let h = `<div class="fb-sec"><div class="fb-sec-h">
+      <span class="fb-num">${i + 1}</span>
+      <input class="fb-in t" value="${esc(x.title)}" placeholder="اسم البند" oninput="fbForm().sections[${i}].title=this.value">
+      <select class="fb-in" onchange="fbSetKind(${i}, this.value)">${FB_KINDS.map(([v, l]) => `<option value="${v}" ${kind === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      ${kind === 'rows' ? `<input class="fb-in" style="width:110px" value="${esc(x.unit || '')}" placeholder="الوحدة (عميل…)" title="تنكتب بالعدّاد وزر الإضافة: «+ إضافة عميل آخر»" oninput="fbSetUnit(${i}, this.value)">` : ''}
+      <button class="fb-ic" ${i ? '' : 'disabled'} onclick="fbMoveSec(${i},-1)">↑</button>
+      <button class="fb-ic" ${i < n - 1 ? '' : 'disabled'} onclick="fbMoveSec(${i},1)">↓</button>
+      <button class="fb-ic del" onclick="fbDelSec(${i})">🗑</button></div>`;
+  if (kind === 'text'){
+    h += `<div class="fb-cols"><input class="fb-in" style="width:100%" value="${esc(x.placeholder || '')}" placeholder="نص توضيحي داخل الخانة (اختياري)" oninput="fbForm().sections[${i}].placeholder=this.value"></div>`;
+  } else {
+    h += `<div class="fb-cols">` + (x.cols || []).map((c, j) => `<div class="fb-col">
+        <input class="fb-in lbl" value="${esc(c.label)}" placeholder="اسم الخانة" oninput="fbSetColLabel(${i},${j},this.value)">
+        <select class="fb-in" onchange="fbSetColType(${i},${j},this.value)" ${c.readonly ? 'disabled title="خانة محسوبة تلقائياً"' : ''}>${FB_TYPES.map(([v, l]) => `<option value="${v}" ${(c.type || 'text') === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+        ${c.type === 'select' ? `<input class="fb-in opts" value="${esc((c.opts || []).join('، '))}" placeholder="الخيارات مفصولة بفاصلة: تم، لم يتم" onchange="fbSetOpts(${i},${j},this.value)">` : ''}
+        ${kind === 'rows' && c.type === 'number' ? `<label class="fb-tot" title="يطلع مجموعها فوق البند"><input type="checkbox" ${tot.indexOf(c.k) > -1 ? 'checked' : ''} onchange="fbSetTot(${i},${j},this.checked)">يُجمع</label>` : ''}
+        ${c.readonly ? '<span class="pill p-gray">محسوبة</span>' : ''}
+        <button class="fb-ic" ${j ? '' : 'disabled'} onclick="fbMoveCol(${i},${j},-1)">↑</button>
+        <button class="fb-ic" ${j < x.cols.length - 1 ? '' : 'disabled'} onclick="fbMoveCol(${i},${j},1)">↓</button>
+        <button class="fb-ic del" onclick="fbDelCol(${i},${j})">✕</button></div>`).join('') +
+      `<button class="fb-ic" style="margin-top:4px" onclick="fbAddCol(${i})">+ خانة</button></div>`;
+  }
+  return h + '</div>';
+}
+function fbSel(id){ FB.sel = id; renderFB(); }
+function fbAssign(i, v){ const k = nqN(FB.staff[i].name); if (v) FB.cfg.assign[k] = v; else delete FB.cfg.assign[k]; }
+function fbSetUnit(i, v){ const x = fbForm().sections[i]; x.unit = v; x.add = 'إضافة ' + (v || 'صف') + ' آخر'; }
+function fbSetKind(i, v){
+  const x = fbForm().sections[i];
+  delete x.fields; delete x.freeText;
+  if (v === 'fields') x.fields = true;
+  if (v === 'text') x.freeText = true;
+  if (v === 'rows'){ x.unit = x.unit || 'صف'; x.add = 'إضافة ' + x.unit + ' آخر'; }
+  if (v !== 'text' && !(x.cols || []).length) x.cols = [{ k: fbId('c'), label: '', type: 'text' }];
+  renderFB();
+}
+function fbSetColLabel(i, j, v){ const x = fbForm().sections[i], c = x.cols[j]; c.label = v; (x.totals || []).forEach(t => { if (t.k === c.k && t.auto) t.label = v; }); }
+function fbSetColType(i, j, v){
+  const x = fbForm().sections[i], c = x.cols[j]; c.type = v;
+  if (v === 'select' && !(c.opts || []).length) c.opts = [];
+  if (v !== 'number' && x.totals) x.totals = x.totals.filter(t => t.k !== c.k);
+  renderFB();
+}
+function fbSetOpts(i, j, v){ fbForm().sections[i].cols[j].opts = v.split(/[,،\n]/).map(s => s.trim()).filter(Boolean); }
+function fbSetTot(i, j, on){
+  const x = fbForm().sections[i], c = x.cols[j];
+  x.totals = (x.totals || []).filter(t => t.k !== c.k);
+  if (on) x.totals.push({ k: c.k, label: c.label, auto: true });
+  if (!x.totals.length) delete x.totals;
+}
+function fbMove(arr, i, d){ const j = i + d; if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; }
+function fbMoveSec(i, d){ fbMove(fbForm().sections, i, d); renderFB(); }
+function fbMoveCol(i, j, d){ fbMove(fbForm().sections[i].cols, j, d); renderFB(); }
+function fbDelSec(i){
+  const x = fbForm().sections[i];
+  if (!confirm('حذف بند «' + (x.title || 'بدون اسم') + '»؟ التقارير القديمة اللي فيه تبقى تنعرض عادي.')) return;
+  fbForm().sections.splice(i, 1); renderFB();
+}
+function fbDelCol(i, j){
+  const x = fbForm().sections[i];
+  if (x.cols.length <= 1) return toast('البند لازم يكون فيه خانة وحدة على الأقل');
+  const c = x.cols.splice(j, 1)[0];
+  if (x.totals) x.totals = x.totals.filter(t => t.k !== c.k);
+  if (x.counts) x.counts = x.counts.filter(t => t.k !== c.k);
+  renderFB();
+}
+function fbAddCol(i){ fbForm().sections[i].cols.push({ k: fbId('c'), label: '', type: 'text' }); renderFB(); }
+function fbAddSec(){
+  fbForm().sections.push({ key: fbId('s'), title: '', unit: 'صف', add: 'إضافة صف آخر', cols: [{ k: fbId('c'), label: '', type: 'text' }] });
+  renderFB();
+  const t = document.querySelectorAll('#v-reports .fb-sec .fb-in.t'); if (t.length) t[t.length - 1].focus();
+}
+function fbNewForm(copy){
+  const name = prompt(copy ? 'اسم النموذج الجديد (نسخة من «' + fbForm().label + '»):' : 'اسم النموذج الجديد (مثال: تقرير المحاسبة):');
+  if (!name || !name.trim()) return;
+  const id = fbId('f');
+  FB.cfg.forms[id] = copy ? Object.assign(fbClone(fbForm()), { label: name.trim() })
+    : { label: name.trim(), sections: [{ key: fbId('s'), title: '', unit: 'صف', add: 'إضافة صف آخر', cols: [{ k: fbId('c'), label: '', type: 'text' }] }] };
+  FB.sel = id; renderFB();
+}
+function fbDelForm(){
+  const f = fbForm();
+  if (!confirm('حذف نموذج «' + f.label + '»؟ الموظفين المربوطين فيه يرجعون للتلقائي.')) return;
+  Object.keys(FB.cfg.assign).forEach(k => { if (FB.cfg.assign[k] === FB.sel) delete FB.cfg.assign[k]; });
+  delete FB.cfg.forms[FB.sel]; FB.sel = 'operations'; renderFB();
+}
+function fbResetForm(){
+  if (!confirm('ترجيع «' + fbForm().label + '» لبنوده الأصلية؟')) return;
+  FB.cfg.forms[FB.sel] = fbClone(FB_DEFAULT[FB.sel]); renderFB();
+}
+function fbValidate(){
+  for (const id of Object.keys(FB.cfg.forms)){
+    const f = FB.cfg.forms[id];
+    if (!String(f.label || '').trim()) return 'فيه نموذج بدون اسم';
+    if (!f.sections.length) return 'نموذج «' + f.label + '» ما فيه ولا بند';
+    for (const x of f.sections){
+      if (!String(x.title || '').trim()) return 'فيه بند بدون اسم بنموذج «' + f.label + '»';
+      if (x.freeText) continue;
+      for (const c of x.cols || []){
+        if (!String(c.label || '').trim()) return 'فيه خانة بدون اسم ببند «' + x.title + '»';
+        if (c.type === 'select' && !(c.opts || []).length) return 'الخانة «' + c.label + '» قائمة اختيار بس ما فيها خيارات';
+      }
+    }
+  }
+  return '';
+}
+async function fbSave(){
+  const err = fbValidate(); if (err){ toast(err); return; }
+  const cfg = fbClone(FB.cfg);
+  /* نحتفظ بأسماء كل البنود (حتى المحذوفة) عشان التقارير القديمة تنعرض بأسمائها */
+  Object.keys(cfg.forms).forEach(id => cfg.forms[id].sections.forEach(x => {
+    cfg.labels[x.key] = x.title; (x.cols || []).forEach(c => { cfg.labels[x.key + '.' + c.k] = c.label; });
+    (x.totals || []).forEach(t => { delete t.auto; });
+  }));
+  $('fbBtn').disabled = true;
+  try{
+    const r = await napi({ action: 'admin_forms_save', cfg });
+    toast(r.message || 'تم الحفظ ✓');
+    fbMergeLabels(cfg); CACHE.formsCfg = { cfg };
+    FB.cfg = cfg; FB.fresh = false; renderFB();
+  }catch(e){ toast(e.message); }
+  if ($('fbBtn')) $('fbBtn').disabled = false;
+}
+
 const REP_SEC = {"inquiries": "الاستفسارات والتواصل", "topics": "أكثر استفسار كان على", "rooms": "التشغيل — القاعات المشغّلة", "staff": "حضور الموظفين", "newsubs": "الاشتراكات الجديدة", "expiring": "اشتراكات قاربت على الانتهاء", "solved": "مشكلة تم حلها", "urgent": "مشكلة تحتاج حل سريع", "income": "الأهداف — المدخول اليومي", "contacts": "التواصل مع أولياء الأمور والطلاب", "bookings": "طلبات حجز الدورات", "tomorrow": "دورات الغد", "certs": "الشهادات قيد الدفع", "inst": "الدورات المؤسسية", "visits": "زيارات ولقاءات الجهات", "requests": "طلبات الجهات", "sales": "بيانات البيع اليوم", "followup": "عملاء المتابعة", "notinterested": "عملاء لم يهتموا", "recommend": "توصيات لتحسين البيع", "problems": "أبرز مشكلات اليوم", "sessToday": "حصص اليوم", "sessTomorrow": "حصص الغد", "needs": "الاحتياجات والنواقص", "issues": "المشكلات والشكاوى", "trainers": "التواصل مع المدربين", "coursesToday": "دورات اليوم", "certsIssued": "الشهادات الصادرة", "counts": "أرقام اليوم", "leads": "العملاء المحتملين (تواصلوا معانا)", "marketing": "الاتصال بقائمة التسويق", "appointments": "المواعيد والحجوزات", "followups": "المتابعات المطلوبة"};
 const REP_COL = {"total": "إجمالي الاستفسارات", "calls": "عدد الاتصالات", "wa": "رسائل الواتساب", "topic": "نوع الاستفسار", "detail": "تفصيل (اختياري)", "count": "العدد التقريبي", "room": "القاعة أو الشعبة", "stage": "المرحلة / المادة", "teacher": "المعلم", "students": "عدد الطلبة", "present": "الحضور الفعلي", "note": "ملاحظة (اختياري)", "name": "اسم الموظف", "state": "الحالة", "student": "اسم الطالب", "plan": "نوع الاشتراك", "fee": "الرسوم", "pay": "طريقة الدفع", "ends": "تاريخ الانتهاء", "contacted": "تم التواصل؟", "reply": "الرد", "advice": "التوصية", "problem": "المشكلة", "solution": "كيف تم الحل", "need": "المطلوب من الإدارة", "level": "الأولوية", "cash": "كاش", "knet": "كي نت", "link": "لنك", "taly": "تالي", "member": "اسم العضو", "reason": "سبب التواصل", "result": "الوصف النهائي", "trainer": "اسم المدرب", "course": "اسم الدورة", "membership": "حالة العضوية", "date": "تاريخ الدورة", "mode": "نظام الدورة", "ctype": "نوع الدورة", "regs": "عدد المسجلين", "certs": "مستخرجو الشهادة", "remind": "حالة التذكير", "confirm": "التأكيد مع المدرب", "client": "اسم العميل", "contact": "حالة التواصل", "provider": "مقدم الدورة", "org": "اسم الجهة", "entity": "الجهة", "dept": "القسم", "withwho": "مع مَن", "offered": "ما عُرض عليهم", "reaction": "ردة الفعل", "request": "الطلب المحدد", "phone": "رقم التلفون", "before": "حالته قبل الاتصال", "next": "تاريخ التواصل القادم", "service": "اسم الخدمة", "status": "الحالة", "subject": "المادة", "kind": "النوع", "remindTeacher": "تذكير المدرس", "remindStudents": "تذكير الطلاب", "item": "المطلوب / الناقص", "attended": "الحضور", "remindTrainer": "تذكير المدرب", "remindTrainees": "تذكير المتدربين", "from": "من رقم", "to": "إلى رقم", "visitors": "الزوار", "insta": "رسائل الإنستقرام", "interest": "مهتم بـ", "source": "من وين سمع عنا", "list": "اسم القائمة / الحملة", "follow": "موعد المتابعة", "time": "الوقت", "confirmed": "تم التأكيد؟"};
 const REP_SCOL = {"inquiries": {"total": "إجمالي الاستفسارات", "calls": "عدد الاتصالات", "wa": "رسائل الواتساب"}, "topics": {"topic": "نوع الاستفسار", "detail": "تفصيل (اختياري)", "count": "العدد التقريبي"}, "rooms": {"room": "القاعة أو الشعبة", "stage": "المرحلة / المادة", "teacher": "المعلم", "students": "عدد الطلبة", "present": "الحضور الفعلي", "note": "ملاحظة (اختياري)"}, "staff": {"name": "اسم الموظف", "state": "الحالة", "note": "ملاحظة (اختياري)"}, "newsubs": {"student": "اسم الطالب", "stage": "المرحلة", "plan": "الباقة", "fee": "المبلغ", "pay": "طريقة الدفع"}, "expiring": {"student": "اسم الطالب", "ends": "تاريخ الانتهاء", "contacted": "تم التواصل؟", "reply": "الرد", "advice": "التوصية"}, "solved": {"problem": "المشكلة", "solution": "كيف تم الحل"}, "urgent": {"problem": "المشكلة", "need": "المطلوب من الإدارة", "level": "الأولوية"}, "income": {"cash": "كاش", "knet": "كي نت", "link": "لنك", "taly": "تالي", "total": "إجمالي المدخول"}, "contacts": {"member": "اسم العضو", "reason": "السبب", "result": "الوصف النهائي", "name": "الاسم", "phone": "الرقم", "status": "الحالة"}, "bookings": {"trainer": "اسم المدرب", "course": "اسم الدورة", "membership": "حالة العضوية", "date": "تاريخ الدورة", "mode": "نظام الدورة", "ctype": "نوع الدورة"}, "tomorrow": {"course": "اسم الدورة", "regs": "المسجلين", "certs": "مستخرجو الشهادة", "remind": "حالة التذكير", "confirm": "التأكيد مع المدرب", "mode": "نظام الدورة", "remindTrainer": "تذكير المدرب", "remindTrainees": "تذكير المتدربين", "room": "القاعة التدريبية", "state": "حالة الدورة"}, "certs": {"client": "اسم العميل", "course": "اسم الدورة", "contact": "حالة التواصل"}, "inst": {"course": "اسم الدورة", "provider": "مقدم الدورة", "membership": "حالة العضوية", "org": "اسم الجهة"}, "visits": {"entity": "الجهة", "dept": "القسم", "withwho": "مع مَن", "offered": "ما عُرض عليهم", "reaction": "ردة الفعل"}, "requests": {"entity": "الجهة", "request": "الطلب المحدد"}, "sales": {"client": "اسم العميل", "phone": "رقم التلفون", "course": "الدورة المسجّل فيها", "before": "حالته قبل الاتصال"}, "followup": {"client": "اسم العميل", "phone": "رقم التلفون", "next": "تاريخ التواصل القادم"}, "notinterested": {"client": "اسم العميل", "phone": "رقم التلفون", "service": "اسم الخدمة", "reason": "سبب الرفض"}, "recommend": {}, "problems": {"problem": "المشكلة", "solution": "كيف تم الحل"}, "sessToday": {"teacher": "المدرس", "subject": "المادة", "kind": "النوع", "students": "عدد الطلاب", "present": "الحضور", "state": "حالة الحصة"}, "sessTomorrow": {"teacher": "المدرس", "subject": "المادة", "remindTeacher": "تذكير المدرس", "remindStudents": "تذكير الطلاب", "room": "القاعة", "state": "حالة الحصة"}, "needs": {"item": "المطلوب / الناقص", "level": "الأولوية"}, "issues": {"client": "اسم العميل", "phone": "رقم التلفون", "problem": "المشكلة", "state": "حالة المشكلة"}, "trainers": {"trainer": "اسم المدرب", "reason": "السبب", "status": "الحالة"}, "coursesToday": {"course": "اسم الدورة", "trainer": "المدرب", "regs": "المسجلين", "attended": "الحضور", "certs": "الشهادات المستخرجة"}, "certsIssued": {"course": "اسم الدورة", "from": "من رقم", "to": "إلى رقم", "count": "العدد"}, "counts": {"visitors": "الزوار", "calls": "المكالمات", "wa": "رسائل الواتساب", "insta": "رسائل الإنستقرام"}, "leads": {"name": "الاسم", "phone": "الرقم", "interest": "مهتم بـ", "source": "من وين سمع عنا", "state": "الحالة"}, "marketing": {"list": "اسم القائمة / الحملة", "name": "اسم العميل", "phone": "الرقم", "result": "نتيجة الاتصال", "state": "الحالة", "follow": "موعد المتابعة", "note": "ملاحظة (اختياري)"}, "appointments": {"name": "الاسم", "phone": "الرقم", "service": "الخدمة", "date": "التاريخ", "time": "الوقت", "confirmed": "تم التأكيد؟"}, "followups": {"name": "الاسم", "phone": "الرقم", "reason": "سبب المتابعة", "date": "موعد المتابعة"}};
@@ -1269,6 +1485,7 @@ function renderReports(d){
       <select onchange="REP_WHO=this.value;renderReports(CACHE['r_${d.month}'])"><option value="">كل الموظفين</option>${authors.map(a => `<option ${a === REP_WHO ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select>
       ${types.length ? `<select onchange="REP_TYPE=this.value;renderReports(CACHE['r_${d.month}'])"><option value="">كل الأنواع</option>${types.map(a => `<option value="${esc(a)}" ${a === REP_TYPE ? 'selected' : ''}>${esc(repType(a))}</option>`).join('')}</select>` : ''}
       <span class="pill p-gray">${list.length} تقرير</span>
+      <button class="btn ghost sm" onclick="openFormBuilder()">⚙︎ بنود التقارير</button>
       ${list.length ? `<button class="btn sm" onclick="repPdf(-1)">⬇ تحميل PDF ${list.length > 1 ? '(' + list.length + ' تقرير)' : ''}</button>` : ''}
     </div>`;
   h += list.length ? list.map((r, i) => `<div class="rep">
@@ -1869,107 +2086,6 @@ function nqPrintNtc(i){
     </table>
     <div class="pl-sec"><div class="v" style="border:0;padding:0">${esc(n.body)}</div></div>
     <div class="pl-sign"><div></div><div>الإدارة<i>التوقيع والختم</i></div></div>`);
-}
-
-/* ===== طلبات الاسترجاع — Refunds.gs (مستقل) ===== */
-/* الموظف يرفع الطلب من operations.html — هني القبول والرفض. المفتاح = رمز دخول اللوحة */
-const RF_API = 'https://script.google.com/macros/s/AKfycbwrTyB-bF_rWo8GaFSHTuS0wFj2kwAAEFtnQhFnNxJOnyA3rLk78FYFXwXQ1YKpnQsWWQ/exec';
-const RF_QUICK_NO = ['تجاوز مدة الاسترجاع المسموحة', 'تم استخدام الخدمة / حضور الدورة', 'الاشتراك غير قابل للاسترجاع حسب الشروط', 'بيانات التحويل غير صحيحة'];
-let RF_F = 'pending', RF_Q = '', RF_LIST = [];
-
-async function loadRefunds(force, silent){
-  if ((!CACHE.refunds || force) && !silent) loading('v-refunds');
-  try{
-    if (!CACHE.refunds || force){
-      const r = await fetch(RF_API + '?action=list&key=' + encodeURIComponent(PIN) + '&t=' + Date.now());
-      const d = await r.json();
-      if (!d.ok) throw new Error(d.message === 'غير مصرّح' ? 'رمز اللوحة مو نفس RF_ADMIN_KEY بسكربت Refunds.gs' : (d.message || 'تعذّر الجلب'));
-      CACHE.refunds = d.rows || [];
-    }
-    rfBadgeUp();
-    if (VIEW === 'refunds') renderRefunds();
-  }catch(e){
-    if (!silent) $('v-refunds').innerHTML = '<div class="card"><div class="empty">⚠️ ' + esc(e.message) + '<br><br><button class="btn sm" onclick="loadRefunds(true)">إعادة المحاولة</button></div></div>';
-  }
-}
-function rfBadgeUp(){
-  const n = (CACHE.refunds || []).filter(x => x.status === 'قيد المراجعة').length, b = $('rfBadge');
-  if (b){ b.style.display = n ? 'inline' : 'none'; b.textContent = n; }
-}
-const rfAmt = v => { const n = parseFloat(String(v || '').replace(/[^\d.]/g, '')); return isNaN(n) ? 0 : n; };
-function renderRefunds(){
-  const all = CACHE.refunds || [];
-  const pend = all.filter(x => x.status === 'قيد المراجعة'), ok = all.filter(x => x.status === 'مقبول'), no = all.filter(x => x.status === 'مرفوض');
-  const sum = arr => Math.round(arr.reduce((a, x) => a + rfAmt(x.amount), 0) * 1000) / 1000;
-  let h = `<div class="kpis">
-    <div class="kpi"><div class="n" style="color:var(--yellow)">${pend.length}</div><div class="l">بانتظار قرارك</div><div class="s">${sum(pend) ? sum(pend) + ' د.ك' : '—'}</div></div>
-    <div class="kpi"><div class="n" style="color:var(--green)">${ok.length}</div><div class="l">مقبول</div><div class="s">${sum(ok) ? 'مجموع ' + sum(ok) + ' د.ك' : '—'}</div></div>
-    <div class="kpi"><div class="n" style="color:var(--red)">${no.length}</div><div class="l">مرفوض</div></div>
-    <div class="kpi"><div class="n">${all.length}</div><div class="l">كل الطلبات</div></div>
-  </div>
-  <div class="chips">
-    ${[['pending', 'بانتظار القرار', pend.length], ['ok', 'مقبول', ok.length], ['no', 'مرفوض', no.length], ['all', 'الكل', all.length]].map(([k, l, n]) =>
-      `<button class="chip ${RF_F === k ? 'on' : ''}" onclick="RF_F='${k}';renderRefunds()">${l} <small>${n}</small></button>`).join('')}
-    <button class="chip" onclick="loadRefunds(true)">↻</button>
-  </div>
-  <input class="search" placeholder="🔍 ابحث بالاسم أو الرقم أو رقم الطلب أو الموضوع…" value="${esc(RF_Q)}" oninput="RF_Q=this.value;clearTimeout(window._rq);window._rq=setTimeout(()=>{renderRefunds();const s=document.querySelector('#v-refunds .search');s.focus();s.setSelectionRange(s.value.length,s.value.length)},250)">`;
-  const q = nqN(RF_Q);
-  RF_LIST = all.filter(x => (RF_F === 'all' || (RF_F === 'pending' && x.status === 'قيد المراجعة') || (RF_F === 'ok' && x.status === 'مقبول') || (RF_F === 'no' && x.status === 'مرفوض'))
-    && (!q || nqN(x.name + ' ' + x.phone + ' ' + x.id + ' ' + x.subject + ' ' + x.staff).indexOf(q) > -1));
-  if (!RF_LIST.length) h += `<div class="card"><div class="empty">${RF_F === 'pending' && !q ? 'ما فيه طلبات تنتظر قرارك 👌' : 'ما فيه طلبات هني'}</div></div>`;
-  else h += RF_LIST.map(rfCard).join('');
-  $('v-refunds').innerHTML = h;
-}
-function rfCard(x, i){
-  const cls = x.status === 'مقبول' ? 'ok' : x.status === 'مرفوض' ? 'no' : '';
-  const pill = x.status === 'مقبول' ? 'p-green' : x.status === 'مرفوض' ? 'p-red' : 'p-yellow';
-  const wa = String(x.phone || '').replace(/\D/g, '');
-  return `<div class="rf-card ${cls}">
-    <div class="rf-top"><div><b>${esc(x.name)}</b>
-      <div class="nq-meta"><span>رقم <bdi dir="ltr">${esc(x.id)}</bdi></span><span>${esc(x.date)}</span><span>رفعه: ${esc(x.staff || '—')}</span></div></div>
-      <span class="pill ${pill}" style="font-size:13px">${esc(x.status)}</span></div>
-    <div class="rf-grid">
-      <div><small>رقم العميل</small><b dir="ltr">${esc(x.phone)}</b>${wa.length >= 8 ? ` · <a href="https://wa.me/${wa.length === 8 ? '965' + wa : wa}" target="_blank" rel="noopener" style="color:var(--green);font-size:12px;font-weight:800">واتساب</a>` : ''}</div>
-      <div><small>موضوع الطلب</small><b>${esc(x.subject)}</b></div>
-      <div><small>المبلغ</small><b>${x.amount ? esc(x.amount) + ' د.ك' : '—'}</b></div>
-      <div><small>طريقة الاسترجاع</small><b>${x.method === 'آيبان' ? '🏦 آيبان' : '🔗 رابط'}</b></div>
-    </div>
-    <div class="nq-box"><div class="k">سبب الإلغاء والاسترجاع</div><div class="v">${esc(x.reason)}</div></div>
-    ${x.method === 'آيبان' ? `<div class="rf-iban"><code>${esc(String(x.account).replace(/(.{4})/g, '$1 ').trim())}</code>
-        <span style="font-size:13px">${esc(x.holder || '')}${x.bank ? ' · ' + esc(x.bank) : ''}</span>
-        <button class="btn ghost sm" onclick="rfCopy('${esc(x.account)}')">نسخ الآيبان</button></div>`
-      : (x.account ? `<div class="nq-box"><div class="k">رقم العملية / ملاحظة</div><div class="v">${esc(x.account)}</div></div>` : '')}
-    ${x.status !== 'قيد المراجعة' ? `<div class="nq-box ${x.status === 'مقبول' ? 'dec' : ''}" ${x.status === 'مرفوض' ? 'style="background:var(--red-bg)"' : ''}><div class="k" ${x.status === 'مرفوض' ? 'style="color:var(--red)"' : ''}>قرارك · ${esc(x.decided || '')}</div><div class="v">${esc(x.status)}${x.note ? ' — ' + esc(x.note) : ''}</div></div>
-        <div class="nq-act"><button class="btn ghost sm" onclick="rfDecide(${i},'قيد المراجعة')">↩ رجّعه قيد المراجعة</button></div>`
-      : `<div class="rf-dec">
-        <div class="nq-quick">${RF_QUICK_NO.map(t => `<button type="button" onclick="const e=$('rfNote-${i}');e.value=this.textContent;e.focus()">${t}</button>`).join('')}</div>
-        <textarea id="rfNote-${i}" placeholder="ملاحظة للموظف (إجبارية مع الرفض — مثال: سبب الرفض، أو موعد التحويل مع القبول)"></textarea>
-        <div class="nq-act"><button class="btn ok sm" id="rfOk-${i}" onclick="rfDecide(${i},'مقبول')">✓ قبول الاسترجاع</button>
-          <button class="btn no sm" id="rfNo-${i}" onclick="rfDecide(${i},'مرفوض')">✕ رفض</button></div></div>`}
-  </div>`;
-}
-function rfCopy(t){
-  const done = () => toast('تم نسخ الآيبان');
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, () => rfCopyFB(t));
-  else rfCopyFB(t);
-}
-function rfCopyFB(t){ const a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try{ document.execCommand('copy'); toast('تم نسخ الآيبان'); }catch(e){} a.remove(); }
-async function rfDecide(i, decision){
-  const x = RF_LIST[i]; if (!x) return;
-  const el = $('rfNote-' + i), note = el ? el.value.trim() : '';
-  if (decision === 'مرفوض' && !note){ toast('اكتب سبب الرفض أو اختر واحد من فوق'); if (el) el.focus(); return; }
-  const msg = decision === 'مقبول' ? 'قبول استرجاع ' + (x.amount ? x.amount + ' د.ك ' : '') + 'لـ ' + x.name + '؟'
-            : decision === 'مرفوض' ? 'رفض طلب ' + x.name + '؟' : 'ترجيع الطلب لقيد المراجعة؟';
-  if (!confirm(msg)) return;
-  document.querySelectorAll('#rfOk-' + i + ',#rfNo-' + i).forEach(b => b.disabled = true);
-  try{
-    const r = await fetch(RF_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'decide', key: PIN, id: x.id, decision, note: decision === 'قيد المراجعة' ? '' : note }) });
-    const d = await r.json();
-    if (!d.ok) throw new Error(d.message || 'تعذّر الحفظ');
-    toast(decision === 'مقبول' ? 'تم القبول ✓ — يبين للموظف الحين' : decision === 'مرفوض' ? 'تم الرفض — يبين للموظف الحين' : 'رجع قيد المراجعة');
-    loadRefunds(true);
-  }catch(e){ toast(e.message); document.querySelectorAll('#rfOk-' + i + ',#rfNo-' + i).forEach(b => b.disabled = false); }
 }
 
 /* ===== البداية ===== */
