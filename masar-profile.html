@@ -20,9 +20,9 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
 .search-title{font-size:18px;font-weight:900;margin-bottom:6px;}
 .search-sub{font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.7;}
 .search-row{display:flex;gap:10px;}
-.search-input{flex:1;background:var(--cream);border:1.5px solid rgba(92,15,15,.1);border-radius:12px;padding:13px 16px;font-family:'Tajawal',sans-serif;font-size:15px;color:var(--text);outline:none;transition:border .2s;}
+.search-input{flex:1;min-width:0;background:var(--cream);border:1.5px solid rgba(92,15,15,.1);border-radius:12px;padding:13px 16px;font-family:'Tajawal',sans-serif;font-size:15px;color:var(--text);outline:none;transition:border .2s;}
 .search-input:focus{border-color:var(--crimson);background:#fff;}
-.search-btn{background:var(--crimson);color:#fff;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:800;padding:13px 22px;border:none;border-radius:12px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:8px;}
+.search-btn{white-space:nowrap;background:var(--crimson);color:#fff;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:800;padding:13px 22px;border:none;border-radius:12px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:8px;}
 .search-btn:hover{background:var(--crimson-2);}
 .search-btn:disabled{opacity:.6;cursor:not-allowed;}
 .spinner-sm{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none;}
@@ -44,7 +44,7 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
 .avatar{width:64px;height:64px;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#fff;flex-shrink:0;}
 .profile-name{font-size:20px;font-weight:900;color:#fff;margin-bottom:3px;}
 .profile-phone{font-size:13px;color:rgba(255,255,255,.55);}
-.profile-pills{display:flex;gap:10px;margin-top:8px;}
+.profile-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;}
 .ppill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.8);padding:4px 14px;border-radius:100px;font-size:12px;font-weight:700;}
 
 /* SECTION CARD */
@@ -142,6 +142,29 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
 .cert-accred span{background:var(--cream-2);padding:2px 8px;border-radius:100px;font-weight:700;font-size:11px;color:var(--crimson);}
 .cert-empty{text-align:center;padding:24px;color:var(--muted);font-size:13px;}
 
+/* FULL HISTORY */
+.hist-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.hf{background:var(--cream);border:1.5px solid rgba(92,15,15,.1);color:var(--muted);font-family:'Tajawal',sans-serif;font-size:13px;font-weight:800;padding:8px 16px;border-radius:100px;cursor:pointer;}
+.hf.on{background:var(--crimson);border-color:var(--crimson);color:#fff;}
+.hist-year{font-size:13px;font-weight:900;color:var(--crimson);margin:16px 0 8px;}
+.hist-year:first-child{margin-top:0;}
+.hist-row{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--cream);border-radius:12px;margin-bottom:8px;}
+.hist-date{min-width:58px;text-align:center;flex-shrink:0;line-height:1.25;}
+.hist-date b{display:block;font-size:18px;font-weight:900;color:var(--crimson);}
+.hist-date small{font-size:12px;color:var(--muted);font-weight:700;}
+.hist-info{flex:1;min-width:0;}
+.hist-course{font-size:14px;font-weight:700;line-height:1.5;overflow-wrap:anywhere;}
+.hist-meta{font-size:12px;color:var(--muted);margin-top:2px;}
+.hist-st{font-size:12px;font-weight:800;padding:4px 12px;border-radius:100px;flex-shrink:0;background:var(--cream-2);color:var(--muted);}
+.hist-st.cert{background:var(--crimson);color:#fff;}
+.hist-st.came{background:var(--green-bg);color:var(--green);}
+.hist-st.next{background:var(--blue-bg);color:var(--blue);}
+.hist-more{width:100%;background:none;border:1.5px solid rgba(92,15,15,.15);color:var(--crimson);font-family:'Tajawal',sans-serif;font-size:14px;font-weight:800;padding:12px;border-radius:12px;cursor:pointer;margin-top:6px;}
+.hist-lock-txt{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:12px;}
+.hist-err{font-size:13px;font-weight:700;color:#C62828;margin-top:10px;line-height:1.7;}
+.hist-err:empty{display:none;}
+.hist-empty{text-align:center;padding:20px;color:var(--muted);font-size:13px;}
+
 /* LOADING */
 .loading{text-align:center;padding:48px;}
 .dots{display:inline-flex;gap:6px;}
@@ -198,6 +221,7 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
         <div class="profile-name" id="profileName"></div>
         <div class="profile-phone" id="profilePhone"></div>
         <div class="profile-pills">
+          <span class="ppill" id="pillHist" style="display:none;"></span>
           <span class="ppill" id="pillCerts">٠ شهادة</span>
           <span class="ppill" id="pillMonth">٠ هذا الشهر</span>
           <span class="ppill" id="pillUpcoming">٠ توصية</span>
@@ -227,6 +251,21 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
   <div class="sec-card" id="certsCard" style="display:none;">
     <div class="sec-head"><span>🎓</span> شهاداتك المعتمدة</div>
     <div id="certList"></div>
+  </div>
+
+  <!-- سجلك الكامل -->
+  <div class="sec-card" id="histCard">
+    <div class="sec-head"><span>🗂️</span> سجلك الكامل</div>
+    <div id="histLock">
+      <div class="hist-lock-txt">لحماية بياناتك، اكتب الإيميل اللي سجّلت فيه عشان تشوف كل دوراتك السابقة</div>
+      <div class="search-row">
+        <input type="email" class="search-input" id="histEmail" placeholder="example@email.com" dir="ltr" autocomplete="email">
+        <button class="search-btn" id="histBtn" onclick="unlockHistory()">اعرض سجلي</button>
+      </div>
+      <div class="hist-err" id="histErr"></div>
+    </div>
+    <div class="hist-filters" id="histFilters"></div>
+    <div id="histList"></div>
   </div>
 
   <!-- تسجيلاتك هذا الشهر -->
@@ -326,10 +365,107 @@ function formatDate(d) {
   return dp[0] + ' ' + months[parseInt(dp[1])];
 }
 
+/* ══════════ سجلك الكامل ══════════ */
+const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+let HIST = [], histFilter = 'all', histOpen = false, loadId = 0;
+
+function esc(s) {
+  return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+async function unlockHistory() {
+  const email = document.getElementById('histEmail').value.trim();
+  const btn = document.getElementById('histBtn'), err = document.getElementById('histErr');
+  err.textContent = '';
+  if(!email.includes('@')) { err.textContent = 'اكتب إيميل صحيح'; return; }
+  const id = loadId;
+  btn.disabled = true; btn.textContent = 'لحظة...';
+  let d = null;
+  try {
+    const res = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ type: 'getHistory', phone: currentPhone, email: email })
+    });
+    d = await res.json();
+  } catch(e) {}
+  btn.disabled = false; btn.textContent = 'اعرض سجلي';
+  if(id !== loadId) return;
+  if(d && d.ok && Array.isArray(d.items)) { renderHistory(d); return; }
+  err.textContent = {
+    wrong:    'الإيميل ما يطابق المسجّل على هالرقم. جرّب إيميل ثاني أو تواصل معنا عبر @bymasar',
+    no_email: 'ما عندنا إيميل مسجّل على هالرقم. تواصل معنا عبر @bymasar ونضيفه لك',
+    locked:   'محاولات كثيرة. جرّب بعد ساعة'
+  }[d && d.reason] || 'تعذّر الاتصال، جرّب مرة ثانية';
+}
+
+function histState(h) {
+  if(h.cert) return 'cert';
+  if(h.attended) return 'came';
+  const n = new Date();
+  const today = n.getFullYear() + '-' + String(n.getMonth()+1).padStart(2,'0') + '-' + String(n.getDate()).padStart(2,'0');
+  return h.date && h.date >= today ? 'next' : 'reg';
+}
+
+function renderHistory(d) {
+  HIST = d.items; histFilter = 'all'; histOpen = false;
+  const pill = document.getElementById('pillHist');
+  pill.textContent = toA(HIST.length) + ' بالسجل';
+  pill.style.display = '';
+  document.getElementById('histLock').style.display = 'none';
+  paintHistory();
+}
+
+function paintHistory() {
+  const names = {all:'الكل', cert:'بشهادة', came:'حضرتها', next:'قادمة'};
+  const pass = (h,f) => f==='all' || (f==='came' ? !!h.attended : histState(h)===f);
+  document.getElementById('histFilters').innerHTML = Object.keys(names).map(f => {
+    const n = HIST.filter(h => pass(h,f)).length;
+    return f!=='all' && !n ? '' : `<button class="hf ${f===histFilter?'on':''}" onclick="setHistFilter('${f}')">${names[f]} ${toA(n)}</button>`;
+  }).join('');
+
+  const list  = HIST.filter(h => pass(h, histFilter));
+  const shown = histOpen ? list : list.slice(0, 8);
+  const label = {cert:'شهادة', came:'حضرت', next:'قادمة', reg:'مسجّل'};
+  let year = null, html = '';
+  shown.forEach(h => {
+    const d = h.date || h.regDate || h.issued || '';
+    const y = d ? toA(d.slice(0,4)) : 'بدون تاريخ';
+    if(y !== year) { year = y; html += `<div class="hist-year">${y}</div>`; }
+    const st = histState(h), meta = [];
+    if(h.trainer) meta.push(esc(h.trainer));
+    if(h.cert && h.cert !== 'صادرة') meta.push('<bdi>' + esc(h.cert) + '</bdi>');
+    if(!h.date && h.regDate) meta.push('تاريخ التسجيل');
+    else if(!h.date && h.issued) meta.push('تاريخ إصدار الشهادة');
+    html += `<div class="hist-row">
+      <div class="hist-date">${d ? `<b>${toA(+d.slice(8,10))}</b><small>${MONTHS[+d.slice(5,7)-1]||''}</small>` : '<small>—</small>'}</div>
+      <div class="hist-info"><div class="hist-course">${esc(h.course)}</div>${meta.length ? `<div class="hist-meta">${meta.join(' · ')}</div>` : ''}</div>
+      <span class="hist-st ${st}">${label[st]}</span>
+    </div>`;
+  });
+  if(list.length > shown.length) html += `<button class="hist-more" onclick="openHist()">عرض الباقي (${toA(list.length - shown.length)})</button>`;
+  document.getElementById('histList').innerHTML = html || '<div class="hist-empty">ما فيه دورات بهالتصنيف</div>';
+}
+function setHistFilter(f) { histFilter = f; histOpen = false; paintHistory(); }
+function openHist() { histOpen = true; paintHistory(); }
+
+// يمسح بيانات البحث السابق — عشان ما تبقى شهادات متدرب ظاهرة لمتدرب ثاني
+function resetProfile() {
+  ['certsCard','thisMonthCard','recommendedCard','insightContent','insightRecs','pillHist'].forEach(id => document.getElementById(id).style.display = 'none');
+  ['certList','thisMonthList','recommendedList','histList','histFilters','insightTags','recsList'].forEach(id => document.getElementById(id).innerHTML = '');
+  document.getElementById('insightCard').style.display = '';
+  document.getElementById('histLock').style.display = '';
+  document.getElementById('histEmail').value = '';
+  document.getElementById('histErr').textContent = '';
+  document.getElementById('insightLoading').style.display = '';
+}
+
 async function loadProfile() {
   const phone = document.getElementById('phoneInput').value.trim();
   if(!phone) return;
   currentPhone = phone;
+  ++loadId;
+  resetProfile();
 
   document.getElementById('searchBtn').disabled = true;
   document.getElementById('searchTxt').style.display = 'none';
@@ -501,6 +637,7 @@ function localInsight(data) {
 }
 
 async function getInsight(data) {
+  const id = loadId;
   if(data.certs.length === 0) {
     document.getElementById('insightCard').style.display = 'none';
     return;
@@ -522,7 +659,7 @@ async function getInsight(data) {
       signal: ctrl.signal
     });
     const d = await res.json();
-    if(d.ok && d.analysis) showInsight(d.analysis, d.tags||[], d.recs||[]);
+    if(id === loadId && d.ok && d.analysis) showInsight(d.analysis, d.tags||[], d.recs||[]);
   } catch(err) { /* يبقى التحليل المحلي */ }
 }
 
@@ -628,6 +765,7 @@ async function submitReg() {
 }
 
 document.getElementById('phoneInput').addEventListener('keydown', e => { if(e.key==='Enter') loadProfile(); });
+document.getElementById('histEmail').addEventListener('keydown', e => { if(e.key==='Enter') unlockHistory(); });
 
 // معالج رجوع الدفع
 (function(){
