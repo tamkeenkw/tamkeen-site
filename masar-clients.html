@@ -62,7 +62,9 @@ const pst=v=>{const t=norm(v);return !t?'':/^لم|غير مدفوع/.test(t)?'no
 const payT=v=>{const s=pst(v);return s==='paid'?'<span class="pill ok">دافع</span>':s==='pending'?'<span class="pill mid">قيد الدفع</span>':s==='no'?'<span class="pill bad">ما دفع</span>':''};
 let me=null,tok=ls.get('mc_s'),tab='',V={},sel=new Map(),team=[],cat=null,tT=0,run=0;
 function toast(t){clearTimeout(tT);$('toast').textContent=t;$('toast').hidden=false;tT=setTimeout(()=>$('toast').hidden=true,4000)}
-async function call(type,d={}){let r;try{r=await(await fetch(API,{method:'POST',body:JSON.stringify({...d,type,s:tok})})).json()}catch{throw Error('ما في اتصال بالسيرفر، تأكد من النت وجرّب')}
+// القراءة تنعاد بروحها لو قوقل علّق. الكتابة لا، عشان ما تتكرر
+const READ=['me','crmMine','crmTeam','crmBad','crmCatalog','crmLookup','crmInqList','salesCoursesB','salesStudentsB','salesPackages','salesPkgStudents','salesAll','salesTargets','salesFindClient'];
+async function call(type,d={}){let r;for(let i=READ.includes(type)?2:0;;i--){try{r=await(await fetch(API,{method:'POST',body:JSON.stringify({...d,type,s:tok})})).json();break}catch{if(i<=0)throw Error(READ.includes(type)?'السيرفر ما رد، حدّث الصفحة وجرّب':'ما وصلنا رد من السيرفر. حدّث الصفحة وتأكد إذا انحفظ قبل ما تعيد');await new Promise(x=>setTimeout(x,1200))}}
  if(!r.ok){if(r.code==='auth')logout(r.error);throw Error(r.error||'صار خطأ')}return r}
 function logout(m=''){tok=me=null;ls.set('mc_s',null);ls.set('mc_p',null);V={};sel.clear();cat=null;bar();$('main').innerHTML='';if($('dlg').open)$('dlg').close();$('app').hidden=true;$('login').hidden=false;$('le').textContent=m;$('lc').value=''}
 const adm=()=>me.admin,can=k=>adm()||me.perm[k]===true,has=t=>adm()||me.perm.tabs.includes(t);
