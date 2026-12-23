@@ -337,7 +337,7 @@ async function init(){
   const q = new URLSearchParams(location.search);
   if(q.get('order')){ await verify(q.get('order'), q.get('tap_id')); return; }
 
-  if(q.get('buy')){ await buyLink(q.get('buy'), q.get('cp')); return; }
+  if(q.get('buy')){ await buyLink(q.get('buy'), q.get('cp'), q.get('k')); return; }
 
   CART = readCart();
 
@@ -378,7 +378,8 @@ async function init(){
 
 /* رابط دفع من موظف مسار: masar-cart?buy=كود  و  &cp=كود_خصم
    يحط العنصر بالسلة، والعميل يكمل بياناته ويدفع بنفس خطوات الموقع */
-async function buyLink(buy, cp){
+async function buyLink(buy, cp, k){
+  try{ if(k) sessionStorage.setItem('masar_lk', k); else sessionStorage.removeItem('masar_lk'); }catch(e){}
   const want = String(buy).trim().toUpperCase();
   const d = await fetchData() || readData();
   if(d){ saveData(d); applyData(d); }
@@ -407,6 +408,17 @@ async function buyLink(buy, cp){
     '<a class="res-btn" href="/masar">تصفح الدورات</a>' +
     '<a class="res-btn wa" target="_blank" href="https://wa.me/96597999768?text=' +
       encodeURIComponent('السلام عليكم، وصلني رابط دفع وما فتح معي') + '">تواصل واتساب</a></div></div>';
+}
+
+/* نبلغ لوحة الموظفين برقم الطلب عشان تنحسب البيعة للي أرسل الرابط. ما نأخر العميل أكثر من ٤ ثواني */
+const STAFF_API = 'https://script.google.com/macros/s/AKfycbwp5BC32F1A403mbzMk4wlaaPQeSauxk8_cUKl7ikmBSMkivkkIhariNBNxyn3X8n9d/exec';
+async function tellStaff(order){
+  let k = '';
+  try{ k = sessionStorage.getItem('masar_lk') || ''; }catch(e){}
+  if(!k) return;
+  const send = fetch(STAFF_API, { method:'POST', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'},
+                                  body: JSON.stringify({ type:'lkOrder', k:k, order:order }) }).catch(function(){});
+  await Promise.race([send, new Promise(function(r){ setTimeout(r, 4000); })]);
 }
 
 function showCart(){
@@ -1289,7 +1301,7 @@ async function checkout(){
     return;
   }
 
-  if(d && d.ok && d.url){ window.location.href = d.url; return; }
+  if(d && d.ok && d.url){ await tellStaff(d.order); window.location.href = d.url; return; }
   if(d && d.ok && d.free){
     writeCart([]);
     location.href = '/masar-cart?order=' + encodeURIComponent(d.order);
