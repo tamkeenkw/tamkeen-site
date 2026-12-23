@@ -1,1351 +1,181 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <title>بيانات العملاء — أكاديمية مسار</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
 <style>
-:root{
-  --crimson:#5C0F0F; --crimson2:#3a0808; --gold:#C8A951;
-  --cream:#FAF7F2; --cream2:#F2EDE5; --border:#E8E0D5;
-  --text:#1a0505; --muted:#7A6060;
-  --green:#2E7D32; --green-bg:#E8F5E9;
-  --amber:#B26A00; --amber-bg:#FFF3D6;
-  --red:#C62828; --red-bg:#FDECEC;
-}
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--text)}
-
-.header{background:var(--crimson);color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.header-logo-text{font-size:18px;font-weight:900}
-.header-logo-sub{font-size:10px;font-weight:700;opacity:.6;letter-spacing:2px;margin-top:2px}
-.header-badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:7px 15px;border-radius:100px;font-size:13px;font-weight:800}
-
-.main{max-width:1000px;margin:0 auto;padding:20px 14px 50px}
-
-.wip{background:#FFF8E8;border:1.5px solid #F0DFB8;border-radius:14px;padding:14px 16px;font-size:13px;font-weight:600;line-height:1.9;margin-bottom:18px;color:#6B4A00}
-.wip b{font-weight:900}
-
-.card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 2px 10px rgba(92,15,15,.04)}
-.card-title{font-size:15px;font-weight:900;color:var(--crimson);margin-bottom:14px}
-
-.msel{width:100%;background:var(--cream);border:1.5px solid var(--border);border-radius:12px;padding:13px 15px;font-family:'Cairo',sans-serif;font-size:15px;font-weight:800;color:var(--text);outline:none;cursor:pointer}
-.msel:focus{border-color:var(--gold);background:#fff}
-
-.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.course-card{background:var(--cream);border:1.5px solid var(--border);border-right:5px solid var(--gold);border-radius:14px;padding:15px;cursor:pointer;transition:.15s}
-.course-card:hover{background:#fff;box-shadow:0 4px 14px rgba(92,15,15,.08)}
-.course-card.active{background:#fff;border-color:var(--crimson);border-right-color:var(--crimson);box-shadow:0 4px 14px rgba(92,15,15,.12)}
-.cc-name{font-size:14.5px;font-weight:900;line-height:1.6;margin-bottom:8px}
-.cc-line{font-size:12px;font-weight:700;color:var(--muted);margin-top:3px}
-.cc-tag{display:inline-block;margin-top:9px;background:var(--red-bg);color:var(--red);padding:4px 11px;border-radius:100px;font-size:11.5px;font-weight:900}
-.cc-tag.zero{background:var(--green-bg);color:var(--green)}
-.pt-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
-.pt{padding:4px 10px;border-radius:100px;font-size:11.5px;font-weight:900;white-space:nowrap}
-.pt-paid{background:var(--green-bg);color:var(--green)}
-.pt-pend{background:var(--amber-bg);color:var(--amber)}
-.pt-no{background:var(--red-bg);color:var(--red)}
-.pt-none{background:var(--cream2);color:var(--muted)}
-
-.results-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.results-title{font-size:16px;font-weight:900}
-.results-count{font-size:13px;font-weight:700;color:var(--muted);margin-top:3px}
-
-.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:14px}
-table{width:100%;border-collapse:collapse;font-size:14px;min-width:900px}
-th{background:var(--cream2);color:var(--crimson);font-size:12.5px;font-weight:900;padding:12px 13px;text-align:right;white-space:nowrap}
-td{padding:11px 13px;border-top:1px solid var(--border);vertical-align:middle}
-tr.paid td{background:var(--green-bg)}
-.row-num{color:var(--muted);font-weight:800;font-size:13px}
-.nm{font-weight:800}
-.ph{font-family:monospace;font-size:13.5px;letter-spacing:1px;direction:ltr;text-align:right;font-weight:700}
-
-.cell-sel{background:var(--cream);border:1.5px solid var(--border);border-radius:10px;padding:8px 11px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:800;color:var(--text);outline:none;cursor:pointer;min-width:110px}
-.cell-sel:focus{border-color:var(--gold);background:#fff}
-.cell-sel.yes{background:var(--green-bg);border-color:rgba(46,125,50,.3);color:var(--green)}
-.cell-sel.mid{background:var(--amber-bg);border-color:rgba(178,106,0,.3);color:var(--amber)}
-.cell-sel.no{background:var(--red-bg);border-color:rgba(198,40,40,.25);color:var(--red)}
-.cell-sel.saving{opacity:.5}
-
-.note-in{width:100%;min-width:190px;background:var(--cream);border:1.5px solid var(--border);border-radius:10px;padding:8px 10px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:600;color:var(--text);outline:none;resize:vertical;min-height:38px;line-height:1.6}
-.note-in:focus{border-color:var(--gold);background:#fff}
-.note-in.saving{opacity:.5}
-.note-in.saved{border-color:var(--green);background:var(--green-bg)}
-.last{font-size:12.5px;font-weight:800;white-space:nowrap}
-.last small{display:block;font-size:11px;font-weight:700;color:var(--muted)}
-.last.none{color:var(--red)}
-.wa{background:var(--crimson);color:#fff;text-decoration:none;padding:8px 14px;border-radius:10px;font-size:12.5px;font-weight:800;display:inline-block;white-space:nowrap}
-.wa:active{opacity:.8}
-
-.loading,.empty{text-align:center;padding:40px 18px;color:var(--muted);font-size:14px;font-weight:700}
-.err{background:var(--red-bg);border:1.5px solid rgba(198,40,40,.25);color:var(--red);border-radius:14px;padding:14px 16px;font-size:13.5px;font-weight:800;margin-bottom:16px;display:none;line-height:1.8}
-.err.on{display:block}
-
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--text);color:#fff;padding:12px 24px;border-radius:100px;font-size:13.5px;font-weight:800;z-index:90;opacity:0;transition:.3s;pointer-events:none}
-.toast.on{opacity:1;transform:translateX(-50%) translateY(-6px)}
-.toast.ok{background:var(--green)}
-.toast.bad{background:var(--red)}
-
-/* تبويبات رئيسية */
-.mtabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-.mtab{background:#fff;border:1.5px solid var(--border);border-radius:100px;padding:11px 22px;font-family:'Cairo',sans-serif;font-size:14px;font-weight:800;color:var(--muted);cursor:pointer}
-.mtab.on{background:var(--crimson);border-color:var(--crimson);color:#fff}
-.view{display:none}
-.view.on{display:block}
-
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
-.fsel{background:#fff;border:1.5px solid var(--border);border-radius:100px;padding:10px 15px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:800;color:var(--crimson);outline:none;cursor:pointer}
-.fsel:focus{border-color:var(--gold)}
-.fsearch{flex:1;min-width:160px;background:#fff;border:1.5px solid var(--border);border-radius:100px;padding:10px 16px;font-family:'Cairo',sans-serif;font-size:13.5px;font-weight:700;outline:none}
-.fsearch:focus{border-color:var(--gold)}
-
-.tag{display:inline-block;padding:4px 11px;border-radius:100px;font-size:11.5px;font-weight:900;white-space:nowrap}
-.t-issued{background:var(--green-bg);color:var(--green)}
-.t-unissued{background:#E3F2FD;color:#1565C0}
-.t-pending{background:var(--amber-bg);color:var(--amber)}
-.t-want{background:#F3E5F5;color:#7B1FA2}
-.t-none{background:var(--cream2);color:var(--muted)}
-.s-adm{background:#EDE7F6;color:#5E35B1}
-.s-edu{background:#E0F2F1;color:#00695C}
-.s-tech{background:#FFF3E0;color:#E65100}
-.mini-n{font-size:11.5px;color:var(--muted);font-weight:700}
-
-.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
-.stat-box{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 12px;text-align:center}
-.stat-box .n{font-size:24px;font-weight:900;color:var(--crimson)}
-.stat-box .l{font-size:11.5px;font-weight:800;color:var(--muted);margin-top:2px}
-.t-hi{background:#FDECEC;color:#C62828}
-.t-mid{background:var(--amber-bg);color:var(--amber)}
-.t-lo{background:var(--cream2);color:var(--muted)}
-.why{font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.7}
-.gobtn{background:var(--crimson);color:#fff;border:none;border-radius:100px;padding:11px 26px;font-family:'Cairo',sans-serif;font-size:14px;font-weight:900;cursor:pointer}
-.gobtn:disabled{opacity:.55}
-.csvbtn{background:var(--gold);color:var(--crimson2);border:none;border-radius:100px;padding:9px 20px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:900;cursor:pointer}
-@media(max-width:600px){.stats-row{grid-template-columns:1fr 1fr}}
-
-/* شاشة الدخول */
-#gate{position:fixed;inset:0;background:var(--crimson);display:flex;align-items:center;justify-content:center;padding:24px;z-index:200}
-.gate-box{background:#fff;border-radius:24px;padding:36px 28px;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25)}
-.gate-badge{display:inline-block;background:var(--cream2);color:var(--crimson);font-size:11px;font-weight:900;letter-spacing:2px;padding:6px 18px;border-radius:100px;margin-bottom:16px}
-.gate-box h1{font-size:21px;font-weight:900;margin-bottom:6px}
-.gate-box p{font-size:13px;color:var(--muted);margin-bottom:22px;font-weight:600}
-.gate-box input{width:100%;padding:14px;border:1.5px solid var(--border);border-radius:14px;font-family:'Cairo',sans-serif;font-size:15px;font-weight:700;outline:none;margin-bottom:12px;background:var(--cream);text-align:center}
-.gate-box input:focus{border-color:var(--crimson);background:#fff}
-.gate-box input.pw{letter-spacing:6px;font-size:18px}
-.gate-box input.bad{border-color:var(--red);background:var(--red-bg)}
-.gate-box button{width:100%;padding:14px;background:var(--crimson);color:#fff;border:none;border-radius:14px;font-family:'Cairo',sans-serif;font-size:16px;font-weight:900;cursor:pointer;margin-top:4px}
-.gate-box button:disabled{opacity:.6}
-.gate-err{color:var(--red);font-size:13px;font-weight:800;min-height:20px;margin-top:10px}
-#page{display:none}
-.who{display:flex;align-items:center;gap:10px}
-.who-name{font-size:13px;font-weight:900}
-.who-role{font-size:10.5px;font-weight:700;opacity:.6;margin-top:1px}
-.out{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;font-family:'Cairo',sans-serif;font-size:12px;font-weight:800;padding:7px 14px;border-radius:100px;cursor:pointer}
-
-/* ── وحدة المتابعة: ملكية + استفسارات ── */
-.t-mine{background:var(--green-bg);color:var(--green)}
-.t-lock{background:#ECEFF1;color:#455A64}
-.t-pool{background:#FFF8E8;color:#8A5A00}
-.t-dept{background:#F3E5E5;color:var(--crimson)}
-.t-kind{background:#E3F2FD;color:#1565C0}
-.wa{border:none;font-family:'Cairo',sans-serif;cursor:pointer}
-.wa:disabled{opacity:.5}
-.wa.ghost{background:#ECEFF1;color:#455A64}
-.claim{background:var(--gold);color:var(--crimson2);border:none;border-radius:10px;padding:7px 13px;font-family:'Cairo',sans-serif;font-size:12.5px;font-weight:900;cursor:pointer;white-space:nowrap}
-.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.fgrid label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:900;color:var(--crimson)}
-.fgrid label.full{grid-column:1/-1}
-.fin{background:var(--cream);border:1.5px solid var(--border);border-radius:12px;padding:11px 13px;font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;color:var(--text);outline:none;width:100%}
-.fin:focus{border-color:var(--gold);background:#fff}
-textarea.fin{resize:vertical;min-height:44px;line-height:1.7}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
-.chip{background:var(--cream);border:1.5px solid var(--border);border-radius:100px;padding:8px 15px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:800;color:var(--text);cursor:pointer}
-.chip.on{background:var(--crimson);border-color:var(--crimson);color:#fff}
-.look{margin:14px 0 4px;border-radius:12px;padding:12px 14px;font-size:13px;font-weight:700;line-height:1.9;display:none}
-.look.on{display:block}
-.look.lock{background:#ECEFF1;border:1.5px solid #CFD8DC;color:#37474F}
-.look.info{background:#FFF8E8;border:1.5px solid #F0DFB8;color:#6B4A00}
-.look.new{background:var(--green-bg);border:1.5px solid rgba(46,125,50,.25);color:var(--green)}
-.look ul{margin:4px 18px 0 0}
-.form-foot{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
-.date-in{background:var(--cream);border:1.5px solid var(--border);border-radius:10px;padding:7px 9px;font-family:'Cairo',sans-serif;font-size:12.5px;font-weight:800;outline:none}
-.date-in.due{background:var(--red-bg);border-color:rgba(198,40,40,.35);color:var(--red)}
-.hist{font-size:11.5px;font-weight:600;color:var(--muted);white-space:pre-line;max-height:70px;overflow:auto;margin-top:5px;line-height:1.7}
-.chk{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--muted);cursor:pointer}
-
-.course-card.pkg{border-right-color:#5E35B1}
-.course-card.empty0{opacity:.72}
-.add-box{background:var(--cream);border:1.5px dashed var(--gold);border-radius:14px;padding:16px;margin-bottom:14px;display:none}
-.add-box.on{display:block}
-.add-box.pkg .m-course{display:none}
-.add-box:not(.pkg) .m-pkg{display:none}
-.add-box .fin{background:#fff}
-.add-hint{font-size:12px;font-weight:700;color:var(--muted);margin-top:8px;line-height:1.8}
-.addbtn{background:var(--crimson);color:#fff;border:none;border-radius:100px;padding:10px 20px;font-family:'Cairo',sans-serif;font-size:13.5px;font-weight:900;cursor:pointer;white-space:nowrap}
-.addbtn.ghost{background:#fff;color:var(--crimson);border:1.5px solid var(--border)}
-
-@media(max-width:600px){
-  .course-grid{grid-template-columns:1fr}
-  .main{padding:14px 10px 40px}
-}
+:root{--main:#5C0F0F;--gold:#C8A951;--bg:#FAF7F2;--soft:#F2EDE5;--line:#E3D9CC;--ink:#1a0505;--mut:#6f5650;--ok:#2E7D32;--okb:#E8F5E9;--mid:#8a5200;--midb:#FFF3D6;--bad:#B3261E;--badb:#FDECEC}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,Tahoma,sans-serif}
+h1,h2,h3,p{margin:0}h2{font-size:21px;line-height:1.4}h3{font-size:17px}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 16px;font-weight:700;cursor:pointer;text-decoration:none;color:var(--ink)}
+button.p{background:var(--main);border-color:var(--main);color:#fff}.wa{background:#1f7a45;border-color:#1f7a45;color:#fff}
+button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select,textarea{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff;font-size:16px}
+label{display:block;font-size:14px;font-weight:700}label>input,label>select,label>textarea{margin-top:4px;font-weight:400}
+.w{max-width:1100px;margin:auto;padding-inline:16px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp{justify-content:space-between}
+.mut{color:var(--mut);font-size:14px}.n{unicode-bidi:isolate;direction:ltr;font-variant-numeric:tabular-nums}
+header{background:var(--main);color:#fff;padding-block:14px}header h1{font-size:20px}header button{background:none;color:#fff;border-color:#ffffff66;min-height:38px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-block:12px 0}nav button{background:none;border-color:transparent;color:#fff;white-space:nowrap}nav button[aria-current]{background:var(--bg);color:var(--main)}
+main{padding-block:20px 120px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end}
+.box,.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chips button[aria-pressed=true]{background:var(--main);color:#fff;border-color:var(--main)}
+.pill{display:inline-block;font-size:14px;font-weight:700;border-radius:20px;padding:1px 11px;background:var(--soft);color:var(--mut)}.pill.ok{background:var(--okb);color:var(--ok)}.pill.mid{background:var(--midb);color:var(--mid)}.pill.bad{background:var(--badb);color:var(--bad)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}.kpi div{background:#fff;padding:12px 16px}.kpi b{display:block;font-size:27px;line-height:1.3;color:var(--main)}.kpi .z b{color:var(--bad)}
+details{margin-top:10px}summary{cursor:pointer;font-weight:700;min-height:32px}.h{border-top:1px solid var(--line);padding-block:7px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);margin-top:14px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}th{font-size:14px;color:var(--mut)}td select{min-height:40px;padding:4px 8px}
+td.c,th.c{width:48px}input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--main);margin:0;flex:none}
+.bar{position:fixed;inset-inline:0;bottom:0;background:#fff;border-top:2px solid var(--main);padding-block:10px;z-index:5}.bar select{width:auto;flex:1 1 170px}
+.msg{font-weight:700;margin-top:10px}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+#login{max-width:400px;margin:12vh auto;padding-inline:16px}#login form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}#login label{margin-top:14px}#login button{width:100%;margin-top:18px}
+dialog{border:0;border-radius:16px;padding:20px;width:min(480px,calc(100vw - 20px));max-height:92vh;overflow:auto;color:var(--ink)}dialog::backdrop{background:#1a0505aa}dialog label{margin-top:12px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.res button[aria-pressed=true]{background:var(--main);color:#fff}
+#toast{position:fixed;bottom:84px;inset-inline:16px;margin:auto;width:fit-content;background:#1a0505;color:#fff;border-radius:12px;padding:10px 18px;z-index:9}
+@media(max-width:760px){table,tbody,tr,td{display:block;width:100%}thead{display:none}table{border:0;background:none}tr{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:10px}td{border:0;padding:4px 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;align-items:center}td::before{content:attr(data-l);color:var(--mut);font-size:14px}td.c{width:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-
-<div id="gate">
-  <div class="gate-box">
-    <div class="gate-badge">أكاديمية مسار</div>
-    <h1>بيانات العملاء</h1>
-    <p>سجّل دخولك بنفس بيانات لوحة الحضور</p>
-    <input id="gName" placeholder="اسمك الكامل" autocomplete="off">
-    <input id="gPass" class="pw" type="password" placeholder="الرقم السري" autocomplete="off">
-    <button id="gBtn" onclick="doLogin()">دخول</button>
-    <div class="gate-err" id="gErr"></div>
-  </div>
-</div>
-
-<div id="page">
-
-<div class="header">
-  <div>
-    <div class="header-logo-text">أكاديمية مسار</div>
-    <div class="header-logo-sub">TAMKEEN EDUCLOUD</div>
-  </div>
-  <div class="who">
-    <div style="text-align:left">
-      <div class="who-name" id="hName">—</div>
-      <div class="who-role" id="hRole"></div>
-    </div>
-    <button class="out" onclick="logout()">خروج</button>
-  </div>
-</div>
-
-<div class="main">
-
-  <div class="err" id="errBox"></div>
-
-  <div class="mtabs">
-    <button class="mtab on" data-v="courses" onclick="goTab('courses')">حسب الدورة</button>
-    <button class="mtab" data-v="inq" onclick="goTab('inq')">الاستفسارات</button>
-    <button class="mtab" data-v="all" onclick="goTab('all')">كل العملاء</button>
-    <button class="mtab" data-v="sort" onclick="goTab('sort')">فرز العملاء</button>
-  </div>
-
-  <div class="view on" id="view-courses">
-
-  <div class="wip">
-    <b>طريقة العمل:</b> اختر الشهر ← الدورة ← تطلع لك قائمة المسجّلين. غيّر <b>«يبي شهادة»</b> أو <b>«الدفع»</b> من القائمة المنسدلة — ينحفظ في الشيت مباشرة. اللي يصير <b>تم الدفع</b> يصير صفّه أخضر.<br>اكتب <b>ملاحظتك</b> بعد التواصل — تنحفظ أول ما تطلع من الخانة، و<b>آخر تواصل</b> يصير تاريخ اليوم باسمك.<br>كل دفعة من الدورة تطلع <b>لحالها</b> بمسجّلينها بس.<br>
-    <b>الباقات</b> أول خيار في قائمة الشهر — تطلع كلها مرة وحدة مو حسب الشهر. ولإضافة متدرب: افتح الدورة أو الباقة واضغط <b>«＋ إضافة»</b> — ينضاف في الشيت مباشرة.
-  </div>
-
-  <div class="card">
-    <div class="card-title">اختر الشهر</div>
-    <select class="msel" id="monthSelect" onchange="renderCourses()">
-      <option value="">جاري التحميل…</option>
-    </select>
-  </div>
-
-  <div class="card" id="coursesCard" style="display:none">
-    <div class="card-title">الدورات</div>
-    <div class="course-grid" id="courseGrid"></div>
-    <div class="empty" id="coursesEmpty" style="display:none">لا توجد دورات في هذا الشهر</div>
-  </div>
-
-  <div class="card" id="studentsCard" style="display:none">
-    <div class="results-header">
-      <div>
-        <div class="results-title" id="stTitle">—</div>
-        <div class="results-count" id="stCount">—</div>
-      </div>
-      <button class="addbtn" id="addToggle" onclick="toggleAdd()">＋ إضافة متدرب</button>
-    </div>
-
-    <div class="add-box" id="addBox">
-      <div class="fgrid">
-        <label>رقم الواتساب *<input class="fin" id="aPhone" inputmode="tel" dir="ltr" placeholder="9xxxxxxx" onblur="findAddClient()"></label>
-        <label>الاسم الكامل *<input class="fin" id="aName" placeholder="مثل ما يطلع بالشهادة"></label>
-        <label>الإيميل<input class="fin" id="aEmail" dir="ltr" placeholder="name@mail.com"></label>
-        <label class="m-pkg">حالة الاشتراك<select class="fin" id="aStatus"></select></label>
-        <label class="m-pkg">الدفع<select class="fin" id="aPkgPay"></select></label>
-        <label class="m-pkg">تاريخ البداية<input class="fin" type="date" id="aStart"></label>
-        <label class="m-course">نوع التسجيل<select class="fin" id="aType">
-          <option>مجاني</option><option>مشترك</option><option>دورة خاصة</option>
-        </select></label>
-        <label class="m-course">يبي شهادة؟<select class="fin" id="aCert" onchange="syncAddPay()">
-          <option>لا</option><option>نعم</option>
-        </select></label>
-        <label class="m-course">الدفع<select class="fin" id="aPay">
-          <option value="">— بدون —</option><option>لم يتم الدفع</option><option>قيد الدفع</option><option>تم الدفع</option>
-        </select></label>
-      </div>
-      <div class="add-hint" id="aHint">ينضاف في شيت التسجيلات على هالدفعة بالضبط، ومكتوب بالملاحظات «إضافة يدوية» باسمك.</div>
-      <div class="form-foot">
-        <button class="gobtn" id="aBtn" onclick="addStudent()">إضافة للدورة</button>
-        <button class="addbtn ghost" onclick="toggleAdd(false)">إلغاء</button>
-      </div>
-    </div>
-    <div class="loading" id="stLoading" style="display:none">جاري التحميل…</div>
-    <div class="table-wrap" id="stTableWrap" style="display:none">
-      <table>
-        <thead id="stHead"></thead>
-        <tbody id="stBody"></tbody>
-      </table>
-    </div>
-    <div class="empty" id="stEmpty" style="display:none">لا يوجد مسجّلون في هذه الدورة</div>
-  </div>
-
-  </div><!-- /view-courses -->
-
-  <div class="view" id="view-inq">
-    <div class="wip">
-      <b>الاستفسارات:</b> أي أحد يكلمنا (واتساب، انستقرام، اتصال، حضوري) — سجّله هنا: <b>الرقم ← القسم ← نوع الاستفسار</b>. أول ما تكتب الرقم يطلع لك إذا العميل سبق واستفسر ومنو مسؤوله.<br>
-      لو تركت <b>«يتابعه»</b> فاضي يروح لـ<b>وحدة المتابعة</b> وأول موظف يضغط <b>«استلم»</b> يصير مسؤوله.
-      العميل يبقى <b>محجوز لموظفه ٧ أيام من آخر تواصل</b> (واللي اشترى ٣٠ يوم) — ما أحد غيره يقدر يكلمه، عشان ما يصير تصادم.
-    </div>
-
-    <div class="card">
-      <div class="card-title">تسجيل استفسار جديد</div>
-      <div class="fgrid">
-        <label>رقم الواتساب *<input class="fin" id="iPhone" inputmode="tel" dir="ltr" placeholder="9xxxxxxx" onblur="lookupPhone()" oninput="lookupSoon()"></label>
-        <label>الاسم<input class="fin" id="iName" placeholder="اسم العميل"></label>
-        <label>القسم *<select class="fin" id="iDept" onchange="fillKinds()"></select></label>
-        <label>المصدر<select class="fin" id="iSrc">
-          <option>واتساب</option><option>انستقرام</option><option>اتصال</option><option>حضوري</option><option>إحالة من عميل</option><option>أخرى</option>
-        </select></label>
-        <label class="full">نوع الاستفسار *<div class="chips" id="iKinds"></div></label>
-        <label>التفاصيل<input class="fin" id="iDetail" placeholder="اسم الدورة / المادة والصف / …"></label>
-        <label>يتابعه<input class="fin" id="iOwner" list="staffList" placeholder="فاضي = وحدة المتابعة تستلمه"></label>
-        <label>موعد المتابعة<input class="fin" type="date" id="iNext"></label>
-        <label class="full">ملاحظة<textarea class="fin" id="iNote" rows="1" placeholder="شنو بالضبط يبي؟ الميزانية؟ متى يناسبه؟"></textarea></label>
-      </div>
-      <datalist id="staffList"></datalist>
-      <div class="look" id="iLook"></div>
-      <div class="form-foot">
-        <button class="gobtn" id="iBtn" onclick="addInq()">حفظ الاستفسار</button>
-        <button class="chip" onclick="document.getElementById('iOwner').value=CUR.name">أنا أتابعه</button>
-      </div>
-    </div>
-
-    <div class="stats-row" id="inqStats"></div>
-
-    <div class="filters">
-      <select class="fsel" id="qOwner" onchange="renderInq()">
-        <option value="">كل المسؤولين</option>
-        <option value="me">عملائي</option>
-        <option value="pool">بدون مسؤول (للاستلام)</option>
-        <option value="due">مواعيد اليوم والمتأخرة</option>
-      </select>
-      <select class="fsel" id="qDept" onchange="renderInq()"><option value="">كل الأقسام</option></select>
-      <select class="fsel" id="qKind" onchange="renderInq()"><option value="">كل الأنواع</option></select>
-      <select class="fsel" id="qStatus" onchange="renderInq()"><option value="">كل الحالات</option><option value="open">المفتوحة فقط</option></select>
-      <input class="fsearch" id="qQ" placeholder="بحث باسم أو رقم أو تفاصيل…" oninput="renderInq()">
-      <button class="csvbtn" onclick="downloadInqCSV()">CSV</button>
-      <button class="chip" onclick="loadInq(true)">تحديث</button>
-    </div>
-
-    <div class="card" style="padding:0;overflow:hidden">
-      <div id="inqBox"><div class="loading">جاري التحميل…</div></div>
-    </div>
-  </div><!-- /view-inq -->
-
-  <div class="view" id="view-all">
-    <div class="wip">
-      <b>كل العملاء:</b> كل عميل يظهر مرة وحدة مهما سجّل في دورات. <b>القطاع</b> يُستنتج تلقائياً من الدورات اللي سجّل فيها.
-    </div>
-
-    <div class="filters">
-      <select class="fsel" id="fSector" onchange="renderAll()">
-        <option value="">كل القطاعات</option>
-        <option>إدارة</option>
-        <option>تعليم</option>
-        <option>تقنية تعليم</option>
-      </select>
-      <select class="fsel" id="fCert" onchange="renderAll()">
-        <option value="">كل حالات الشهادة</option>
-        <option>صدرت</option>
-        <option>مدفوعة — لم تصدر</option>
-        <option>قيد الدفع</option>
-        <option>يبي — لم يدفع</option>
-        <option>ما يبي شهادة</option>
-      </select>
-      <input class="fsearch" id="fQ" placeholder="بحث باسم أو رقم…" oninput="renderAll()">
-    </div>
-
-    <div class="card" style="padding:0;overflow:hidden">
-      <div id="allBox"><div class="loading">جاري التحميل…</div></div>
-    </div>
-  </div><!-- /view-all -->
-
-  <div class="view" id="view-sort">
-    <div class="wip">
-      <b>فرز العملاء:</b> اختر الشهر والدورة، والنظام يرتّب لك العملاء حسب احتمال اهتمامهم — الأعلى فوق. اللي مسجّل بالدورة أصلاً يُستبعد.<br>
-      الدورات مرتّبة من <b>الأقل تسجيلاً للأكثر</b>، والدورة اللي عليها <b>★</b> ما فيها ولا مسجّل — هذي أولى دورة تسوّق لها.
-    </div>
-
-    <div class="card">
-      <div class="card-title">اختر الدورة المستهدفة</div>
-      <div class="filters">
-        <select class="fsel" id="sMonth" style="flex:1;min-width:150px" onchange="fillSortCourses()"></select>
-        <select class="fsel" id="sCourse" style="flex:2;min-width:200px"></select>
-        <button class="gobtn" id="sBtn" onclick="runSort()">اعرض المرشّحين</button>
-      </div>
-    </div>
-
-    <div id="sortResult"></div>
-  </div><!-- /view-sort -->
-
-</div>
-
-</div>
-
-<div class="toast" id="toast"></div>
-
+<div id="login" hidden><form id="lf"><h1 style="color:var(--main);font-size:24px">بيانات العملاء</h1><p class="mut">سجّل دخولك بنفس بيانات لوحة الحضور</p>
+<label>اسمك الكامل<input id="ln" autocomplete="username" required></label><label>الرقم السري<input id="lc" type="password" autocomplete="current-password" required></label>
+<p class="msg bad" id="le" role="alert"></p><button class="p" id="lb">دخول</button></form></div>
+<div id="app" hidden><header><div class="w"><div class="row sp"><h1>بيانات العملاء</h1><div class="row"><span id="who"></span><button id="ref">تحديث</button><button id="out">خروج</button></div></div><nav id="nav" aria-label="الأقسام"></nav></div></header>
+<main class="w" id="main"></main></div>
+<div class="bar" id="bar" hidden><div class="w row"><b id="bn"></b><select id="bt" aria-label="الموظف"></select><button class="p" id="ba">وزّع عليه</button><button id="bx">سحب من الموظف</button><button id="bc">إلغاء التحديد</button></div></div>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><div id="db"></div></dialog>
+<div id="toast" role="status" hidden></div>
 <script>
-const API = 'https://script.google.com/macros/s/AKfycbwp5BC32F1A403mbzMk4wlaaPQeSauxk8_cUKl7ikmBSMkivkkIhariNBNxyn3X8n9d/exec';
-
-/* نفس خادم لوحة حضور الموظفين — للتحقق من الاسم والرقم السري */
-const ATT_URL = 'https://script.google.com/macros/s/AKfycbxo8IAaZ5dkS-PPmrHqHBVymJRFQKDyuvANhmbeI0wfYcrD4nV6bXA6oUctt2qPauTV/exec';
-const TOKEN   = 'tmk-sales-2026';
-
-let CUR = { name:'', pass:'', role:'' };
-
-const WA_MSG = {
-  cert: 'السلام عليكم، كيف كانت الدورة؟ لو حبيت شهادة معتمدة، 15 د.ك بس — تبي؟',
-  pay:  'السلام عليكم، لاحظنا تسجيلك في [الدورة]، شهادتك جاهزة بـ 15 د.ك فقط — تبي أرسل لك الرابط؟'
-};
-
-let COURSES = [];
-let BY_MONTH = {};      // دورات فيها تسجيلات — تبويب "حسب الدورة"
-let BY_MONTH_ALL = {};  // كل الدورات حتى الفاضية — تبويب "فرز العملاء"
-let CURRENT = null, CURRENT_EL = null, CURRENT_I = -1;
-let PKGS = [];
-
-/* ── أدوات ── */
-function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-function digits(s){ return String(s||'').replace(/\D/g,''); }
-function waNum(p){ let d=digits(p); if(d.length===8) d='965'+d; return d; }
-function toA(n){ return String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]); }
-function toast(m,k){ const t=document.getElementById('toast'); t.textContent=m; t.className='toast on'+(k?' '+k:''); clearTimeout(t._t); t._t=setTimeout(()=>{t.className='toast'+(k?' '+k:'');},2400); }
-function showErr(m){ const b=document.getElementById('errBox'); b.textContent=m; b.className='err on'; }
-
-async function api(p){
-  p.token = TOKEN; p.by = CUR.name;
-  const r = await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)});
-  if(!r.ok) throw new Error('الخادم رجّع خطأ '+r.status);
-  const t = await r.text();
-  try{ return JSON.parse(t); }
-  catch(e){ throw new Error('رد غير مفهوم — تأكد من نشر السكربت بصلاحية «أي شخص»'); }
-}
-
-/* ── ١. تحميل الدورات ── */
-async function loadCourses(){
-  try{
-    const [r, rp] = await Promise.all([
-      api({ type:'salesCoursesB' }),
-      api({ type:'salesPackages' }).catch(()=>null)
-    ]);
-    if(!r || !r.ok) throw new Error((r&&r.error)||'تعذّر جلب الدورات');
-    COURSES = r.courses||[];
-    PKGS = (rp && rp.ok && rp.packages) || [];
-
-    BY_MONTH = {}; BY_MONTH_ALL = {};
-    COURSES.forEach(c=>{
-      (BY_MONTH_ALL[c.month] = BY_MONTH_ALL[c.month] || []).push(c);
-      if(c.total > 0) (BY_MONTH[c.month] = BY_MONTH[c.month] || []).push(c);
-    });
-
-    fillSortMonths();
-
-    const months = Object.keys(BY_MONTH_ALL);
-    const sel = document.getElementById('monthSelect');
-    const pkgUn = PKGS.reduce((s,p)=>s+p.unpaid,0);
-    const pkgOpt = PKGS.length ? '<option value="__pkg">📦 الباقات — '+toA(PKGS.length)+' باقة، '+toA(pkgUn)+' ما دفعوا</option>' : '';
-    if(!months.length && !PKGS.length){ sel.innerHTML='<option value="">لا توجد تسجيلات</option>'; return; }
-
-    sel.innerHTML = pkgOpt + months.map(m=>{
-      const arr = BY_MONTH_ALL[m];
-      const un = arr.reduce((s,c)=>s+c.unpaid,0);
-      const reg = arr.reduce((s,c)=>s+c.total,0);
-      return '<option value="'+esc(m)+'">'+esc(arr[0].monthLabel)+' — '+(reg?toA(un)+' ما دفعوا':'ما فيه تسجيلات')+'</option>';
-    }).join('');
-    const now = new Date();
-    const curM = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
-    sel.value = months.indexOf(curM)!==-1 ? curM : (months[0] || '__pkg');
-    renderCourses();
-  }catch(e){
-    showErr('تعذّر التحميل: '+e.message);
-    document.getElementById('monthSelect').innerHTML='<option value="">خطأ في التحميل</option>';
-  }
-}
-
-/* ── ٢. عرض الدورات ── */
-let VIEW = [];          // الكروت المعروضة حالياً (دورات أو باقات)
-let MODE = 'course';    // course | pkg
-
-function renderCourses(){
-  const m = document.getElementById('monthSelect').value;
-  if(!m) return;
-  MODE = (m==='__pkg') ? 'pkg' : 'course';
-
-  if(MODE==='pkg') VIEW = PKGS.slice();
-  else {
-    // اللي فيها تسجيل أول، بعدها الفاضية (عشان تقدر تضيف فيها)
-    VIEW = (BY_MONTH_ALL[m]||[]).slice().sort((a,b)=> (b.total>0)-(a.total>0) || b.sort-a.sort);
-  }
-
-  document.getElementById('coursesCard').style.display='block';
-  document.querySelector('#coursesCard .card-title').textContent = MODE==='pkg' ? 'الباقات' : 'الدورات';
-  document.getElementById('studentsCard').style.display='none';
-  CURRENT = null;
-
-  const grid=document.getElementById('courseGrid'), empty=document.getElementById('coursesEmpty');
-  if(!VIEW.length){ grid.innerHTML=''; empty.textContent = MODE==='pkg'?'لا توجد باقات':'لا توجد دورات في هذا الشهر'; empty.style.display='block'; return; }
-  empty.style.display='none';
-
-  grid.innerHTML = VIEW.map((c,i)=> MODE==='pkg'
-    ? '<div class="course-card pkg" onclick="openCourse('+i+',this)">'
-      + '<div class="cc-name">📦 '+esc(c.name||'—')+'</div>'
-      + (c.lastLabel?'<div class="cc-line">آخر اشتراك: '+esc(c.lastLabel)+'</div>':'')
-      + '<div class="cc-line">'+toA(c.total)+' مشترك</div>'
-      + payTags(c, true)
-      + '</div>'
-    : '<div class="course-card'+(c.total?'':' empty0')+'" onclick="openCourse('+i+',this)">'
-      + '<div class="cc-name">'+esc(c.name||'—')+'</div>'
-      + (c.dateLabel?'<div class="cc-line">'+esc(c.dateLabel)+(c.fromSheet?'':' (تقديري)')+'</div>':'')
-      + (c.trainer?'<div class="cc-line">'+esc(c.trainer)+'</div>':'')
-      + '<div class="cc-line">'+toA(c.total)+' مسجّل</div>'
-      + payTags(c)
-      + '</div>'
-  ).join('');
-}
-
-/* حالة الدفع من عمود M — كل حالة بعددها */
-function payTags(c, pkg){
-  if(!c.total) return '<div class="pt-row"><span class="pt pt-none">ما فيه مسجّلين</span></div>';
-  let h='<div class="pt-row">';
-  if(c.paid)    h+='<span class="pt pt-paid">'+(pkg?'مفعّل / مدفوع':'تم الدفع')+' '+toA(c.paid)+'</span>';
-  if(c.pending) h+='<span class="pt pt-pend">'+(pkg?'معلق':'قيد الدفع')+' '+toA(c.pending)+'</span>';
-  if(c.notPaid) h+='<span class="pt pt-no">'+(pkg?'ملغي / لم يدفع':'لم يتم الدفع')+' '+toA(c.notPaid)+'</span>';
-  if(c.other)   h+='<span class="pt pt-none">بدون حالة '+toA(c.other)+'</span>';
-  return h+'</div>';
-}
-
-/* ── ٣. فتح دورة ── */
-async function openCourse(i,el){
-  const c = VIEW[i];
-  CURRENT = c; CURRENT_EL = el; CURRENT_I = i; PKG_LIST = [];
-  toggleAdd(false);
-  document.getElementById('addToggle').textContent = MODE==='pkg' ? '＋ إضافة مشترك' : '＋ إضافة متدرب';
-
-  document.querySelectorAll('.course-card').forEach(x=>x.classList.remove('active'));
-  if(el) el.classList.add('active');
-
-  document.getElementById('studentsCard').style.display='block';
-  document.getElementById('stTitle').textContent = MODE==='pkg' ? '📦 '+c.name : c.name + (c.dateLabel ? ' — ' + c.dateLabel : '');
-  document.getElementById('stCount').textContent = 'جاري التحميل…';
-  document.getElementById('stTableWrap').style.display='none';
-  document.getElementById('stEmpty').style.display='none';
-  document.getElementById('stLoading').style.display='block';
-  document.getElementById('studentsCard').scrollIntoView({behavior:'smooth',block:'nearest'});
-
-  try{
-    const r = await api({ type: MODE==='pkg' ? 'salesPkgStudents' : 'salesStudentsB', key:c.key });
-    document.getElementById('stLoading').style.display='none';
-    if(!r || !r.ok) throw new Error((r&&r.error)||'تعذّر جلب المسجّلين');
-
-    const list = r.list||[];
-    if(!list.length){
-      document.getElementById('stCount').textContent='لا يوجد مسجّلون — تقدر تضيف من «＋ إضافة متدرب»';
-      document.getElementById('stEmpty').style.display='block';
-      return;
-    }
-    if(MODE==='pkg') renderPkgStudents(list); else renderStudents(list);
-  }catch(e){
-    document.getElementById('stLoading').style.display='none';
-    document.getElementById('stCount').textContent='خطأ في التحميل';
-    document.getElementById('stEmpty').style.display='block';
-    toast(e.message,'bad');
-  }
-}
-
-/* ── ٤. جدول المسجّلين ── */
-/* "لم يتم الدفع" فيها "تم الدفع" — نفحص النفي أول */
-function payState(v){
-  const t=String(v||'').trim();
-  if(!t) return '';
-  if(/^لم|غير مدفوع|ما دفع/.test(t)) return 'no';
-  if(t.indexOf('قيد')!==-1 || t.indexOf('معلق')!==-1) return 'pending';
-  if(t.indexOf('تم الدفع')!==-1 || t==='مدفوع') return 'paid';
-  return 'other';
-}
-function certCls(v){ return v.indexOf('نعم')!==-1 ? 'yes' : 'no'; }
-function payCls(v){
-  const st=payState(v);
-  if(st==='paid') return 'yes';
-  if(st==='pending') return 'mid';
-  return 'no';
-}
-
-const HEAD_COURSE = '<tr><th style="width:40px">#</th><th>الاسم</th><th>الواتساب</th><th>يبي شهادة</th><th>الدفع</th><th>آخر تواصل</th><th>ملاحظة الموظف</th><th></th></tr>';
-const HEAD_PKG    = '<tr><th style="width:40px">#</th><th>الاسم</th><th>الواتساب</th><th>الحالة</th><th>الدفع</th><th>آخر تواصل</th><th>ملاحظة الموظف</th><th></th></tr>';
-
-let PKG_LIST = [];
-function renderPkgStudents(list){
-  PKG_LIST = list;
-  const c0 = CURRENT || {};
-  document.getElementById('stHead').innerHTML = HEAD_PKG;
-  const paid = list.filter(s=>s.pay==='paid').length;
-  document.getElementById('stCount').textContent = toA(list.length)+' مشترك — '+toA(paid)+' مفعّل/مدفوع، '+toA(list.length-paid)+' باقين';
-  const cls = {paid:'yes', pending:'mid', no:'no'};
-  document.getElementById('stBody').innerHTML = list.map((s,i)=>{
-    const isPaid = s.pay==='paid';
-    const msg = 'السلام عليكم '+String(s.name||'').split(' ')[0]+'، بخصوص اشتراكك في «'+(s.course||'')+'»…';
-    return '<tr class="'+(isPaid?'paid':'')+'">'
-      + '<td class="row-num">'+toA(i+1)+'</td>'
-      + '<td><div class="nm">'+esc(s.name||'—')+'</div>'+ownTag(s.phone)
-      +   '<div class="mini-n">'+esc(s.regDate||'')+(s.start?' · يبدأ '+esc(s.start):'')+'</div></td>'
-      + '<td class="ph">'+esc(s.phone||'—')+'</td>'
-      + '<td><span class="tag '+(s.pay==='paid'?'t-issued':s.pay==='pending'?'t-pending':'t-none')+'">'+esc(s.status||'—')+'</span></td>'
-      + '<td><span class="tag '+(s.pay==='paid'?'t-issued':s.pay==='pending'?'t-pending':s.pay==='no'?'t-want':'t-none')+'">'+esc(s.payment||'—')+'</span></td>'
-      + '<td>'+lastCell(s)+'</td>'
-      + '<td><textarea class="note-in" rows="1" placeholder="اكتب ملاحظتك…" data-sheet="pkg" data-row="'+s.row+'" data-phone="'+esc(s.phone)+'" data-old="'+esc(s.note||'')+'" onchange="saveNote(this)">'+esc(s.note||'')+'</textarea></td>'
-      + '<td>'+(isPaid?'':waBtn(s.phone,s.name,msg,'مسار','متابعة باقة — '+(c0.name||'')))+'</td>'
-      + '</tr>';
-  }).join('');
-  document.getElementById('stTableWrap').style.display='block';
-}
-
-function renderStudents(list){
-  const c0 = CURRENT || {};
-  document.getElementById('stHead').innerHTML = HEAD_COURSE;
-  const paid = list.filter(s=>payState(s.payment)==='paid').length;
-  document.getElementById('stCount').textContent = toA(list.length)+' مسجّل — '+toA(paid)+' دفعوا، '+toA(list.length-paid)+' باقين';
-
-  document.getElementById('stBody').innerHTML = list.map((s,i)=>{
-    const cert = String(s.wantCert||'لا');
-    const pay  = String(s.payment||'').trim();
-    const isPaid = payState(pay)==='paid';
-    const msg = (pay.indexOf('قيد الدفع')!==-1 ? WA_MSG.pay.replace('[الدورة]', s.course||'الدورة') : WA_MSG.cert);
-
-    return '<tr id="r-'+s.row+'" class="'+(isPaid?'paid':'')+'">'
-      + '<td class="row-num">'+toA(i+1)+'</td>'
-      + '<td><div class="nm">'+esc(s.name||'—')+'</div>'+ownTag(s.phone)+'</td>'
-      + '<td class="ph">'+esc(s.phone||'—')+'</td>'
-      + '<td><select class="cell-sel '+certCls(cert)+'" onchange="save('+s.row+',\'cert\',this)">'
-      +   opt(['نعم','لا'], cert.indexOf('نعم')!==-1?'نعم':'لا')
-      + '</select></td>'
-      + '<td><select class="cell-sel '+payCls2(pay)+'" onchange="save('+s.row+',\'pay\',this)">'
-      +   payOpts(pay)
-      + '</select></td>'
-      + '<td>'+lastCell(s)+'</td>'
-      + '<td><textarea class="note-in" rows="1" placeholder="اكتب ملاحظتك…" data-row="'+s.row+'" data-phone="'+esc(s.phone)+'" data-old="'+esc(s.note||'')+'" onchange="saveNote(this)">'+esc(s.note||'')+'</textarea></td>'
-      + '<td>'+(isPaid?'':waBtn(s.phone,s.name,msg,'مسار','متابعة شهادة — '+(c0.name||'')))+'</td>'
-      + '</tr>';
-  }).join('');
-
-  document.getElementById('stTableWrap').style.display='block';
-}
-
-function lastCell(s){
-  if(!s.lastContact) return '<span class="last none">ما تواصل أحد</span>';
-  return '<span class="last" id="lc-'+s.row+'">'+esc(fmtD(s.lastContact))+(s.lastBy?'<small>'+esc(s.lastBy)+'</small>':'')+'</span>';
-}
-function fmtD(iso){ const p=String(iso).split('-'); return p.length===3 ? toA(Number(p[2])+'/'+Number(p[1])+'/'+p[0]) : iso; }
-
-async function saveNote(el){
-  const v = el.value.trim();
-  if(v === el.dataset.old) return;
-  el.classList.remove('saved'); el.classList.add('saving');
-  try{
-    const r = await api({ type:'salesNote', sheet:el.dataset.sheet||'', row:Number(el.dataset.row), phone:el.dataset.phone, note:v });
-    if(!r || !r.ok) throw new Error((r&&r.error)||'تعذّر الحفظ');
-    el.dataset.old = v;
-    el.classList.add('saved');
-    const td = el.closest('tr').cells[5];
-    td.innerHTML = lastCell({ row:el.dataset.row, lastContact:r.lastContact, lastBy:r.lastBy });
-    toast('تم حفظ الملاحظة','ok');
-    setTimeout(()=>el.classList.remove('saved'),1500);
-  }catch(e){
-    toast('تعذّر الحفظ: '+e.message,'bad');
-  }
-  el.classList.remove('saving');
-}
-
-/* قائمة الدفع تعرض قيمة عمود M كما هي — حتى لو فاضية أو غير الثلاث */
-function payOpts(cur){
-  const std=['لم يتم الدفع','قيد الدفع','تم الدفع'];
-  const st=payState(cur);
-  const hit= st==='no' ? 'لم يتم الدفع' : st==='pending' ? 'قيد الدفع' : st==='paid' ? 'تم الدفع' : null;
-  let h='';
-  if(!cur) h+='<option value="" selected disabled>— بدون حالة —</option>';
-  else if(!hit) h+='<option value="" selected disabled>'+esc(cur)+'</option>';
-  return h+std.map(v=>'<option value="'+v+'"'+(v===hit?' selected':'')+'>'+v+'</option>').join('');
-}
-function payCls2(v){ return v ? payCls(v) : ''; }
-
-function opt(arr,cur){
-  return arr.map(v=>'<option value="'+esc(v)+'"'+(String(cur).indexOf(v)!==-1?' selected':'')+'>'+esc(v)+'</option>').join('');
-}
-
-
-/* ══ إضافة متدرب يدوياً ══ */
-function toggleAdd(on){
-  const box = document.getElementById('addBox');
-  const show = (on===undefined) ? !box.classList.contains('on') : !!on;
-  box.classList.toggle('on', show);
-  box.classList.toggle('pkg', MODE==='pkg');
-  if(show && MODE==='pkg') fillPkgOpts();
-  if(show){
-    ['aPhone','aName','aEmail'].forEach(id=>document.getElementById(id).value='');
-    FIND_LAST='';
-    document.getElementById('aCert').value='لا'; document.getElementById('aPay').value=''; document.getElementById('aType').value='مجاني';
-    document.getElementById('aHint').textContent = MODE==='pkg'
-      ? 'ينضاف في ورقة «تسجيل الباقات» على «'+((CURRENT&&CURRENT.name)||'')+'»، ومكتوب بملاحظة الموظف «إضافة يدوية» باسمك.'
-      : 'ينضاف في شيت التسجيلات على «'+((CURRENT&&CURRENT.name)||'')+'»'+(CURRENT&&CURRENT.dateLabel?' — '+CURRENT.dateLabel:'')+'، ومكتوب بالملاحظات «إضافة يدوية» باسمك.';
-    document.getElementById('aBtn').textContent = MODE==='pkg' ? 'إضافة للباقة' : 'إضافة للدورة';
-    document.getElementById('aStart').value='';
-    setTimeout(()=>document.getElementById('aPhone').focus(),50);
-  }
-}
-function syncAddPay(){
-  const p = document.getElementById('aPay');
-  if(document.getElementById('aCert').value==='نعم' && !p.value) p.value='لم يتم الدفع';
-}
-let FIND_LAST='';
-async function findAddClient(){
-  const ph = p8(document.getElementById('aPhone').value);
-  if(ph.length<8 || ph===FIND_LAST) return;
-  FIND_LAST = ph;
-  try{
-    const r = await api({ type:'salesFindClient', phone:ph });
-    if(r && r.ok && r.found){
-      const n=document.getElementById('aName'), e=document.getElementById('aEmail');
-      if(!n.value) n.value=r.name;
-      if(!e.value && r.email) e.value=r.email;
-      document.getElementById('aHint').innerHTML='✓ <b>عميل سابق</b> — عبّيت اسمه وإيميله من آخر تسجيل. '+(ownOf(ph)&&ownOf(ph).owner!==CUR.name?'🔒 <b>مسؤوله '+esc(ownOf(ph).owner)+'</b>':'');
-    }
-  }catch(e){}
-}
-/* قوائم الحالة والدفع من القيم المستخدمة فعلاً في الباقة */
-function fillPkgOpts(){
-  const uniq = (arr)=>[...new Set(arr.filter(Boolean))];
-  const sts = uniq(['معلق'].concat(PKG_LIST.map(s=>s.status)));
-  const pays = uniq(PKG_LIST.map(s=>s.payment).concat(['لم يتم الدفع','قيد الدفع','تم الدفع']));
-  document.getElementById('aStatus').innerHTML = sts.map(v=>'<option>'+esc(v)+'</option>').join('');
-  document.getElementById('aPkgPay').innerHTML = '<option value="">— بدون —</option>'+pays.map(v=>'<option>'+esc(v)+'</option>').join('');
-}
-
-async function addStudent(){
-  if(!CURRENT) return;
-  const g=id=>document.getElementById(id);
-  const phone=p8(g('aPhone').value), name=g('aName').value.trim();
-  if(phone.length<8){ g('aPhone').focus(); toast('رقم الواتساب لازم ٨ أرقام','bad'); return; }
-  if(!name){ g('aName').focus(); toast('اكتب الاسم','bad'); return; }
-  const btn=g('aBtn'); btn.disabled=true; btn.textContent='جاري الإضافة…';
-  try{
-    const isPkg = MODE==='pkg';
-    const r = await api(isPkg
-      ? { type:'salesAddPkgStudent', key:CURRENT.key, name, phone, email:g('aEmail').value.trim(),
-          status:g('aStatus').value, payment:g('aPkgPay').value, start:g('aStart').value }
-      : { type:'salesAddStudent', key:CURRENT.key, name, phone, email:g('aEmail').value.trim(),
-          regType:g('aType').value, wantCert:g('aCert').value, payment:g('aPay').value });
-    if(!r || !r.ok) throw new Error((r&&r.error)||'تعذّر الإضافة');
-    toast('انضاف '+name.split(' ')[0]+(isPkg?' للباقة ✓':' للدورة ✓'),'ok');
-    // حدّث عدّاد الكرت
-    const pay = isPkg ? (/تم الدفع|مدفوع/.test(g('aPkgPay').value)||/مفع|فعال|نشط/.test(g('aStatus').value) ? 'تم الدفع'
-                        : /معلق|قيد/.test(g('aStatus').value+g('aPkgPay').value) ? 'قيد الدفع' : g('aPkgPay').value)
-                      : g('aPay').value;
-    CURRENT.total++; if(pay==='تم الدفع') CURRENT.paid=(CURRENT.paid||0)+1; else { CURRENT.unpaid++;
-      if(pay==='قيد الدفع') CURRENT.pending=(CURRENT.pending||0)+1; else if(pay) CURRENT.notPaid=(CURRENT.notPaid||0)+1; else CURRENT.other=(CURRENT.other||0)+1; }
-    const keep = CURRENT;
-    renderCourses();
-    const idx = VIEW.indexOf(keep);
-    if(idx!==-1) openCourse(idx, document.querySelectorAll('#courseGrid .course-card')[idx]);
-    if(ALL_LOADED){ ALL_LOADED=false; }
-  }catch(e){ toast(e.message,'bad'); }
-  btn.disabled=false; btn.textContent = MODE==='pkg' ? 'إضافة للباقة' : 'إضافة للدورة';
-}
-
-/* ── ٥. الحفظ الفوري ── */
-async function save(row, field, el){
-  const v = el.value;
-  el.disabled=true; el.classList.add('saving');
-  try{
-    const r = await api({ type:'salesUpdate', row:row, field:field, value:v });
-    if(!r || !r.ok) throw new Error((r&&r.error)||'تعذّر الحفظ');
-
-    el.className = 'cell-sel ' + (field==='cert' ? certCls(v) : payCls(v));
-    const tr = document.getElementById('r-'+row);
-    if(field==='pay' && tr){
-      const done = v==='تم الدفع';
-      tr.className = done ? 'paid' : '';
-      const cell = tr.cells[7];
-      if(done) cell.innerHTML='';
-    }
-    toast('تم الحفظ','ok');
-  }catch(e){
-    toast('تعذّر الحفظ: '+e.message,'bad');
-  }
-  el.disabled=false; el.classList.remove('saving');
-}
-
-/* ══ تبويب: كل العملاء ══ */
-let ALL = [];
-let ALL_LOADED = false;
-
-function goTab(v){
-  document.querySelectorAll('.mtab').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
-  document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
-  document.getElementById('view-'+v).classList.add('on');
-  if(v==='all' && !ALL_LOADED) loadAllClients();
-  if(v==='inq' && !INQ_LOADED) loadInq();
-}
-
-async function loadAllClients(){
-  const box=document.getElementById('allBox');
-  box.innerHTML='<div class="loading">جاري تجميع العملاء…</div>';
-  try{
-    const r=await api({ type:'salesAll' });
-    if(!r||!r.ok) throw new Error((r&&r.error)||'تعذّر التحميل');
-    ALL=r.list||[]; ALL_LOADED=true;
-    renderAll();
-  }catch(e){
-    box.innerHTML='<div class="empty">تعذّر التحميل: '+esc(e.message)+'</div>';
-  }
-}
-
-function certTag(st){
-  const m={'صدرت':'t-issued','مدفوعة — لم تصدر':'t-unissued','قيد الدفع':'t-pending','يبي — لم يدفع':'t-want','ما يبي شهادة':'t-none'};
-  return '<span class="tag '+(m[st]||'t-none')+'">'+esc(st)+'</span>';
-}
-function secTag(s){
-  const m={'إدارة':'s-adm','تعليم':'s-edu','تقنية تعليم':'s-tech'};
-  return '<span class="tag '+(m[s]||'s-edu')+'">'+esc(s)+'</span>';
-}
-
-function renderAll(){
-  const box=document.getElementById('allBox');
-  const fs=document.getElementById('fSector').value;
-  const fc=document.getElementById('fCert').value;
-  const q=document.getElementById('fQ').value.trim();
-  const qd=digits(q);
-
-  let list=ALL;
-  if(fs) list=list.filter(c=>c.sector===fs);
-  if(fc) list=list.filter(c=>c.certStatus===fc);
-  if(q)  list=list.filter(c=>String(c.name||'').indexOf(q)!==-1 || (qd && digits(c.phone).indexOf(qd)!==-1));
-
-  if(!list.length){ box.innerHTML='<div class="empty">ما فيه عملاء بهذي الفلاتر</div>'; return; }
-
-  let h='<div style="padding:14px 16px;font-size:13px;font-weight:800;color:var(--muted);border-bottom:1px solid var(--border)">'
-      + toA(list.length)+' عميل'+(list.length!==ALL.length?' من '+toA(ALL.length):'')+'</div>'
-      + '<div class="table-wrap" style="border:none;border-radius:0">'
-      + '<table><thead><tr><th style="width:40px">#</th><th>اسم العميل</th><th>آخر تسجيل</th>'
-      + '<th>اسم الدورة</th><th>حالة الشهادة</th><th>القطاع</th><th>المسؤول</th><th></th></tr></thead><tbody>';
-
-  list.forEach((c,i)=>{
-    h+='<tr>'
-      + '<td class="row-num">'+toA(i+1)+'</td>'
-      + '<td><div class="nm">'+esc(c.name||'—')+'</div>'
-      +   '<div class="ph" style="text-align:right">'+esc(c.phone||'—')+'</div>'
-      +   (c.courses>1?'<div class="mini-n">'+toA(c.courses)+' دورات'+(c.issued?' · '+toA(c.issued)+' شهادة':'')+'</div>':'')
-      + '</td>'
-      + '<td class="ph" style="text-align:right">'+esc(c.lastDate||'—')+'</td>'
-      + '<td style="font-weight:700;min-width:180px">'+esc(c.lastCourse||'—')+'</td>'
-      + '<td>'+certTag(c.certStatus)+'</td>'
-      + '<td>'+secTag(c.sector)+'</td>'
-      + '<td>'+(ownTag(c.phone)||'<span class="mini-n">—</span>')+'</td>'
-      + '<td>'+waBtn(c.phone,c.name,'','مسار','تواصل — كل العملاء')+'</td>'
-      + '</tr>';
-  });
-
-  box.innerHTML = h+'</tbody></table></div>';
-}
-
-/* ══ تبويب: فرز العملاء ══ */
-let SORTED = [];
-let SORT_COURSE = '';
-
-function fillSortMonths(){
-  const sel=document.getElementById('sMonth');
-  const months=Object.keys(BY_MONTH_ALL);
-  if(!months.length){ sel.innerHTML='<option value="">لا توجد دورات</option>'; return; }
-  sel.innerHTML=months.map(m=>{
-    const arr=BY_MONTH_ALL[m];
-    const empty=arr.filter(c=>c.total===0).length;
-    return '<option value="'+esc(m)+'">'+esc(arr[0].monthLabel)+' — '+toA(arr.length)+' دورة'
-         + (empty?' ('+toA(empty)+' بدون تسجيل)':'')+'</option>';
-  }).join('');
-  fillSortCourses();
-}
-function fillSortCourses(){
-  const m=document.getElementById('sMonth').value;
-  const list=(BY_MONTH_ALL[m]||[]).slice().sort((a,b)=>a.total-b.total); // الفاضية أول
-  const sel=document.getElementById('sCourse');
-  sel.innerHTML = list.length
-    ? list.map(c=>'<option value="'+esc(c.name)+'">'
-        + (c.total===0?'★ ':'')+esc(c.name)+' — '+esc(c.dateLabel||'')
-        + ' ('+toA(c.total)+' مسجّل)</option>').join('')
-    : '<option value="">لا توجد دورات في هذا الشهر</option>';
-}
-
-async function runSort(){
-  const course=document.getElementById('sCourse').value;
-  if(!course){ toast('اختر دورة أولاً','bad'); return; }
-  const btn=document.getElementById('sBtn');
-  const box=document.getElementById('sortResult');
-  btn.disabled=true; btn.textContent='جاري الفرز…';
-  box.innerHTML='<div class="card"><div class="loading">جاري فرز العملاء…</div></div>';
-  try{
-    const r=await api({ type:'salesTargets', course:course });
-    if(!r||!r.ok) throw new Error((r&&r.error)||'تعذّر الفرز');
-    SORTED=r.list||[]; SORT_COURSE=course;
-    renderSort(r);
-  }catch(e){
-    box.innerHTML='<div class="card"><div class="empty">تعذّر الفرز: '+esc(e.message)+'</div></div>';
-  }
-  btn.disabled=false; btn.textContent='اعرض المرشّحين';
-}
-
-function tierTag(t){
-  const m={'عالية':'t-hi','متوسطة':'t-mid','منخفضة':'t-lo'};
-  return '<span class="tag '+(m[t]||'t-lo')+'">'+esc(t)+'</span>';
-}
-
-function sortVisible(){
-  const hide = document.getElementById('hideTaken');
-  if(hide && !hide.checked) return SORTED;
-  return SORTED.filter(c=>!takenByOther(c.phone));
-}
-
-function renderSort(r){
-  r = r || LAST_SORT_R; LAST_SORT_R = r;
-  const box=document.getElementById('sortResult');
-  const hideWas = document.getElementById('hideTaken');
-  const hideOn = hideWas ? hideWas.checked : true;
-  if(!SORTED.length){
-    box.innerHTML='<div class="card"><div class="empty">ما فيه مرشّحين — يمكن الكل مسجّل بالدورة أصلاً ('+toA(r.already)+')</div></div>';
-    return;
-  }
-
-  let h='<div class="stats-row">'
-    + '<div class="stat-box"><div class="n">'+toA(r.total)+'</div><div class="l">مرشّح</div></div>'
-    + '<div class="stat-box"><div class="n" style="color:#C62828">'+toA(r.high)+'</div><div class="l">أولوية عالية</div></div>'
-    + '<div class="stat-box"><div class="n" style="color:var(--amber)">'+toA(r.mid)+'</div><div class="l">أولوية متوسطة</div></div>'
-    + '<div class="stat-box"><div class="n" style="color:var(--muted)">'+toA(r.already)+'</div><div class="l">مسجّل أصلاً</div></div>'
-    + '</div>';
-
-  h+='<div class="card" style="padding:0;overflow:hidden">'
-    + '<div style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--border)">'
-    + '<div style="font-size:13px;font-weight:800;color:var(--muted)">قطاع الدورة: '+secTag(r.sector)+'</div>'
-    + '<label class="chk"><input type="checkbox" id="hideTaken" '+(hideOn?'checked':'')+' onchange="renderSort()"> إخفاء العملاء اللي مع غيري ('+toA(SORTED.filter(c=>takenByOther(c.phone)).length)+')</label>'
-    + '<button class="csvbtn" onclick="downloadSortCSV()">تحميل CSV للأرقام</button></div>'
-    + '<div class="table-wrap" style="border:none;border-radius:0">'
-    + '<table><thead><tr><th style="width:40px">#</th><th>العميل</th><th>الأولوية</th>'
-    + '<th>سبب الترشيح</th><th>آخر دورة</th><th>حالة الشهادة</th><th>المسؤول</th><th></th></tr></thead><tbody>';
-
-  const vis = hideOn ? SORTED.filter(c=>!takenByOther(c.phone)) : SORTED;
-  vis.forEach((c,i)=>{
-    const msg='السلام عليكم '+(String(c.name||'').split(' ')[0])+'، عندنا دورة «'+SORT_COURSE+'» — حاب أرسل لك التفاصيل؟';
-    h+='<tr>'
-      + '<td class="row-num">'+toA(i+1)+'</td>'
-      + '<td><div class="nm">'+esc(c.name||'—')+'</div><div class="ph" style="text-align:right">'+esc(c.phone||'—')+'</div></td>'
-      + '<td>'+tierTag(c.tier)+'</td>'
-      + '<td class="why" style="min-width:170px">'+esc(c.why||'—')+'</td>'
-      + '<td style="font-weight:700;min-width:160px">'+esc(c.lastCourse||'—')+'<div class="mini-n">'+esc(c.lastDate||'')+'</div></td>'
-      + '<td>'+certTag(c.certStatus)+'</td>'
-      + '<td>'+(ownTag(c.phone)||'<span class="mini-n">—</span>')+'</td>'
-      + '<td>'+waBtn(c.phone,c.name,msg,'مسار','تسويق دورة — '+SORT_COURSE)+'</td>'
-      + '</tr>';
-  });
-
-  box.innerHTML = h+'</tbody></table></div></div>';
-}
-
-function downloadSortCSV(){
-  const vis = sortVisible();
-  if(!vis.length) return;
-  const rows=[['الاسم','رقم الواتساب','الأولوية','سبب الترشيح','آخر دورة','حالة الشهادة','المسؤول']];
-  vis.forEach(c=>{ const o=ownOf(c.phone); rows.push([c.name,'+965'+waNum(c.phone).slice(-8),c.tier,c.why,c.lastCourse,c.certStatus,o?o.owner:'']); });
-  const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
-  a.download='مرشحين - '+SORT_COURSE+'.csv';
-  a.click();
-  toast('تم تحميل الملف','ok');
-}
-
-/* ══════════════════════════════════════════
-   وحدة المتابعة: ملكية العملاء + الاستفسارات
-   ══════════════════════════════════════════ */
-const ADMINS = ['عتيق'];          // نفس CRM_ADMINS في SalesCRM.gs
-let IS_ADMIN = false;
-let OWN = {};                     // آخر ٨ أرقام ← {owner,last,lastBy,result,active}
-let STAFF = [];
-let CRM_OK = true;
-let WAQ = [];
-let LAST_SORT_R = null;
-let INQ = [], INQ_LOADED = false, INQ_TODAY = '';
-let INQ_KIND = '';
-
-const DEPTS = {
-  'مسار':               ['اشتراك / عضوية','دورة مجانية','شهادة','باقة الذكاء الاصطناعي','باقة الإدارة','دورة خاصة','أخرى'],
-  'EDUCLOUD — المطلاع': ['حصص / تقوية','تأسيس','مراجعة اختبارات','تسجيل فصل','أخرى'],
-  'المذكرات':           ['شراء مذكرة','توريد مكتبة / حضانة','أخرى'],
-  'تمكين — جهات':       ['تدريب جهة حكومية','تدريب شركة','اعتماد مدرب','أخرى']
-};
-const STATUSES = ['جديد','قيد المتابعة','ما رد','مؤجل','تم البيع / التسجيل','غير مهتم'];
-const CLOSED = ['تم البيع / التسجيل','غير مهتم'];
-
-function p8(s){ const d=digits(s); return d.length>8 ? d.slice(-8) : d; }
-function ownOf(phone){ const o=OWN[p8(phone)]; return (o && o.active && o.owner) ? o : null; }
-function takenByOther(phone){ const o=ownOf(phone); return !!(o && o.owner!==CUR.name); }
-function ownTag(phone){
-  const o=ownOf(phone); if(!o) return '';
-  return o.owner===CUR.name
-    ? '<span class="tag t-mine">عميلك</span>'
-    : '<span class="tag t-lock" title="آخر تواصل '+esc(o.last||'')+'">🔒 مع '+esc(o.owner)+'</span>';
-}
-function fmtDT(s){ const m=String(s||'').match(/(\d{4})-(\d{1,2})-(\d{1,2})(?:\s+(\d{1,2}:\d{2}))?/); return m ? toA(Number(m[3])+'/'+Number(m[2])+(m[4]?' — '+m[4]:'')) : (s||''); }
-
-async function loadOwners(){
-  try{
-    const r = await api({ type:'crmOwners' });
-    if(!r || !r.ok) throw new Error((r&&r.error)||'');
-    OWN = r.owners || {};
-    STAFF = r.staff || [];
-    if(STAFF.indexOf(CUR.name)===-1) STAFF.push(CUR.name);
-    document.getElementById('staffList').innerHTML = STAFF.map(n=>'<option value="'+esc(n)+'">').join('');
-    CRM_OK = true;
-  }catch(e){
-    CRM_OK = false;   // السكربت ما انربط بعد — الصفحة تشتغل عادي بدون أقفال
-  }
-}
-
-/* زر واتساب يحجز العميل لك قبل ما يفتح المحادثة */
-function waBtn(phone,name,msg,dept,act){
-  if(!phone) return '';
-  const o = ownOf(phone);
-  const i = WAQ.push({phone,name,msg,dept,act})-1;
-  if(o && o.owner!==CUR.name){
-    if(!IS_ADMIN) return '<span class="tag t-lock" title="آخر تواصل '+esc(o.last||'')+'">🔒 مع '+esc(o.owner)+'</span>';
-    return '<button class="wa ghost" onclick="claimWA('+i+',this,true)">نقل لي</button>';
-  }
-  return '<button class="wa" onclick="claimWA('+i+',this)">واتساب</button>';
-}
-
-async function claimWA(i,btn,force){
-  const q = WAQ[i];
-  if(force && !confirm('هذا العميل مع '+(ownOf(q.phone)||{}).owner+' — تبي تنقله لك؟')) return;
-  const url = 'https://wa.me/'+waNum(q.phone)+(q.msg?'?text='+encodeURIComponent(q.msg):'');
-  if(!CRM_OK){ window.open(url,'_blank'); return; }
-  const w = window.open('about:blank','_blank');   // نفتح النافذة فوراً عشان المتصفح ما يمنعها
-  btn.disabled = true;
-  try{
-    const r = await api({ type:'crmClaim', phone:q.phone, name:q.name||'', dept:q.dept||'', action:q.act||'تواصل واتساب', force:force?1:0 });
-    if(!r || !r.ok){
-      if(r && r.taken){
-        if(w) w.close();
-        OWN[p8(q.phone)] = { owner:r.owner, last:r.last, lastBy:r.lastBy, active:true };
-        btn.outerHTML = '<span class="tag t-lock">🔒 مع '+esc(r.owner)+'</span>';
-        toast('هذا العميل مع '+r.owner+' — تواصل معه قبل','bad');
-        return;
-      }
-      throw new Error((r&&r.error)||'تعذّر الحجز');
-    }
-    OWN[r.phone] = r.own;
-    if(w) w.location.href = url; else location.href = url;
-    btn.textContent = '✓ عميلك'; btn.className = 'wa';
-    btn.onclick = ()=>window.open(url,'_blank');
-  }catch(e){
-    if(w) w.close();
-    toast('تعذّر: '+e.message,'bad');
-  }
-  btn.disabled = false;
-}
-
-/* ── نموذج الاستفسار ── */
-function initInqForm(){
-  const d = document.getElementById('iDept');
-  d.innerHTML = Object.keys(DEPTS).map(k=>'<option>'+esc(k)+'</option>').join('');
-  document.getElementById('qDept').innerHTML = '<option value="">كل الأقسام</option>'+Object.keys(DEPTS).map(k=>'<option>'+esc(k)+'</option>').join('');
-  const kinds = [...new Set([].concat(...Object.values(DEPTS)))];
-  document.getElementById('qKind').innerHTML = '<option value="">كل الأنواع</option>'+kinds.map(k=>'<option>'+esc(k)+'</option>').join('');
-  document.getElementById('qStatus').innerHTML = '<option value="">كل الحالات</option><option value="open">المفتوحة فقط</option>'+STATUSES.map(s=>'<option>'+esc(s)+'</option>').join('');
-  fillKinds();
-}
-function fillKinds(){
-  const dept = document.getElementById('iDept').value;
-  INQ_KIND = '';
-  document.getElementById('iKinds').innerHTML = (DEPTS[dept]||[]).map(k=>
-    '<button type="button" class="chip" onclick="pickKind(this)">'+esc(k)+'</button>').join('');
-}
-function pickKind(b){
-  document.querySelectorAll('#iKinds .chip').forEach(x=>x.classList.remove('on'));
-  b.classList.add('on'); INQ_KIND = b.textContent;
-}
-
-let LOOK_T = null, LOOK_LAST = '';
-function lookupSoon(){ clearTimeout(LOOK_T); LOOK_T = setTimeout(lookupPhone, 700); }
-async function lookupPhone(){
-  const ph = p8(document.getElementById('iPhone').value);
-  const box = document.getElementById('iLook');
-  if(ph.length<8){ box.className='look'; LOOK_LAST=''; return; }
-  if(ph===LOOK_LAST || !CRM_OK) return;
-  LOOK_LAST = ph;
-  box.className='look info on'; box.textContent='جاري البحث عن الرقم…';
-  try{
-    const r = await api({ type:'crmLookup', phone:ph });
-    if(!r || !r.ok) throw new Error((r&&r.error)||'');
-    if(ph !== p8(document.getElementById('iPhone').value)) return;
-    let h='', cls='new';
-    const nm = document.getElementById('iName');
-    const known = (r.own && r.own.name) || (r.inquiries[0] && r.inquiries[0].name) || '';
-    if(known && !nm.value) nm.value = known;
-
-    if(r.own && r.own.active){
-      cls = r.own.owner===CUR.name ? 'info' : 'lock';
-      h += (r.own.owner===CUR.name ? '✓ <b>هذا عميلك</b>' : '🔒 <b>هذا العميل مع '+esc(r.own.owner)+'</b> — لا تبيع له، حوّله له')
-         + ' · آخر تواصل '+esc(fmtDT(r.own.last))+(r.own.lastBy?' ('+esc(r.own.lastBy)+')':'')
-         + (r.own.result?' · آخر نتيجة: '+esc(r.own.result):'')+'<br>';
-    }
-    if(r.inquiries.length){
-      if(cls==='new') cls='info';
-      h += '<b>استفسر قبل '+toA(r.inquiries.length)+(r.inquiries.length>=5?'+':'')+' مرة:</b><ul>'
-         + r.inquiries.map(q=>'<li>'+esc(fmtDT(q.date))+' — '+esc(q.dept)+' / '+esc(q.kind)+(q.detail?' ('+esc(q.detail)+')':'')+' — '+esc(q.status)+'</li>').join('')
-         + '</ul>';
-    }
-    const reg = ALL_LOADED ? ALL.find(c=>p8(c.phone)===ph) : null;
-    if(reg){
-      if(cls==='new') cls='info';
-      h += '<b>مسجّل في مسار:</b> '+toA(reg.courses||1)+' دورة — آخرها «'+esc(reg.lastCourse||'')+'» · '+esc(reg.certStatus||'')+'<br>';
-    }
-    if(!h) h = '✦ <b>عميل جديد</b> — أول مرة يتواصل معنا';
-    box.className = 'look '+cls+' on'; box.innerHTML = h;
-  }catch(e){
-    box.className='look'; LOOK_LAST='';
-  }
-}
-
-async function addInq(){
-  if(!CRM_OK){ toast('سكربت الاستفسارات مو منشور بعد','bad'); return; }
-  const g = id=>document.getElementById(id);
-  const phone = p8(g('iPhone').value);
-  if(phone.length<8){ g('iPhone').focus(); toast('اكتب رقم الواتساب صح','bad'); return; }
-  if(!INQ_KIND){ toast('اختر نوع الاستفسار','bad'); return; }
-  const btn = g('iBtn'); btn.disabled=true; btn.textContent='جاري الحفظ…';
-  try{
-    const r = await api({ type:'crmInqAdd', phone, name:g('iName').value.trim(), dept:g('iDept').value, kind:INQ_KIND,
-      detail:g('iDetail').value.trim(), source:g('iSrc').value, owner:g('iOwner').value.trim(),
-      next:g('iNext').value, note:g('iNote').value.trim() });
-    if(!r || !r.ok) throw new Error((r&&r.error)||'تعذّر الحفظ');
-    OWN[r.phone] = r.own;
-    if(r.own.owner && STAFF.indexOf(r.own.owner)===-1) STAFF.push(r.own.owner);
-    toast(r.warn ? r.warn : 'تم تسجيل الاستفسار', r.warn ? 'bad' : 'ok');
-    ['iPhone','iName','iDetail','iOwner','iNext','iNote'].forEach(id=>g(id).value='');
-    document.querySelectorAll('#iKinds .chip').forEach(x=>x.classList.remove('on')); INQ_KIND='';
-    g('iLook').className='look'; LOOK_LAST='';
-    loadInq(true);
-  }catch(e){ toast(e.message,'bad'); }
-  btn.disabled=false; btn.textContent='حفظ الاستفسار';
-}
-
-/* ── قائمة الاستفسارات ── */
-async function loadInq(force){
-  const box = document.getElementById('inqBox');
-  if(!force) box.innerHTML='<div class="loading">جاري التحميل…</div>';
-  try{
-    const r = await api({ type:'crmInqList' });
-    if(!r || !r.ok) throw new Error((r&&r.error)||'تعذّر التحميل');
-    INQ = r.list||[]; INQ_TODAY = r.today||''; INQ_LOADED = true; CRM_OK = true;
-    INQ.forEach(q=>{ if(q.owner) OWN[q.phone] = Object.assign({}, OWN[q.phone]||{}, {owner:q.owner, active:true}); });
-    renderInq();
-  }catch(e){
-    box.innerHTML='<div class="empty">تعذّر التحميل: '+esc(e.message)+'<br><span class="mini-n">تأكد إن ملف SalesCRM.gs مضاف للسكربت ومنشور بنسخة جديدة</span></div>';
-  }
-}
-
-function isOpen(q){ return CLOSED.indexOf(q.status)===-1; }
-function isDue(q){ return isOpen(q) && q.next && INQ_TODAY && q.next <= INQ_TODAY; }
-
-function renderInq(){
-  const box = document.getElementById('inqBox');
-  const fo=document.getElementById('qOwner').value, fd=document.getElementById('qDept').value,
-        fk=document.getElementById('qKind').value, fs=document.getElementById('qStatus').value,
-        q=document.getElementById('qQ').value.trim(), qd=digits(q);
-
-  const month = (INQ_TODAY||'').slice(0,7);
-  const st = {
-    pool: INQ.filter(x=>!x.owner && isOpen(x)).length,
-    mine: INQ.filter(x=>x.owner===CUR.name && isOpen(x)).length,
-    due:  INQ.filter(x=>isDue(x) && (!x.owner || x.owner===CUR.name)).length,
-    sold: INQ.filter(x=>x.status==='تم البيع / التسجيل' && String(x.last).slice(0,7)===month).length
-  };
-  document.getElementById('inqStats').innerHTML =
-      '<div class="stat-box"><div class="n" style="color:#8A5A00">'+toA(st.pool)+'</div><div class="l">بدون مسؤول</div></div>'
-    + '<div class="stat-box"><div class="n">'+toA(st.mine)+'</div><div class="l">عملائي المفتوحين</div></div>'
-    + '<div class="stat-box"><div class="n" style="color:#C62828">'+toA(st.due)+'</div><div class="l">متابعة اليوم / متأخرة</div></div>'
-    + '<div class="stat-box"><div class="n" style="color:var(--green)">'+toA(st.sold)+'</div><div class="l">تم البيع هالشهر</div></div>';
-
-  let list = INQ;
-  if(fo==='me')   list=list.filter(x=>x.owner===CUR.name);
-  if(fo==='pool') list=list.filter(x=>!x.owner && isOpen(x));
-  if(fo==='due')  list=list.filter(isDue);
-  if(fd) list=list.filter(x=>x.dept===fd);
-  if(fk) list=list.filter(x=>x.kind===fk);
-  if(fs==='open') list=list.filter(isOpen); else if(fs) list=list.filter(x=>x.status===fs);
-  if(q)  list=list.filter(x=>(x.name||'').indexOf(q)!==-1 || (x.detail||'').indexOf(q)!==-1 || (qd && x.phone.indexOf(qd)!==-1));
-  INQ_VIS = list;
-
-  if(!list.length){ box.innerHTML='<div class="empty">ما فيه استفسارات بهذي الفلاتر</div>'; return; }
-
-  let h='<div style="padding:14px 16px;font-size:13px;font-weight:800;color:var(--muted);border-bottom:1px solid var(--border)">'
-      + toA(list.length)+' استفسار'+(list.length!==INQ.length?' من '+toA(INQ.length):'')+'</div>'
-      + '<div class="table-wrap" style="border:none;border-radius:0"><table style="min-width:1100px"><thead><tr>'
-      + '<th style="width:40px">#</th><th>العميل</th><th>الطلب</th><th>المسؤول</th><th>الحالة</th>'
-      + '<th>المتابعة القادمة</th><th>ملاحظات</th><th></th></tr></thead><tbody>';
-
-  list.slice(0,500).forEach((x,i)=>{
-    const mineOrFree = !x.owner || x.owner===CUR.name || IS_ADMIN;
-    const ownCell = x.owner
-      ? (x.owner===CUR.name ? '<span class="tag t-mine">عميلك</span>' : '<span class="tag t-lock">🔒 '+esc(x.owner)+'</span>')
-      : '<span class="tag t-pool">بدون مسؤول</span><div style="margin-top:6px"><button class="claim" onclick="claimInq('+x.row+',this)">استلم</button></div>';
-    h+='<tr id="iq-'+x.row+'">'
-      + '<td class="row-num">'+toA(i+1)+'</td>'
-      + '<td><div class="nm">'+esc(x.name||'—')+'</div><div class="ph" style="text-align:right">'+esc(x.phone)+'</div>'
-      +   '<div class="mini-n">'+esc(fmtDT(x.date))+' · '+esc(x.source||'')+' · '+esc(x.by||'')+'</div>'
-      +   (x.prev>1?'<div class="mini-n" style="color:var(--crimson)">استفسر '+toA(x.prev)+' مرات</div>':'')
-      +   (x.reg?'<div style="margin-top:5px"><span class="tag t-mine" title="'+esc(x.reg.day)+'">سجّل ✓ '+esc(x.reg.course)+'</span></div>':'')+'</td>'
-      + '<td style="min-width:170px"><span class="tag t-dept">'+esc(x.dept)+'</span> <span class="tag t-kind">'+esc(x.kind)+'</span>'
-      +   (x.detail?'<div style="font-size:12.5px;font-weight:700;margin-top:6px">'+esc(x.detail)+'</div>':'')+'</td>'
-      + '<td>'+ownCell+(x.last?'<div class="mini-n" style="margin-top:4px">آخر تواصل '+esc(fmtDT(x.last))+'</div>':'')+'</td>'
-      + '<td><select class="cell-sel '+stCls(x.status)+'" '+(mineOrFree?'':'disabled')+' onchange="updInq('+x.row+',{status:this.value},this)">'
-      +   STATUSES.map(s=>'<option'+(s===x.status?' selected':'')+'>'+esc(s)+'</option>').join('')+'</select></td>'
-      + '<td><input type="date" class="date-in'+(isDue(x)?' due':'')+'" value="'+esc(x.next||'')+'" '+(mineOrFree?'':'disabled')+' onchange="updInq('+x.row+',{next:this.value},this)"></td>'
-      + '<td style="min-width:220px"><textarea class="note-in" rows="1" placeholder="'+(mineOrFree?'أضف ملاحظة تواصل…':'العميل مع '+esc(x.owner))+'" '+(mineOrFree?'':'disabled')+' onchange="updInq('+x.row+',{note:this.value.trim()},this)"></textarea>'
-      +   (x.notes?'<div class="hist">'+esc(x.notes)+'</div>':'')+'</td>'
-      + '<td>'+waBtn(x.phone,x.name,'',x.dept,'متابعة استفسار — '+x.kind)+'</td>'
-      + '</tr>';
-  });
-  if(list.length>500) h+='<tr><td colspan="8" class="empty">يعرض أول ٥٠٠ — استخدم الفلاتر</td></tr>';
-  box.innerHTML = h+'</tbody></table></div>';
-}
-let INQ_VIS = [];
-
-function stCls(s){
-  if(s==='تم البيع / التسجيل') return 'yes';
-  if(s==='غير مهتم' || s==='ما رد') return 'no';
-  if(s==='جديد') return '';
-  return 'mid';
-}
-
-async function updInq(row, patch, el){
-  if(patch.note==='') return;
-  el.disabled=true; el.classList.add('saving');
-  try{
-    const r = await api(Object.assign({ type:'crmInqUpdate', row }, patch));
-    if(!r || !r.ok){
-      if(r && r.taken){ toast('هذا العميل مع '+r.owner,'bad'); loadInq(true); return; }
-      throw new Error((r&&r.error)||'تعذّر الحفظ');
-    }
-    const x = INQ.find(q=>q.row===row);
-    if(x){ Object.assign(x,{status:r.status, owner:r.owner, last:r.last, lastBy:r.lastBy, next:r.next, notes:r.notes}); OWN[x.phone]=r.own; }
-    toast('تم الحفظ','ok');
-    renderInq();
-  }catch(e){
-    toast('تعذّر الحفظ: '+e.message,'bad');
-    el.disabled=false; el.classList.remove('saving');
-  }
-}
-
-async function claimInq(row, btn){
-  const x = INQ.find(q=>q.row===row); if(!x) return;
-  btn.disabled=true; btn.textContent='…';
-  try{
-    const r = await api({ type:'crmClaim', phone:x.phone, name:x.name, dept:x.dept, action:'استلام استفسار — '+x.kind });
-    if(!r || !r.ok){
-      if(r && r.taken){ toast('سبقك '+r.owner+' واستلمه','bad'); loadInq(true); return; }
-      throw new Error((r&&r.error)||'تعذّر');
-    }
-    OWN[r.phone]=r.own;
-    INQ.forEach(q=>{ if(q.phone===r.phone){ q.owner=r.own.owner; q.last=r.own.last; } });
-    toast('صار عميلك','ok');
-    renderInq();
-  }catch(e){ toast(e.message,'bad'); btn.disabled=false; btn.textContent='استلم'; }
-}
-
-function downloadInqCSV(){
-  if(!INQ_VIS.length){ toast('ما فيه بيانات','bad'); return; }
-  const rows=[['التاريخ','الاسم','رقم الواتساب','القسم','نوع الاستفسار','التفاصيل','المصدر','الحالة','المسؤول','المتابعة القادمة']];
-  INQ_VIS.forEach(x=>rows.push([x.date,x.name,'+965'+x.phone,x.dept,x.kind,x.detail,x.source,x.status,x.owner,x.next]));
-  const csv='﻿'+rows.map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
-  a.download='استفسارات - '+(INQ_TODAY||'')+'.csv';
-  a.click();
-  toast('تم تحميل الملف','ok');
-}
-
-/* ══ الدخول ══ */
-document.getElementById('gName').addEventListener('keydown',e=>{ if(e.key==='Enter') document.getElementById('gPass').focus(); });
-document.getElementById('gPass').addEventListener('keydown',e=>{ if(e.key==='Enter') doLogin(); });
-
-async function doLogin(){
-  const nm=document.getElementById('gName').value.trim();
-  const pw=document.getElementById('gPass').value.trim();
-  const err=document.getElementById('gErr'), btn=document.getElementById('gBtn');
-  const iN=document.getElementById('gName'), iP=document.getElementById('gPass');
-  err.textContent=''; iN.classList.remove('bad'); iP.classList.remove('bad');
-
-  if(!nm){ iN.classList.add('bad'); err.textContent='اكتب اسمك'; return; }
-  if(!pw){ iP.classList.add('bad'); err.textContent='اكتب الرقم السري'; return; }
-
-  btn.disabled=true; btn.textContent='جاري التحقق…';
-  try{
-    const res=await fetch(ATT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify({action:'login', name:nm, pass:pw})});
-    const j=await res.json();
-    if(j && j.ok){
-      CUR={ name:j.name||nm, pass:pw, role:j.role||'' };
-      try{ sessionStorage.setItem('masar_clients', JSON.stringify(CUR)); }catch(e){}
-      openPage();
-    }else{
-      iN.classList.add('bad'); iP.classList.add('bad');
-      err.textContent=(j && j.message) ? j.message : 'الاسم أو الرقم السري غير صحيح';
-    }
-  }catch(e){ err.textContent='تعذّر الاتصال بالخادم، حاول مجدداً'; }
-  btn.disabled=false; btn.textContent='دخول';
-}
-
-function openPage(){
-  document.getElementById('gate').style.display='none';
-  document.getElementById('page').style.display='block';
-  document.getElementById('hName').textContent=CUR.name;
-  document.getElementById('hRole').textContent=CUR.role||'';
-  IS_ADMIN = ADMINS.some(a=>a && CUR.name.indexOf(a)!==-1);
-  initInqForm();
-  loadOwners().then(loadCourses);
-}
-
-function logout(){
-  CUR={name:'',pass:'',role:''};
-  ALL=[]; ALL_LOADED=false; SORTED=[];
-  INQ=[]; INQ_LOADED=false; OWN={}; IS_ADMIN=false;
-  document.getElementById('sortResult').innerHTML='';
-  goTab('courses');
-  try{ sessionStorage.removeItem('masar_clients'); }catch(e){}
-  document.getElementById('gPass').value='';
-  document.getElementById('page').style.display='none';
-  document.getElementById('gate').style.display='flex';
-}
-
-/* استعادة الجلسة عند تحديث الصفحة */
-(function(){
-  try{
-    const s=JSON.parse(sessionStorage.getItem('masar_clients')||'null');
-    if(s && s.name && s.pass){ CUR=s; openPage(); }
-  }catch(e){}
+const API='https://script.google.com/macros/s/AKfycbwp5BC32F1A403mbzMk4wlaaPQeSauxk8_cUKl7ikmBSMkivkkIhariNBNxyn3X8n9d/exec';
+(()=>{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const KINDS={'مسار':['اشتراك / عضوية','دورة مجانية','شهادة','باقة الذكاء الاصطناعي','باقة الإدارة','دورة خاصة','أخرى'],'EDUCLOUD — المطلاع':['حصص / تقوية','تأسيس','مراجعة اختبارات','تسجيل فصل','أخرى'],'المذكرات':['شراء مذكرة','توريد مكتبة / حضانة','أخرى'],'تمكين — جهات':['تدريب جهة حكومية','تدريب شركة','اعتماد مدرب','أخرى']};
+const SRC=['واتساب','انستقرام','اتصال','حضوري','إحالة من عميل','أخرى'],PAYS=['لم يتم الدفع','قيد الدفع','تم الدفع'],SOLD='تم البيع / التسجيل',NO='غير مهتم',CL=[SOLD,NO],PG=50;
+const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+const dig=s=>String(s??'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,''),p8=s=>{const d=dig(s);return d.length>=8?d.slice(-8):''},intl=s=>{let d=dig(s).replace(/^00/,'');return d.length===8?'965'+d:d};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),today=()=>iso(new Date()),plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const norm=s=>String(s??'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
+const pst=v=>{const t=norm(v);return !t?'':/^لم|غير مدفوع/.test(t)?'no':/قيد|معلق/.test(t)?'pending':/تم الدفع|^paid$|مدفوع/.test(t)?'paid':t==='no'||t==='pending'?t:'other'};
+const payT=v=>{const s=pst(v);return s==='paid'?'<span class="pill ok">دافع</span>':s==='pending'?'<span class="pill mid">قيد الدفع</span>':s==='no'?'<span class="pill bad">ما دفع</span>':''};
+let me=null,tok=ls.get('mc_s'),tab='',V={},sel=new Map(),team=[],cat=null,tT=0,run=0;
+function toast(t){clearTimeout(tT);$('toast').textContent=t;$('toast').hidden=false;tT=setTimeout(()=>$('toast').hidden=true,4000)}
+async function call(type,d={}){let r;try{r=await(await fetch(API,{method:'POST',body:JSON.stringify({...d,type,s:tok})})).json()}catch{throw Error('ما في اتصال بالسيرفر، تأكد من النت وجرّب')}
+ if(!r.ok){if(r.code==='auth')logout(r.error);throw Error(r.error||'صار خطأ')}return r}
+function logout(m=''){tok=me=null;ls.set('mc_s',null);ls.set('mc_p',null);V={};sel.clear();cat=null;bar();$('main').innerHTML='';if($('dlg').open)$('dlg').close();$('app').hidden=true;$('login').hidden=false;$('le').textContent=m;$('lc').value=''}
+const adm=()=>me.admin,can=k=>adm()||me.perm[k]===true,has=t=>adm()||me.perm.tabs.includes(t);
+const TABS=()=>adm()?[['sort','الفرز والتوزيع'],['team','متابعة الفريق'],['inq','الاستفسارات'],['course','حسب الدورة'],['all','كل العملاء'],['bad','بيانات ناقصة']]:[['mine','قائمتي'],['inq','الاستفسارات'],['course','حسب الدورة'],['all','كل العملاء'],['sort','فرز العملاء']].filter(t=>t[0]==='mine'||has(t[0]));
+async function enter(){$('login').hidden=true;$('app').hidden=false;$('who').textContent=me.name;tab=TABS()[0][0];if(adm())try{team=(await call('crmTeam')).team}catch(e){if(!me)return;toast(e.message)}go(tab);const p=ls.get('mc_p');if(p)try{result(JSON.parse(p))}catch{ls.set('mc_p',null)}}
+function nav(){$('nav').innerHTML=TABS().map(([k,l])=>`<button data-tab="${k}" ${k===tab?'aria-current="page"':''}>${l}</button>`).join('')}
+async function go(t,force){tab=t;const id=++run;sel.clear();bar();nav();if(force)delete V[t];$('main').innerHTML='<p class="mut" role="status">جاري التحميل…</p>';
+ try{await LOAD[t]();if(id===run&&me)draw()}catch(e){if(id===run&&me)$('main').innerHTML=`<p class="msg bad">${E(e.message)}</p><button data-again="" style="margin-top:12px">جرّب مرة ثانية</button>`}}
+function draw(){const f=document.activeElement,k=f?.id&&$('main').contains(f)?f.id:'',c=k&&f.type==='search'?f.selectionStart:null;$('main').innerHTML=VIEW[tab]();if(k&&$(k)){$(k).focus();if(c!=null)$(k).setSelectionRange(c,c)}bar();
+ document.querySelectorAll('#main table').forEach(t=>{const h=[...t.tHead.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]))})}
+/* قطع مشتركة */
+const waMsg=(n,g)=>`السلام عليكم${n?' '+n:''}، معاك ${me.name} من أكاديمية مسار.${g?`\nحبيت أتواصل معاك بخصوص «${g}».`:''}`;
+const waB=(c,g)=>p8(c.phone)?`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${intl(c.phone)}?text=${encodeURIComponent(waMsg(c.name,g))}" data-wa="${E(JSON.stringify({phone:p8(c.phone),name:c.name||'',goal:g||''}))}">واتساب</a>`:'<span class="pill bad">الرقم ناقص</span>';
+const chk=c=>adm()&&p8(c.phone)?`<input type="checkbox" data-ck="${p8(c.phone)}" data-nm="${E(c.name)}" ${sel.has(p8(c.phone))?'checked':''} aria-label="حدد ${E(c.name)}">`:'';
+const ownT=o=>o?`<span class="pill">${E(o)}</span>`:'<span class="mut">بدون موظف</span>',opts=(a,v)=>a.map(x=>Array.isArray(x)?x:[x,x]).map(([k,l])=>`<option value="${E(k)}" ${k===v?'selected':''}>${E(l)}</option>`).join('');
+const more=(l,v)=>l.length>(v.lim||PG)?`<div class="row" style="justify-content:center;margin-top:16px"><button data-more="">اعرض ${Math.min(PG,l.length-(v.lim||PG))} زيادة (الباقي ${l.length-(v.lim||PG)})</button></div>`:'';
+const srch=(v,ph='ابحث بالاسم أو الرقم')=>`<input type="search" id="q" value="${E(v.q||'')}" placeholder="${ph}" aria-label="${ph}">`,match=(v,c,x='')=>{const q=norm(v.q||'').trim();return !q||norm(c.name+' '+x).includes(q)||(dig(q)&&dig(c.phone).includes(dig(q)))};
+const logs=l=>l.length?l.map(x=>`<div class="h"><b>${E(x.result||x.action)}</b> <span class="mut">${E(x.date)}، ${E(x.by)}</span>${x.note?`<br>${E(x.note)}`:''}</div>`).join(''):'<p class="mut">ما في تواصل مسجل.</p>',hist=l=>l.length?l.map(h=>`<div class="h">${E(h.course)} <span class="mut">${E(h.date)}</span> ${payT(h.pay)}${h.att?' <span class="pill ok">حضر</span>':''}</div>`).join(''):'<p class="mut">ما عنده تسجيلات سابقة.</p>';
+const due=c=>c.next?(c.next<today()?`<span class="pill bad">متأخر من ${E(c.next)}</span>`:c.next===today()?'<span class="pill mid">موعده اليوم</span>':`<span class="pill">المتابعة ${E(c.next)}</span>`):'';
+function csv(name,rows){const s='\ufeff'+rows.map(r=>r.map(c=>{c=String(c??'');if(/^[=+\-@]/.test(c))c="'"+c;return '"'+c.replace(/"/g,'""')+'"'}).join(',')).join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv'}));a.download=name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+/* قائمتي */
+const FL={now:'اليوم والمتأخرة',fresh:'جديد',open:'قيد المتابعة',done:'خلصت'},inF=(c,f)=>f==='done'?CL.includes(c.result):!CL.includes(c.result)&&(f==='fresh'?!c.result&&!c.next:f==='now'?!!c.next&&c.next<=today():(!!c.result||!!c.next)&&!(c.next&&c.next<=today()));
+const LOAD={},VIEW={};
+LOAD.mine=async()=>{if(!V.mine)V.mine={...await call('crmMine')};const v=V.mine;v.f??=v.list.some(c=>inF(c,'now'))?'now':'fresh'};
+const cardM=c=>`<article class="card"><div class="row sp"><h3>${E(c.name)||'بدون اسم'}</h3><span class="row">${c.result?`<span class="pill ${c.result===SOLD?'ok':''}">${E(c.result)}</span>`:'<span class="pill mid">جديد</span>'}${CL.includes(c.result)?'':due(c)}</span></div>
+ <p class="mut"><span class="n">${E(c.phone)}</span>${c.goal?`، الهدف: ${E(c.goal)}`:''}${c.last?`، آخر تواصل ${E(c.last)}`:''}</p>
+ <div class="row" style="margin-top:12px">${waB(c,c.goal)}<a class="btn" href="tel:+${intl(c.phone)}" data-tel="${E(JSON.stringify({phone:c.phone,name:c.name,goal:c.goal}))}">اتصال</a><button data-res="${E(JSON.stringify({phone:c.phone,name:c.name}))}">سجّل النتيجة</button><button class="p" data-sale="${E(JSON.stringify({phone:c.phone,name:c.name}))}">سجّل بيعة</button></div>
+ <details><summary>دوراته وسجل التواصل</summary>${hist(c.hist)}<h3 style="margin-top:12px">التواصل</h3>${logs(c.log)}</details></article>`;
+VIEW.mine=()=>{const v=V.mine,l=v.list.filter(c=>inF(c,v.f)&&match(v,c)).sort((a,b)=>(a.next||'9')<(b.next||'9')?-1:1),n=f=>v.list.filter(c=>inF(c,f)).length;
+ return `<div class="kpi"><div class="${v.list.some(c=>c.next&&c.next<today()&&!CL.includes(c.result))?'z':''}"><b>${n('now')}</b>موعدهم اليوم أو متأخر</div><div><b>${n('fresh')}</b>جديد ما تواصلت معاه</div><div><b>${v.sold}</b>بيعة مدفوعة هالشهر</div><div><b class="n" style="text-align:right">${v.open} / ${v.cap}</b>قائمتك من الحد</div></div>
+ <div class="chips">${Object.entries(FL).map(([k,t])=>`<button data-f="${k}" aria-pressed="${v.f===k}">${t} (${n(k)})</button>`).join('')}</div><div style="margin-top:12px">${srch(v)}</div>
+ ${l.slice(0,v.lim||PG).map(cardM).join('')||`<div class="box"><b>${v.list.length?'ما في عملاء هني':'ما عندك عملاء للحين'}</b><p class="mut">${v.list.length?'شوف باقي الخانات فوق.':'أول ما يوزّع لك المدير قائمة تطلع هني.'}</p></div>`}${more(l,v)}`};
+/* متابعة الفريق */
+LOAD.team=async()=>{const v=V.team??={};team=(await call('crmTeam')).team;if(v.who&&!v.d)v.d=await call('crmMine',{who:v.who})};
+VIEW.team=()=>{const v=V.team,d=v.d,l=d?d.list.filter(c=>match(v,c)):[];return `<h2>منو ماسك كم؟</h2><table><thead><tr><th>الموظف</th><th>مفتوحين</th><th>ما تواصل معاهم</th><th>متأخرين</th><th>باع</th><th>غير مهتم</th><th></th></tr></thead><tbody>${team.map(t=>`<tr><td><b>${E(t.name)}</b>${t.active?'':' <span class="pill bad">موقوف</span>'}</td><td><span class="n">${t.open} / ${t.cap}</span></td><td>${t.fresh}</td><td>${t.late?`<span class="pill bad">${t.late}</span>`:0}</td><td>${t.sold}</td><td>${t.no}</td><td><button data-who="${E(t.name)}">قائمته</button></td></tr>`).join('')}</tbody></table><p class="mut" style="margin-top:10px">التبويبات والحد الأعلى ونقل القائمة من <a href="plan-clients">صلاحيات العملاء بصفحة Plan</a>.</p>
+ ${d?`<h2 style="margin-top:26px">قائمة ${E(d.who)} (${d.list.length})</h2><div style="margin-top:10px">${srch(v)}</div><table><thead><tr><th class="c">تحديد</th><th>العميل</th><th>النتيجة</th><th>آخر تواصل</th><th>المتابعة</th><th>آخر ملاحظة</th></tr></thead><tbody>${l.slice(0,v.lim||PG).map(c=>`<tr><td class="c">${chk(c)}</td><td><div><b>${E(c.name)||'بدون اسم'}</b><br><span class="mut n">${E(c.phone)}</span></div></td><td>${E(c.result)||'<span class="pill mid">جديد</span>'}</td><td>${E(c.last)||'—'}</td><td>${CL.includes(c.result)?'—':due(c)||'—'}</td><td>${E(c.log.find(x=>x.note&&!x.action.startsWith('توزيع'))?.note)||'—'}</td></tr>`).join('')}</tbody></table>${more(l,v)}`:''}`};
+/* الفرز */
+async function courses(){V._c??=(await call('crmCatalog'));return V._c}
+LOAD.sort=async()=>{const v=V.sort??={tier:'',q:'',n:30};if(!v.cs)v.cs=adm()||has('course')?(await call('salesCoursesB')).courses:(await courses()).courses.map(c=>({...c,dateLabel:c.date,month:iso(new Date(c.sort)).slice(0,7),monthLabel:''}))};
+VIEW.sort=()=>{const v=V.sort,ms=[...new Map(v.cs.map(c=>[c.month,c.monthLabel||c.month])).entries()].sort((a,b)=>a[0]<b[0]?1:-1);v.m??=(ms.find(m=>m[0]===today().slice(0,7))||ms[0]||[''])[0];const cs=v.cs.filter(c=>c.month===v.m),l=sortL();
+ return `<h2>${adm()?'افرز العملاء ووزّعهم على الموظف':'فرز العملاء'}</h2><p class="mut">اختر الدورة، ويطلع لك أكثر ناس يناسبونها. ${adm()?'اللي مع موظف ثاني والمدربين ما يطلعون هني.':''}</p><div class="box grid"><label>الشهر<select id="sm">${opts(ms,v.m)}</select></label><label>الدورة<select id="sc">${opts(cs.map(c=>[c.name,`${c.name} (${c.dateLabel||''})`]),v.c)}</select></label><button class="p" id="sgo" ${cs.length?'':'disabled'}>اعرض المرشحين</button></div><p class="msg bad" id="serr" role="alert"></p>
+ ${v.r?`<div class="row sp" style="margin-top:20px"><h2>${E(v.r.course)}: ${v.r.total} مرشح</h2>${can('csv')?'<button data-csv="sort">نزّل CSV</button>':''}</div><p class="mut">مسجلين أصلاً ${v.r.already}${adm()?`، ومع موظفين ${v.r.owned}`:''}${v.r.total>=400?'، ويطلع أعلى 400 بس':''}</p><div class="chips">${[['','الكل'],['عالية','أولوية عالية'],['متوسطة','متوسطة'],['منخفضة','منخفضة']].map(([k,t])=>`<button data-tier="${k}" aria-pressed="${v.tier===k}">${t}</button>`).join('')}</div>
+ <div class="grid" style="margin-top:12px">${srch(v)}${adm()?`<div class="row" style="flex-wrap:nowrap"><label for="sn" style="white-space:nowrap">حدد أعلى</label><input id="sn" inputmode="numeric" value="${v.n}" style="max-width:90px"><button data-top="">حددهم</button></div>`:''}</div>
+ <table><thead><tr>${adm()?'<th class="c">تحديد</th>':''}<th>العميل</th><th>الأولوية</th><th>ليش</th><th>آخر دورة</th>${adm()?'':'<th></th>'}</tr></thead><tbody>${l.slice(0,v.lim||PG).map(c=>`<tr>${adm()?`<td class="c">${chk(c)}</td>`:''}<td><div><b>${E(c.name)}</b><br><span class="mut n">${E(c.phone)}</span></div></td><td><span class="pill ${c.tier==='عالية'?'ok':c.tier==='متوسطة'?'mid':''}">${E(c.tier)}</span></td><td>${E(c.why)}</td><td>${E(c.lastCourse)}<br class="d"><span class="mut">${E(c.lastDate)}</span></td>${adm()?'':`<td>${waB(c,v.r.course)}</td>`}</tr>`).join('')}</tbody></table>${more(l,v)}`:''}`};
+const sortL=()=>{const v=V.sort;return v.r?v.r.list.filter(c=>(!v.tier||c.tier===v.tier)&&match(v,c)):[]};
+/* كل العملاء */
+LOAD.all=async()=>{V.all??={q:'',o:'',ce:'',list:(await call('salesAll')).list}};
+const allL=()=>{const v=V.all;return v.list.filter(c=>(!v.o||(v.o==='-'?!c.owner:c.owner===v.o))&&(!v.ce||c.certStatus===v.ce)&&match(v,c,c.lastCourse))};
+VIEW.all=()=>{const v=V.all,l=allL();return `<div class="row sp"><h2>كل العملاء (${l.length})</h2>${can('csv')?'<button data-csv="all">نزّل CSV</button>':''}</div><div class="grid" style="margin-top:12px">${srch(v,'ابحث بالاسم أو الرقم أو الدورة')}${adm()?`<label>الموظف<select id="ao">${opts([['','الكل'],['-','بدون موظف'],...team.map(t=>t.name)],v.o)}</select></label>`:''}<label>الشهادة<select id="ace">${opts([['','كل الحالات'],...new Set(v.list.map(c=>c.certStatus).filter(Boolean))],v.ce)}</select></label></div>
+ <table><thead><tr>${adm()?'<th class="c">تحديد</th>':''}<th>العميل</th><th>آخر دورة</th><th>دورات</th><th>الشهادة</th>${adm()?'<th>الموظف</th>':''}<th></th></tr></thead><tbody>${l.slice(0,v.lim||PG).map(c=>`<tr>${adm()?`<td class="c">${chk(c)}</td>`:''}<td><div><b>${E(c.name)}</b><br><span class="mut n">${E(c.phone)}</span></div></td><td>${E(c.lastCourse)}</td><td>${c.courses}</td><td>${E(c.certStatus)||'—'}</td>${adm()?`<td>${ownT(c.owner)}</td>`:''}<td>${waB(c,'')}</td></tr>`).join('')}</tbody></table>${more(l,v)}`};
+/* حسب الدورة */
+LOAD.course=async()=>{if(V.course)return;const [a,b]=await Promise.all([call('salesCoursesB'),call('salesPackages')]);V.course={cs:a.courses,pk:b.packages,m:'',q:''}};
+VIEW.course=()=>{const v=V.course;if(v.k)return stuV(v);const cs=adm()?v.cs:v.cs.filter(c=>c.total),ms=[...new Map(cs.map(c=>[c.month,c.monthLabel])).entries()];v.m=v.m||(ms.find(m=>m[0]===today().slice(0,7))||ms[0]||['pkg'])[0];
+ const l=v.m==='pkg'?v.pk.map(p=>({...p,dateLabel:p.lastLabel&&'آخر تسجيل '+p.lastLabel})):cs.filter(c=>c.month===v.m);
+ return `<div class="grid"><label>الشهر أو الباقات<select id="cm">${opts([['pkg','الباقات'],...ms],v.m)}</select></label></div><table><thead><tr><th>الدورة</th><th>المسجلين</th><th>دافعين</th><th>قيد الدفع</th><th>ما دفعوا</th><th></th></tr></thead><tbody>${l.map(c=>`<tr><td><div><b>${E(c.name)}</b><br><span class="mut">${E(c.dateLabel)}</span></div></td><td>${c.total}</td><td>${c.paid}</td><td>${c.pending}</td><td>${c.notPaid+c.other}</td><td><button data-open="${E(c.key)}">افتح</button></td></tr>`).join('')}</tbody></table>${l.length?'':'<p class="mut" style="margin-top:14px">ما في شي هني.</p>'}`};
+const stuV=v=>{const pk=v.k.startsWith('p|'),c=(pk?v.pk:v.cs).find(x=>x.key===v.k),l=v.st.filter(s=>match(v,s)&&(!v.ps||(v.ps==='x'?s._p!=='paid':s._p===v.ps)));
+ return `<button data-back="">رجوع للدورات</button><div class="row sp" style="margin-top:14px"><h2>${E(c.name)} <span class="mut">${E(c.dateLabel||'')}</span></h2>${can('add')?'<button class="p" data-add="">أضف متدرب</button>':''}</div><div class="chips">${[['','الكل'],['x','ما دفعوا'],['paid','دافعين']].map(([k,t])=>`<button data-ps="${k}" aria-pressed="${(v.ps||'')===k}">${t}</button>`).join('')}</div><div style="margin-top:12px">${srch(v)}</div>
+ <table><thead><tr>${adm()?'<th class="c">تحديد</th>':''}<th>المتدرب</th><th>الدفع</th>${pk?'':'<th>يبي شهادة</th>'}${adm()?'<th>الموظف</th>':''}<th>آخر تواصل</th><th>ملاحظة</th><th></th></tr></thead><tbody>${l.slice(0,v.lim||PG).map(s=>`<tr>${adm()?`<td class="c">${chk(s)}</td>`:''}<td><div><b>${E(s.name)}</b><br><span class="mut n">${E(s.phone)}</span></div></td><td>${pk||!can('pay')?payT(s._p)||'—':`<select data-up="pay" data-r="${s.row}" aria-label="حالة الدفع">${PAYS.includes(s.payment)?'':`<option value="">${E(s.payment)||'بدون'}</option>`}${opts(PAYS,s.payment)}</select>`}</td>${pk?'':`<td>${can('pay')?`<select data-up="cert" data-r="${s.row}" aria-label="يبي شهادة">${['نعم','لا'].includes(s.wantCert)?'':`<option value="">${E(s.wantCert)||'—'}</option>`}${opts(['نعم','لا'],s.wantCert)}</select>`:E(s.wantCert)}</td>`}${adm()?`<td>${ownT(s.owner)}</td>`:''}<td>${E(s.lastContact)||'—'}</td><td><button data-note="${s.row}">${E(String(s.note).slice(0,40))||'أضف ملاحظة'}</button></td><td>${waB(s,c.name)}</td></tr>`).join('')}</tbody></table>${more(l,v)}`};
+async function openC(k){const v=V.course;v.k=k;v.q='';v.lim=0;$('main').innerHTML='<p class="mut">جاري التحميل…</p>';try{const r=await call(k.startsWith('p|')?'salesPkgStudents':'salesStudentsB',{key:k});v.st=r.list.map(s=>({...s,_p:s.pay||pst(s.payment)}));if(tab==='course')draw()}catch(e){v.k='';if(me){draw();toast(e.message)}}}
+/* الاستفسارات */
+LOAD.inq=async()=>{V.inq??={q:'',f:'open',d:'',list:(await call('crmInqList')).list}};
+VIEW.inq=()=>{const v=V.inq,op=q=>!CL.includes(q.status),F={open:op,due:q=>op(q)&&q.next&&q.next<=today(),none:q=>op(q)&&!q.owner,all:()=>1},l=v.list.filter(q=>F[v.f](q)&&(!v.d||q.dept===v.d)&&match(v,q,q.detail));
+ return `<div class="row sp"><h2>الاستفسارات</h2><div class="row">${can('csv')?'<button data-csv="inq">نزّل CSV</button>':''}<button class="p" data-newq="">سجّل استفسار</button></div></div><div class="chips">${[['open','المفتوحة'],['due','اليوم والمتأخرة'],['none','بدون موظف'],['all','الكل']].filter(x=>adm()||x[0]!=='none').map(([k,t])=>`<button data-qf="${k}" aria-pressed="${v.f===k}">${t} (${v.list.filter(F[k]).length})</button>`).join('')}</div><div class="grid" style="margin-top:12px">${srch(v)}<label>القسم<select id="qd">${opts([['','كل الأقسام'],...Object.keys(KINDS)],v.d)}</select></label></div>
+ ${l.slice(0,v.lim||PG).map(q=>{const mine=adm()||norm(q.owner).trim()===norm(me.name).trim()||(!q.owner&&me.perm.free);return `<article class="card"><div class="row sp"><h3 class="row">${chk(q)} ${E(q.name)||'<span class="pill bad">الاسم ناقص</span>'}</h3><span class="row"><span class="pill ${q.status===SOLD?'ok':''}">${E(q.status)}</span>${op(q)?due(q)||'<span class="pill bad">بدون موعد متابعة</span>':''}</span></div><p>${E(q.dept)}، ${E(q.kind)}${q.detail?': '+E(q.detail):''}</p><p class="mut"><span class="n">${E(q.phone)}</span>، ${E(q.date)} عن طريق ${E(q.source)}، سجّله ${E(q.by)}${adm()?`، المسؤول: ${E(q.owner)||'بدون موظف'}`:!q.owner&&!mine?'، ينتظر توزيع المدير':''}</p>${op(q)&&mine?`<div class="row" style="margin-top:12px">${waB(q,q.detail||q.kind)}<button data-res="${E(JSON.stringify({phone:q.phone,name:q.name}))}">سجّل النتيجة</button>${q.dept==='مسار'?`<button class="p" data-sale="${E(JSON.stringify({phone:q.phone,name:q.name}))}">سجّل بيعة</button>`:''}</div>`:''}${q.notes?`<details><summary>الملاحظات</summary><p style="white-space:pre-wrap">${E(q.notes)}</p></details>`:''}</article>`}).join('')||'<div class="box">ما في استفسارات هني.</div>'}${more(l,v)}`};
+/* بيانات ناقصة */
+LOAD.bad=async()=>{V.bad??={q:'',list:(await call('crmBad')).list}};
+VIEW.bad=()=>{const v=V.bad,l=v.list.filter(c=>match(v,c,c.course));return `<h2>تسجيلات ناقصة (${v.list.length})</h2><p class="mut">هذيل ما يطلعون بالفرز ولا ينفع يتوزعون. عدّلهم من ورقة «التسجيلات» برقم الصف.</p><div style="margin-top:12px">${srch(v,'ابحث بالاسم أو الدورة')}</div><table><thead><tr><th>الصف</th><th>الناقص</th><th>الاسم</th><th>الرقم المكتوب</th><th>الإيميل</th><th>الدورة</th><th>الدفع</th></tr></thead><tbody>${l.slice(0,v.lim||PG).map(c=>`<tr><td>${c.row}</td><td><span class="pill bad">${E(c.why)}</span></td><td>${E(c.name)||'—'}</td><td>${E(c.phone)||'—'}</td><td style="overflow-wrap:anywhere">${E(c.email)||'—'}</td><td>${E(c.course)}</td><td>${E(c.payment)||'—'}</td></tr>`).join('')}</tbody></table>${more(l,v)}`};
+/* شريط التوزيع */
+function bar(){const on=!!me&&me.admin&&sel.size>0;$('bar').hidden=!on;if(!on)return;$('bn').textContent=`${sel.size} محدد`;const v=$('bt').value;$('bt').innerHTML=opts([['','اختر الموظف'],...team.filter(t=>t.active).map(t=>[t.name,`${t.name} (باقي له ${Math.max(0,t.cap-t.open)})`])],v);$('bx').hidden=!['team','all','course','inq'].includes(tab)}
+async function assign(to){const items=[...sel].map(([phone,name])=>({phone,name})),b=[$('ba'),$('bx')];b.forEach(x=>x.disabled=true);
+ try{const goal=tab==='sort'?V.sort.r.course:tab==='course'&&V.course.k?(V.course.k.startsWith('p|')?V.course.pk:V.course.cs).find(x=>x.key===V.course.k).name:'';const r=await call('crmAssign',{to,items,goal});
+  toast(to?`انتقل ${r.done} لقائمة ${to}${r.over?`، و${r.over} ما دخلوا لأنه وصل حده`:''}${r.same?`، و${r.same} عنده أصلاً`:''}`:`انسحب ${r.done} عميل`);
+  team=(await call('crmTeam')).team;const sr=V.sort?.r,t=tab,ck=V.course?.k;V={sort:V.sort,_c:V._c};if(sr)await runSort(sr.course,1);if(t==='course'&&ck){tab='course';await LOAD.course();sel.clear();await openC(ck)}else await go(t)}catch(e){toast(e.message)}finally{b.forEach(x=>x.disabled=false)}}
+async function runSort(c,keep){const v=V.sort;v.r=await call('salesTargets',{course:c});v.c=c;if(!keep)v.tier='';v.lim=0}
+/* النوافذ */
+function modal(t,h){$('dt').textContent=t;$('db').innerHTML=h;if(!$('dlg').open)$('dlg').showModal()}
+const foot=(s,x='إلغاء')=>`<p class="msg bad" id="derr" role="alert"></p><div class="row" style="margin-top:16px"><button class="p" id="dok">${s}</button><button type="button" data-close="">${x}</button></div>`;
+async function save(type,d,ok,after){const b=$('dok'),t=b.textContent;b.disabled=true;b.textContent='جاري الحفظ…';$('derr').textContent='';try{const r=await call(type,d);ls.set('mc_p',null);$('dlg').close();toast(typeof ok==='function'?ok(r):ok);if(after)after(r);else{V={sort:V.sort,_c:V._c};go(tab)}}catch(e){if(me&&$('derr')){$('derr').textContent=e.message;b.disabled=false;b.textContent=t}}}
+let R={};
+function result(c,must){R={...c,res:''};ls.set('mc_p',must?JSON.stringify(c):ls.get('mc_p'));modal('شنو صار مع '+(c.name||c.phone)+'؟',`<div class="res">${['ما رد','يفكر','مؤجل',NO].map(x=>`<button type="button" data-r="${x}" aria-pressed="false">${x}</button>`).join('')}</div>
+ <div id="rn"><label>موعد المتابعة القادمة<input type="date" id="rd" min="${today()}"></label></div><label>ملاحظة (اختياري)<textarea id="rt" rows="2" maxlength="500"></textarea></label>${foot('احفظ النتيجة','ما تواصلت')}<button type="button" data-sale="${E(JSON.stringify(c))}" style="margin-top:10px;width:100%">اشترى؟ سجّل بيعة</button>`);
+ $('dok').onclick=()=>{if(!R.res)return $('derr').textContent='اختر نتيجة التواصل';if(R.res!==NO&&!$('rd').value)return $('derr').textContent='حدد موعد المتابعة القادمة';save('crmResult',{phone:R.phone,name:R.name,result:R.res,next:$('rd').value,note:$('rt').value},'انحفظت النتيجة')}}
+async function sale(c){modal('سجّل بيعة','<p class="mut">جاري تحميل الدورات…</p>');try{const k=await courses();modal('سجّل بيعة',`<label>اسم العميل<input id="xn" value="${E(c.name)}"></label><p class="mut" style="margin-top:8px">الرقم <span class="n">${E(c.phone)}</span></p><label>شنو اشترى؟<select id="xk"><option value="">اختر</option><optgroup label="الباقات">${opts(k.packages.map(p=>[p.key,p.name]))}</optgroup><optgroup label="الدورات">${opts(k.courses.map(p=>[p.key,`${p.name} (${p.date})`]))}</optgroup></select></label><label>الدفع<select id="xp">${opts(can('pay')?['تم الدفع','قيد الدفع']:['قيد الدفع'])}</select></label>${can('pay')?'':'<p class="mut" style="margin-top:6px">المدير يأكد الدفع، وبعدها تنحسب لك.</p>'}<label>الإيميل (إذا مو مسجّل عندنا)<input id="xe" type="email" dir="ltr"></label>${foot('احفظ البيعة')}`);
+ $('dok').onclick=()=>{if(!$('xn').value.trim())return $('derr').textContent='اكتب اسم العميل';if(!$('xk').value)return $('derr').textContent='اختر الدورة أو الباقة';save('crmSale',{phone:c.phone,name:$('xn').value.trim(),key:$('xk').value,payment:$('xp').value,email:$('xe').value.trim()},r=>r.updated?'تحدّث تسجيله وانحسبت البيعة':'انضاف وانحسبت البيعة')}}catch(e){if(me){$('dlg').close();toast(e.message)}}}
+function newQ(){modal('سجّل استفسار',`<label>رقم الواتساب<input id="ip" inputmode="tel" dir="ltr"></label><div id="il" class="mut" role="status" style="margin-top:6px"></div><label>اسم العميل<input id="in"></label><label>القسم<select id="id">${opts(Object.keys(KINDS))}</select></label><label>نوع الاستفسار<select id="ik">${opts(KINDS['مسار'])}</select></label><label>التفاصيل<input id="ix" maxlength="300"></label><label>من وين جا؟<select id="is">${opts(SRC)}</select></label><label>منو يتابعه؟<select id="io">${adm()?opts([['','بدون موظف'],...team.filter(t=>t.active).map(t=>t.name)]):opts([['','أنا'],['-','يحوّل للمدير']])}</select></label><label>موعد المتابعة<input id="it" type="date" min="${today()}" value="${plus(1)}"></label>${foot('احفظ الاستفسار')}`);
+ $('id').onchange=()=>$('ik').innerHTML=opts(KINDS[$('id').value]);let last='';
+ $('ip').oninput=async()=>{const k=p8($('ip').value);if(!k||k===last){if(!k){last='';$('il').textContent=''}return}last=k;try{const r=await call('crmLookup',{phone:k});if(!$('il')||last!==k)return;$('il').innerHTML=r.other?'<b>العميل مع موظف ثاني.</b> سجّل الاستفسار وبيوصل له.':r.seen&&(r.name||r.hist.length)?`عميل سابق${r.name?': '+E(r.name):''}${r.hist.length?'، آخر دورة: '+E(r.hist[0].course):''}`:'رقم جديد عليك';if(r.name&&!$('in').value)$('in').value=r.name}catch{}};
+ $('dok').onclick=()=>{const d={phone:$('ip').value,name:$('in').value.trim(),dept:$('id').value,kind:$('ik').value,detail:$('ix').value.trim(),source:$('is').value,owner:$('io').value,next:$('it').value};if(!p8(d.phone))return $('derr').textContent='رقم الواتساب لازم ٨ أرقام';if(!d.name)return $('derr').textContent='اكتب اسم العميل';if(!d.next)return $('derr').textContent='حدد موعد المتابعة';save('crmInqAdd',d,r=>r.other?'انحفظ، ووصل للموظف المسؤول':r.info||'انحفظ الاستفسار')}}
+function addS(){const v=V.course,pk=v.k.startsWith('p|');modal('أضف متدرب',`<label>رقم الواتساب<input id="ap" inputmode="tel" dir="ltr"></label><div id="al" class="mut" role="status"></div><label>الاسم الكامل<input id="an"></label><label>الإيميل<input id="ae" type="email" dir="ltr"></label>${pk?'':`<label>نوع التسجيل<select id="at">${opts(['مجاني','مشترك','دورة خاصة','مدفوع'])}</select></label><label>يبي شهادة؟<select id="ac">${opts(['لا','نعم'])}</select></label>`}<label>الدفع<select id="ay">${opts(can('pay')?PAYS:PAYS.slice(0,2))}</select></label>${foot('أضف المتدرب')}`);
+ $('ap').onchange=async()=>{if(!p8($('ap').value))return;try{const r=await call('salesFindClient',{phone:$('ap').value});if(!$('al'))return;if(r.other)$('al').textContent='هذا العميل مع موظف ثاني';else if(r.found){$('al').textContent='عميل سابق، عبّينا بياناته';if(!$('an').value)$('an').value=r.name;if(!$('ae').value)$('ae').value=r.email}}catch{}};
+ $('dok').onclick=()=>{if(!p8($('ap').value))return $('derr').textContent='رقم الواتساب لازم ٨ أرقام';if(!$('an').value.trim())return $('derr').textContent='اكتب الاسم';const k=v.k;save(pk?'salesAddPkgStudent':'salesAddStudent',{key:k,phone:$('ap').value,name:$('an').value.trim(),email:$('ae').value.trim(),payment:$('ay').value,...(pk?{}:{regType:$('at').value,wantCert:$('ac').value})},'انضاف المتدرب',()=>openC(k))}}
+function note(row){const v=V.course,s=v.st.find(x=>x.row===row),k=v.k;modal('ملاحظة: '+s.name,`<label>الملاحظة<textarea id="nt" rows="3" maxlength="500">${E(s.note)}</textarea></label>${foot('احفظ')}`);$('dok').onclick=()=>save('salesNote',{row,phone:s.phone,note:$('nt').value,sheet:k.startsWith('p|')?'pkg':''},'انحفظت الملاحظة',r=>{s.note=$('nt').value;s.lastContact=r.lastContact;draw()})}
+/* الأحداث */
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b||!me)return;const d=b.dataset,v=V[tab];
+ if('wa'in d||'tel'in d){const c=JSON.parse(d.wa||d.tel);setTimeout(()=>result(c,1),400);return}
+ if('tab'in d)go(d.tab);else if('again'in d)go(tab,1);else if('more'in d){v.lim=(v.lim||PG)+PG;draw()}else if('f'in d){v.f=d.f;v.lim=0;draw()}else if('qf'in d){v.f=d.qf;v.lim=0;draw()}else if('tier'in d){v.tier=d.tier;v.lim=0;draw()}else if('ps'in d){v.ps=d.ps;v.lim=0;draw()}
+ else if('who'in d){V.team={who:d.who};go('team')}else if('open'in d)openC(d.open);else if('back'in d){v.k='';sel.clear();v.q='';v.lim=0;draw()}
+ else if('sale'in d)sale(JSON.parse(d.sale));else if('res'in d)result(JSON.parse(d.res));else if('newq'in d)newQ();else if('add'in d)addS();else if('note'in d)note(+d.note);
+ else if('r'in d&&b.closest('.res')){R.res=d.r;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('rn').hidden=d.r===NO;if(d.r!==NO)$('rd').value=plus({'ما رد':1,'يفكر':3,'مؤجل':14}[d.r])}
+ else if('close'in d){ls.set('mc_p',null);$('dlg').close()}
+ else if('top'in d){const n=Math.max(0,parseInt(dig($('sn').value),10)||0);v.n=n;sel.clear();sortL().filter(c=>p8(c.phone)).slice(0,n).forEach(c=>sel.set(p8(c.phone),c.name));v.lim=Math.max(PG,n);draw()}
+ else if('csv'in d&&d.csv==='inq')csv('الاستفسارات',[['التاريخ','الاسم','الرقم','القسم','النوع','التفاصيل','المصدر','سجّله','الحالة','المسؤول','آخر تواصل','المتابعة','ملاحظات'],...V.inq.list.map(q=>[q.date,q.name,intl(q.phone),q.dept,q.kind,q.detail,q.source,q.by,q.status,q.owner,q.last,q.next,q.notes])]);
+ else if('csv'in d){if(d.csv==='sort')csv('فرز العملاء',[['الاسم','الرقم','الأولوية','السبب','آخر دورة'],...sortL().map(c=>[c.name,intl(c.phone),c.tier,c.why,c.lastCourse])]);else csv('العملاء',[['الاسم','الرقم','آخر دورة','التاريخ','عدد الدورات','الشهادة'],...allL().map(c=>[c.name,intl(c.phone),c.lastCourse,c.lastDate,c.courses,c.certStatus])])}
+ else if(b.id==='sgo'){b.disabled=true;b.textContent='جاري الفرز…';const c=$('sc').value;sel.clear();runSort(c).then(()=>{if(tab==='sort')draw()},x=>{if(me){draw();$('serr').textContent=x.message}})}});
+document.addEventListener('change',async e=>{const t=e.target,d=t.dataset,v=V[tab];if('ck'in d){t.checked?sel.set(d.ck,d.nm):sel.delete(d.ck);return bar()}
+ if('up'in d){if(!t.value)return;const s=V.course.st.find(x=>x.row===+d.r),f=d.up;t.disabled=true;try{await call('salesUpdate',{row:s.row,phone:s.phone,field:f,value:t.value});if(f==='pay'){s.payment=t.value;s._p=pst(t.value);if(t.value==='تم الدفع')s.wantCert='نعم'}else s.wantCert=t.value;toast('انحفظ')}catch(x){if(me)toast(x.message)}if(me&&tab==='course')draw();return}
+ const m={sm:'m',sc:'c',cm:'m',ao:'o',ace:'ce',qd:'d'}[t.id];if(m){v[m]=t.value;if(t.id==='sm')v.c='';v.lim=0;if(t.id!=='sc')draw()}});
+let qT;document.addEventListener('input',e=>{if(e.target.id!=='q')return;V[tab].q=e.target.value;V[tab].lim=0;clearTimeout(qT);qT=setTimeout(draw,200)});
+$('dlg').addEventListener('cancel',e=>{if(ls.get('mc_p')){e.preventDefault();if($('derr'))$('derr').textContent='سجّل النتيجة، أو اضغط «ما تواصلت»'}});
+$('ba').onclick=()=>{const t=$('bt').value;t?assign(t):toast('اختر الموظف أول')};$('bx').onclick=()=>assign('');$('bc').onclick=()=>{sel.clear();draw()};
+$('out').onclick=()=>logout();$('ref').onclick=()=>{V={sort:V.sort,_c:null,...(tab==='team'?{team:{who:V.team?.who}}:{})};go(tab)};
+$('lf').onsubmit=async e=>{e.preventDefault();$('lb').disabled=true;$('lb').textContent='جاري الدخول…';$('le').textContent='';try{const r=await call('authLogin',{name:$('ln').value,code:$('lc').value});tok=r.s;me=r.me;ls.set('mc_s',tok);$('lc').value='';enter()}catch(x){$('le').textContent=x.message}$('lb').disabled=false;$('lb').textContent='دخول'};
+(async()=>{if(!tok){$('login').hidden=false;return}try{me=(await call('me')).me;enter()}catch(e){$('login').hidden=false;if(!$('le').textContent)$('le').textContent=e.message}})();
 })();
 </script>
 </body>

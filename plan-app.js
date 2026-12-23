@@ -60,7 +60,7 @@ function head(){const t=today();let h;
  +`<div class="ram" style="inset-inline-start:${pos(RAM[0])}%;width:${pos(RAM[1])-pos(RAM[0])}%"></div><div class="ramt" style="inset-inline-start:${pos(RAM[0])}%">رمضان</div>`
  +D.events.filter(v=>v.date.startsWith(Y)).map(v=>`<div class="dot ${v.done?'d':''}" style="inset-inline-start:${pos(v.date)}%;background:${v.done?'':v.dept==='تمكين'?'#ffd58a':dcol(v.dept)}"></div>`).join('')
  +`<div class="now ${x>70?'end':''}" style="inset-inline-start:${x}%"><span>اليوم ${fmt(t)}</span></div>`;
- $('nav').innerHTML=pages().map(([k,l])=>`<a href="#${k}" ${k===view()?'aria-current="page"':''}>${l}</a>`).join('')}
+ $('nav').innerHTML=pages().map(([k,l])=>`<a href="#${k}" ${k===view()?'aria-current="page"':''}>${l}</a>`).join('')+(adm()?'<a href="plan-clients">صلاحيات العملاء</a>':'')}
 const chips=(arr,cur,k)=>`<div class="chips bar1">${arr.map(([v,l])=>`<button data-${k}="${E(v)}" aria-pressed="${String(v)===String(cur)}">${E(l)}</button>`).join('')}</div>`;
 const pchips=()=>chips([...QN.map((q,i)=>[i,q]),[4,'السنة كلها']],pq(per),'per')+(per===4?'':chips([[pq(per),'الربع كله'],...[0,1,2].map(k=>{const m=pq(per)*3+k;return[10+m,MN[m]]})],per,'per')),dchips=()=>staff()||depts().length<2?'':chips([['','كل الأقسام'],...depts().map(d=>[d,d])],dep,'dep');
 const LINE='<p class="mut" style="margin-bottom:14px">الخط الغامق على الشريط هو المفروض نوصل له لين اليوم، محسوب بأيام العمل بدون العطل، ويوم رمضان بنص يوم.</p>';
