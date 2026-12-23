@@ -337,6 +337,8 @@ async function init(){
   const q = new URLSearchParams(location.search);
   if(q.get('order')){ await verify(q.get('order'), q.get('tap_id')); return; }
 
+  if(q.get('buy')){ await buyLink(q.get('buy'), q.get('cp')); return; }
+
   CART = readCart();
 
   /* السلة فاضية؟ نعرض الرسالة فوراً بدون ما ننطر السكربت */
@@ -372,6 +374,39 @@ async function init(){
     showCart();
     render();
   }
+}
+
+/* رابط دفع من موظف مسار: masar-cart?buy=كود  و  &cp=كود_خصم
+   يحط العنصر بالسلة، والعميل يكمل بياناته ويدفع بنفس خطوات الموقع */
+async function buyLink(buy, cp){
+  const want = String(buy).trim().toUpperCase();
+  const d = await fetchData() || readData();
+  if(d){ saveData(d); applyData(d); }
+  const hit = function(x){ return String(x.code || '').toUpperCase() === want || String(x.id).toUpperCase() === want; };
+  const p = DATA.packages.find(hit), c = DATA.courses.find(hit), s = PLANS.find(hit);
+  history.replaceState({}, '', location.pathname);
+  if(p || c || s){
+    CART = [ s ? { kind:'subscription', id:s.id, cert:false }
+           : p ? { kind:'package', id:p.id, cert:(p.hasCertFee ? null : false) }
+               : { kind:'course', id:c.id, cert:true } ];
+    writeCart(CART);
+    showCart();
+    render();
+    if(cp){
+      const el = document.getElementById('cpIn');
+      if(el){ el.value = cp; applyCoupon(); }
+    }
+    return;
+  }
+  document.getElementById('loading').style.display = 'none';
+  const v = document.getElementById('resView');
+  v.style.display = 'block';
+  v.innerHTML = '<div class="res"><div class="res-i">ℹ️</div>' +
+    '<div class="res-t">' + (d ? 'هالدورة مو متاحة الحين' : 'ما قدرنا نفتح الرابط') + '</div>' +
+    '<div class="res-s">' + (d ? 'يمكن انتهى موعدها. شوف الجدول أو كلمنا.' : 'تأكد من الإنترنت وافتح الرابط مرة ثانية.') + '</div><div>' +
+    '<a class="res-btn" href="/masar">تصفح الدورات</a>' +
+    '<a class="res-btn wa" target="_blank" href="https://wa.me/96597999768?text=' +
+      encodeURIComponent('السلام عليكم، وصلني رابط دفع وما فتح معي') + '">تواصل واتساب</a></div></div>';
 }
 
 function showCart(){
