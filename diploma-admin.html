@@ -85,6 +85,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--crimson)}
 .chip.cur{border-color:var(--crimson);color:var(--crimson);background:rgba(92,15,15,.06)}
 .chip-num{font-weight:900;margin-left:4px}
 
+/* evaluation */
+.eval-box{margin-top:14px;background:#fff;border:1.5px solid rgba(92,15,15,.12);border-radius:14px;padding:16px}
+.eval-head{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--crimson);margin-bottom:14px}
+.eval-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.eval-crit{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--cream);border:1.5px solid rgba(92,15,15,.08);border-radius:10px;padding:8px 10px}
+.eval-label{font-size:13px;font-weight:700;color:var(--text)}
+.eval-sel{width:auto;min-width:60px;padding:6px 8px;margin:0}
+@media(max-width:520px){.eval-grid{grid-template-columns:1fr}}
+
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--text);color:#fff;padding:13px 24px;border-radius:100px;font-size:14px;font-weight:700;z-index:100;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.show{opacity:1}
 .toast.err{background:var(--red)}
@@ -501,6 +510,7 @@ async function decideSchedule(row,decision){
 function renderMembers(){
   const list=document.getElementById('membersList');
   if(!DB.members.length){ list.innerHTML='<div class="empty">ما فيه منتسبين بعد — ضمّ أول منتسب من فوق.</div>'; return; }
+  const crit=DB.criteria||[];
   list.innerHTML=DB.members.map(m=>{
     const curIdx=m.stages.findIndex(v=>v!=='تم الانجاز');
     const chips=DB.stages.map((s,i)=>{
@@ -509,13 +519,48 @@ function renderMembers(){
       return `<div class="chip ${done?'done':''} ${cur?'cur':''}" onclick="toggleStage(${m.row},${i},${done?1:0},this)" title="${esc(s.label)}"><span class="chip-num">${toAr(i+1)}</span> ${esc(shortLabel(s.label))}</div>`;
     }).join('');
     const doneCount=m.stages.filter(v=>v==='تم الانجاز').length;
+    const scores=m.scores||[];
+    const scoreInputs=crit.map((c,i)=>{
+      const opts=['','0','1','2','3','4','5'].map(v=>`<option value="${v}" ${String(scores[i]||'')===v?'selected':''}>${v===''?'—':toAr(v)}</option>`).join('');
+      return `<div class="eval-crit">
+        <span class="eval-label">${esc(c.label)}</span>
+        <select id="ev_${m.row}_${i}" class="eval-sel">${opts}<span>/٥</span></select>
+      </div>`;
+    }).join('');
+    const hasEval=scores.some(v=>v!=='')||m.recommendations||m.notes;
     return `<div class="member">
       <div class="member-top">
         <div><div class="member-name">${esc(m.name)}</div><div class="member-phone">📞 ${esc(m.phone)} · ${toAr(doneCount)}/${toAr(DB.stages.length)}</div></div>
+        <button class="btn btn-ghost btn-sm" onclick="toggleEval(${m.row})">${hasEval?'✎ التقييم':'+ تقييم'}</button>
       </div>
       <div class="stage-chips">${chips}</div>
+      <div class="eval-box" id="evalbox_${m.row}" style="display:none">
+        <div class="eval-head">تقييم دورة إعداد مدرب معتمد</div>
+        <div class="eval-grid">${scoreInputs}</div>
+        <label style="margin-top:12px">التوصيات (كل سطر نقطة)</label>
+        <textarea id="reco_${m.row}" rows="3" placeholder="اكتب كل توصية في سطر...">${esc(m.recommendations||'')}</textarea>
+        <label>الملاحظات (كل سطر نقطة)</label>
+        <textarea id="mnote_${m.row}" rows="3" placeholder="اكتب كل ملاحظة في سطر...">${esc(m.notes||'')}</textarea>
+        <button class="btn btn-sm btn-full" onclick="saveEval(${m.row})">حفظ التقييم</button>
+      </div>
     </div>`;
   }).join('');
+}
+function toggleEval(row){
+  const b=document.getElementById('evalbox_'+row);
+  if(b) b.style.display = b.style.display==='none' ? 'block' : 'none';
+}
+async function saveEval(row){
+  const crit=DB.criteria||[];
+  const payload={type:'admin_save_eval',row};
+  crit.forEach((c,i)=>{ const el=document.getElementById('ev_'+row+'_'+i); payload['c'+i]=el?el.value:''; });
+  payload.recommendations=(document.getElementById('reco_'+row)||{}).value||'';
+  payload.notes=(document.getElementById('mnote_'+row)||{}).value||'';
+  const out=await post(payload);
+  if(out&&out.ok){ toast('تم حفظ التقييم ✓');
+    const m=DB.members.find(x=>x.row===row);
+    if(m){ m.scores=crit.map((c,i)=>payload['c'+i]); m.recommendations=payload.recommendations.trim(); m.notes=payload.notes.trim(); }
+  } else toast((out&&out.error)||'فشل',true);
 }
 function shortLabel(l){ return l.length>18?l.slice(0,18)+'…':l; }
 async function toggleStage(row,idx,isDone,el){
