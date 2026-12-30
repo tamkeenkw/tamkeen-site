@@ -104,10 +104,37 @@ input:focus,select:focus{border-color:var(--maroon)}
       </div>
       <div id="gateMsg" class="msg" aria-live="polite"></div>
     </div>
+    <p style="text-align:center"><button class="del" style="font-size:14px;color:var(--muted)" onclick="staffGate(true)">دخول الموظف</button></p>
+  </div>
+
+  <!-- ════ دخول الموظف ════ -->
+  <div id="staffView" class="gate hide">
+    <div class="card">
+      <h1>دخول الموظف</h1>
+      <div id="stepCode">
+        <p class="sub">نفس الاسم والرقم السري اللي تسجل فيهم حضورك.</p>
+        <label for="staffName">اسم الموظف</label>
+        <input id="staffName" autocomplete="off" onkeydown="if(event.key==='Enter')$('staffCode').focus()">
+        <label for="staffCode">الرقم السري</label>
+        <input id="staffCode" type="password" inputmode="numeric" autocomplete="off" onkeydown="if(event.key==='Enter')staffLogin()">
+        <div style="margin-top:14px"></div>
+        <button id="stBtn" class="btn" onclick="staffLogin()"><span id="stTxt">دخول</span></button>
+      </div>
+      <div id="stepNo" class="hide">
+        <p class="hint" id="stHello"></p>
+        <label for="staffNo">رقم عضوية المدرب</label>
+        <input id="staffNo" autocomplete="off" placeholder="مثال: TM256-01" onkeydown="if(event.key==='Enter')staffOpen()">
+        <div style="margin-top:14px"></div>
+        <button id="opBtn" class="btn" onclick="staffOpen()"><span id="opTxt">افتح صفحة المدرب</span></button>
+      </div>
+      <div id="staffMsg" class="msg" aria-live="polite"></div>
+    </div>
+    <p style="text-align:center"><button class="del" style="font-size:14px;color:var(--muted)" onclick="staffGate(false)">دخول المدرب</button></p>
   </div>
 
   <!-- ════ اللوحة ════ -->
   <div id="panel" class="hide">
+    <div id="staffBar" class="notice hide"></div>
     <div class="card">
       <div class="dayhead" style="margin:0"><h1 id="hello">أهلاً</h1><button class="del" style="font-size:14px" onclick="logout()">خروج</button></div>
       <p class="hint" id="helloSub">أضف خدماتك ومواعيدك ثم احفظ، ويظهر لك رابط الحجز.</p>
@@ -191,7 +218,7 @@ input:focus,select:focus{border-color:var(--maroon)}
 <script>
 const SCRIPT = 'https://script.google.com/macros/s/AKfycbx_jI3N48vxDq8h6EzuSHaqwiYULNYvqxzaLZPn5dK_6Be8aiMgPJvADFQ6vDhsZjmXOA/exec';
 const PUBLIC_PAGE = 'https://tamkeenkuw.com/consultation.html';
-const PAGE_VERSION = 'setup-v4';
+const PAGE_VERSION = 'setup-v5';
 const MIN_FEE = 15;
 
 const $ = id => document.getElementById(id);
@@ -364,7 +391,46 @@ async function enter(memberNo,token){
   if(!d.ok){ if(d.needCode) setTok(memberNo,''); return false; }
   MEMBER_NO=memberNo; TOKEN=token; openPanel(d); return true;
 }
-function logout(){ setTok(MEMBER_NO,''); location.href=location.pathname; }
+function logout(){ if(STAFF){ setStaff(null); location.href=location.pathname+'?staff=1'; return; } setTok(MEMBER_NO,''); location.href=location.pathname; }
+
+// ── دخول الموظف (ينتهي بإغلاق التبويب أو بعد ١٢ ساعة) ──
+let STAFF=null;
+function getStaff(){ try{ return JSON.parse(sessionStorage.getItem('tmk_staff')||'null'); }catch(e){ return null; } }
+function setStaff(s){ try{ s?sessionStorage.setItem('tmk_staff',JSON.stringify(s)):sessionStorage.removeItem('tmk_staff'); }catch(e){} }
+function staffGate(on){
+  $('gateView').classList.toggle('hide',on); $('staffView').classList.toggle('hide',!on);
+  if(on) staffStep(getStaff()); else STAFF=null;
+}
+function staffStep(s){
+  STAFF=s; $('stepCode').classList.toggle('hide',!!s); $('stepNo').classList.toggle('hide',!s); $('staffMsg').className='msg';
+  if(s) $('stHello').textContent='أهلاً '+s.name; $(s?'staffNo':'staffName').focus();
+}
+async function staffLogin(){
+  const name=$('staffName').value.trim(), code=toEn($('staffCode').value).trim();
+  if(!name||!code){ showMsg('staffMsg','err','اكتب الاسم والرقم السري'); return; }
+  loading('stBtn','stTxt',true);
+  try{
+    const d=await api({type:'staffLogin',name,code});
+    if(d.ok){ const s={name:d.name,token:d.token}; setStaff(s); $('staffCode').value=''; staffStep(s); }
+    else showMsg('staffMsg','err',d.message||'تعذّر الدخول');
+  }catch(e){ showMsg('staffMsg','err',NET_ERR); }
+  loading('stBtn','stTxt',false,'دخول');
+}
+async function staffOpen(){
+  const no=toEn($('staffNo').value).trim().toUpperCase();
+  if(!no){ showMsg('staffMsg','err','اكتب رقم عضوية المدرب'); return; }
+  loading('opBtn','opTxt',true);
+  try{
+    const d=await api({type:'enterMember',memberNo:no,token:STAFF.token});
+    if(d.ok){
+      MEMBER_NO=no; TOKEN=STAFF.token; $('staffView').classList.add('hide'); openPanel(d);
+      $('staffBar').innerHTML='أنت داخل كموظف: <b>'+esc(STAFF.name)+'</b> — صفحة المدرب '+esc(no)+' <button class="btn ghost tiny" style="display:inline-block;margin-inline-start:8px" onclick="location.href=location.pathname+\'?staff=1\'">مدرب ثاني</button>';
+      $('staffBar').classList.remove('hide');
+    } else if(d.needCode){ setStaff(null); staffStep(null); showMsg('staffMsg','err','انتهى دخولك — ادخل مرة ثانية'); }
+    else showMsg('staffMsg','err',d.message||'تعذّر فتح الصفحة');
+  }catch(e){ showMsg('staffMsg','err',NET_ERR); }
+  loading('opBtn','opTxt',false,'افتح صفحة المدرب');
+}
 function setLink(slug){ $('publicLink').textContent=PUBLIC_PAGE+'?t='+slug; $('publicWrap').classList.remove('hide'); $('helloSub').classList.add('hide'); }
 function openPanel(d){
   const m=d.member||{}, s=d.setup;
@@ -439,7 +505,7 @@ async function sendRemind(btn){
 }
 
 /* دخول تلقائي عبر ?m= (من لوحة المدرب) */
-(function(){ const m=new URLSearchParams(location.search).get('m'); if(m){ $('memberNo').value=m; askCode(); } })();
+(function(){ const q=new URLSearchParams(location.search), m=q.get('m'); if(q.has('staff')) staffGate(true); else if(m){ $('memberNo').value=m; askCode(); } })();
 </script>
 </body>
 </html>
