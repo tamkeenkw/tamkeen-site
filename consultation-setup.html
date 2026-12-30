@@ -16,7 +16,6 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--txt);l
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 6px 24px rgba(92,15,15,.05)}
 h1{font-size:20px;color:var(--maroon);margin-bottom:4px}
 h2{font-size:16px;color:var(--maroon);margin:0 0 12px}
-h3{font-size:14px;color:var(--maroon);margin:18px 0 8px}
 .sub{color:var(--muted);font-size:14px;margin-bottom:18px}
 label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
 input,select,textarea{width:100%;font-family:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;outline:none}
@@ -57,22 +56,30 @@ input:focus,select:focus{border-color:var(--maroon)}
 .stat{flex:1;background:var(--cream);border:1px solid var(--line);border-radius:13px;padding:16px 12px;text-align:center}
 .stat .num{font-size:28px;font-weight:800;color:var(--maroon);line-height:1.2}
 .stat .lbl{font-size:13px;color:var(--muted);margin-top:2px}
-
-/* ══ التكرار الأسبوعي ══ */
-.wday{margin-bottom:10px;padding:12px 14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.tab,.mon{font-family:inherit;cursor:pointer;background:#fff;color:var(--maroon);border:1.5px solid var(--line);border-radius:12px}
+.tab{padding:12px 6px;font-size:15px;font-weight:700}
+.tab.on,.mon.on{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.yr{display:flex;justify-content:center;align-items:center;gap:16px;margin-bottom:12px;font-weight:800;font-size:17px}
+.yr button{font-family:inherit;cursor:pointer;width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--maroon);font-size:20px;line-height:1}
+.months{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mon{padding:8px 2px;font-size:14px;font-weight:700;line-height:1.5}
+.mon small{display:block;font-size:12px;font-weight:500}
+.tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.tbl th{text-align:right;font-size:13px;color:var(--muted);padding:8px 4px;border-bottom:1.5px solid var(--line)}
+.tbl td{padding:12px 4px;vertical-align:top;font-size:14px;overflow-wrap:anywhere}
+.tbl .c1{width:36%}.tbl .c3{width:27%}
+.tbl tr.act td{padding:0 4px 14px;border-bottom:1px solid var(--line)}
+.tbl .nm{font-weight:700}.tbl .when{font-size:13px;color:var(--maroon);display:block}
+.tbl a.ph{color:var(--maroon);font-weight:700;text-decoration:none;direction:ltr;unicode-bidi:isolate}
+.acts{display:flex;gap:8px;flex-wrap:wrap}.acts .btn{text-decoration:none}
+.wday{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fffdfb}
 .wday.on{border-color:var(--maroon);background:#fdf8f6}
-.sw{display:flex;align-items:center;gap:9px;margin:0;cursor:pointer;font-size:15px}
-.sw input{width:19px;height:19px;padding:0;accent-color:var(--maroon);cursor:pointer;flex:0 0 auto}
-.sw b{font-weight:700}
-.wcount{color:var(--muted);font-size:13px}
-.inline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.inline input[type=date]{max-width:190px}
-.dchip{display:flex;align-items:center;gap:6px;background:#fdeeee;border:1px solid #f0d5d5;border-radius:10px;padding:6px 10px;font-size:13px;color:#9a2222}
-.dchip x{cursor:pointer;font-weight:700;font-size:15px;line-height:1}
-.chips-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.preview{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:14px;margin-top:14px}
-.preview b{color:var(--maroon)}
-.extras-toggle{color:var(--maroon);background:none;border:none;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:6px 0}
+.wday label{display:flex;align-items:center;gap:10px;margin:0;font-size:15px;cursor:pointer}
+.wday input[type=checkbox]{width:20px;height:20px;accent-color:var(--maroon);padding:0}
+.wday .times{margin-top:10px}.chips{display:flex;flex-wrap:wrap;gap:8px}
+.notice{background:#fff6e6;border:1px solid #ecd6a6;color:#6b4a08;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px}
+.prev{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:16px}
 </style>
 </head>
 <body>
@@ -83,87 +90,100 @@ input:focus,select:focus{border-color:var(--maroon)}
   <div id="gateView" class="gate">
     <div class="card">
       <h1>دخول المدرب</h1>
-      <p class="sub">أدخل رقم عضويتك في تمكين للدخول إلى لوحة استشاراتك.</p>
-      <label>رقم العضوية</label>
-      <input id="memberNo" inputmode="numeric" placeholder="مثال: 1024" onkeydown="if(event.key==='Enter')enter()">
+      <p class="sub">أدخل رقم عضويتك ويوصلك رمز الدخول على إيميلك المسجل في تمكين.</p>
+      <label for="memberNo">رقم العضوية</label>
+      <input id="memberNo" autocapitalize="characters" autocomplete="off" placeholder="مثال: TM256-01" onkeydown="if(event.key==='Enter')askCode()">
       <div style="margin-top:14px"></div>
-      <button id="gateBtn" class="btn" onclick="enter()"><span id="gateTxt">دخول</span></button>
-      <div id="gateMsg" class="msg"></div>
+      <button id="gateBtn" class="btn" onclick="askCode()"><span id="gateTxt">أرسل رمز الدخول</span></button>
+      <div id="codeBox" class="hide">
+        <label for="code">رمز الدخول</label>
+        <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="٦ أرقام" style="text-align:center;font-size:22px;letter-spacing:4px" onkeydown="if(event.key==='Enter')checkCode()">
+        <div style="margin-top:14px"></div>
+        <button id="codeBtn" class="btn" onclick="checkCode()"><span id="codeTxt">دخول</span></button>
+        <div class="times" style="margin-top:12px"><button class="btn ghost tiny" onclick="askCode()">إعادة إرسال الرمز</button><button class="btn ghost tiny" onclick="resetGate()">تغيير رقم العضوية</button></div>
+      </div>
+      <div id="gateMsg" class="msg" aria-live="polite"></div>
     </div>
   </div>
 
   <!-- ════ اللوحة ════ -->
   <div id="panel" class="hide">
     <div class="card">
-      <h1 id="hello">أهلاً</h1>
-      <p class="sub" id="helloSub">جهّز خدمة استشاراتك واحصل على رابطك للانستقرام.</p>
+      <div class="dayhead" style="margin:0"><h1 id="hello">أهلاً</h1><button class="del" style="font-size:14px" onclick="logout()">خروج</button></div>
+      <p class="hint" id="helloSub">أضف خدماتك ومواعيدك ثم احفظ، ويظهر لك رابط الحجز.</p>
       <div id="publicWrap" class="hide">
-        <p class="hint">رابطك العام — ضعه في الانستقرام:</p>
-        <div class="link-box" id="publicLink"></div>
+        <p class="hint">رابط الحجز لعملائك:</p>
+        <div class="link-box" id="publicLink" dir="ltr"></div>
         <button class="btn sm" onclick="copyTxt('publicLink',this)">نسخ الرابط</button>
       </div>
     </div>
 
-    <div class="card">
-      <h2>بياناتك</h2>
-      <label>الاسم (كما يظهر للعميل)</label><input id="name">
-      <label>المسمى / تخصصك (اختياري)</label><input id="title" placeholder="مثال: مدرب معتمد في التسويق">
-      <div class="row">
-        <div><label>الإيميل (لإشعارات الحجز)</label><input id="email" type="email"></div>
-        <div><label>الجوال</label><input id="phone" inputmode="numeric"></div>
+    <div class="tabs">
+      <button class="tab" data-tab="book" onclick="showTab('book')">حجوزاتي</button>
+      <button class="tab" data-tab="time" onclick="showTab('time')">مواعيدي</button>
+      <button class="tab" data-tab="serv" onclick="showTab('serv')">خدماتي</button>
+    </div>
+
+    <!-- حجوزاتي -->
+    <div id="tab-book">
+      <div class="card">
+        <div class="yr">
+          <button onclick="moveYear(-1)" aria-label="السنة السابقة">›</button><span id="yrTxt"></span><button onclick="moveYear(1)" aria-label="السنة التالية">‹</button>
+        </div>
+        <div id="months" class="months"></div>
+      </div>
+      <div class="card">
+        <h2 id="monTitle"></h2>
+        <div id="bookingsWrap"></div>
       </div>
     </div>
 
-    <div class="card">
-      <h2>أنواع الاستشارات</h2>
-      <p class="hint" style="margin-bottom:12px">أضف نوعاً واحداً أو أكثر — لكل نوع اسمه ورسومه ومدته. سيختار العميل النوع.</p>
-      <div id="servicesWrap"></div>
-      <button class="btn ghost sm" onclick="addService()">+ أضف نوع استشارة</button>
-    </div>
-
-    <!-- ════ المواعيد الأسبوعية المتكررة ════ -->
-    <div class="card">
-      <h2>مواعيدك الأسبوعية</h2>
-      <p class="hint" style="margin-bottom:14px">اختر أيام الأسبوع التي تستقبل فيها استشارات وحدّد أوقات كل يوم — وتتكرر تلقائياً كل أسبوع دون الحاجة لإدخال تاريخ.</p>
-
-      <div id="weekWrap"></div>
-
-      <label>مدة التكرار</label>
-      <select id="horizon" onchange="preview()">
-        <option value="3" selected>٣ أسابيع</option>
-        <option value="4">٤ أسابيع</option>
-        <option value="8">٨ أسابيع</option>
-        <option value="12">١٢ أسبوعاً</option>
-      </select>
-      <p class="hint">تُولَّد المواعيد من تاريخ اليوم. كل مرة تفتح الصفحة وتضغط «حفظ» تتمدد المواعيد تلقائياً لنفس المدة من جديد.</p>
-
-      <h3>أيام إجازة (استثناءات)</h3>
-      <p class="hint" style="margin-bottom:10px">أي تاريخ تضيفه هنا لن تظهر فيه مواعيد حتى لو كان ضمن أيامك الأسبوعية.</p>
-      <div class="chips-row" id="exclWrap"></div>
-      <div class="inline">
-        <input type="date" id="exclDate">
-        <button class="btn tiny ghost" onclick="addExcl()">+ أضف إجازة</button>
+    <!-- مواعيدي -->
+    <div id="tab-time" class="hide">
+      <div class="card">
+        <h2>مواعيدك الأسبوعية</h2>
+        <div id="expNotice" class="notice hide">مواعيدك السابقة انتهت ولا تظهر للعملاء. راجع الأيام والأوقات تحت واضغط «حفظ» لتتجدد.</div>
+        <p class="hint" style="margin-bottom:12px">اختر أيام الأسبوع وحدّد أوقات كل يوم. المواعيد مشتركة بين كل الخدمات.</p>
+        <div id="weekWrap"></div>
+        <label for="horizon">المدة المعروضة للعميل</label>
+        <select id="horizon" onchange="preview()"><option value="3">٣ أسابيع</option><option value="4">٤ أسابيع</option><option value="8">٨ أسابيع</option><option value="12">١٢ أسبوعاً</option></select>
       </div>
-
-      <button class="extras-toggle" onclick="toggleExtras()" id="extrasBtn">▾ مواعيد إضافية بتاريخ محدد (اختياري)</button>
-      <div id="extrasBox" class="hide">
-        <p class="hint" style="margin-bottom:10px">لمواعيد خارج جدولك الأسبوعي — تُضاف مرة واحدة فقط ولا تتكرر.</p>
+      <div class="card">
+        <h2>أيام إجازة</h2>
+        <p class="hint" style="margin-bottom:10px">أي تاريخ تضيفه هنا لا تظهر فيه مواعيد.</p>
+        <div id="exclWrap" class="chips" style="margin-bottom:10px"></div>
+        <div class="times"><input type="date" id="exclDate" aria-label="تاريخ الإجازة" style="max-width:190px;font-family:Arial,sans-serif"><button class="btn ghost tiny" onclick="addExcl()">+ أضف إجازة</button></div>
+      </div>
+      <div class="card">
+        <h2>مواعيد إضافية بتاريخ محدد (اختياري)</h2>
         <div id="daysWrap"></div>
-        <button class="btn ghost sm" onclick="addDay('')">+ أضف يوماً</button>
+        <button class="btn ghost sm" onclick="addDay()">+ أضف يوماً</button>
+        <div id="previewBox" class="prev"></div>
       </div>
-
-      <div class="preview" id="previewBox">اختر يوماً واحداً على الأقل وحدّد أوقاته.</div>
     </div>
 
-    <div class="card">
+    <!-- خدماتي -->
+    <div id="tab-serv" class="hide">
+      <div class="card">
+        <h2>بياناتك</h2>
+        <label for="name">الاسم (كما يظهر للعميل)</label><input id="name">
+        <label for="title">المسمى / تخصصك (اختياري)</label><input id="title" placeholder="مثال: مدرب معتمد في التسويق">
+        <div class="row">
+          <div><label for="email">الإيميل (لإشعارات الحجز)</label><input id="email" type="email"></div>
+          <div><label for="phone">الجوال</label><input id="phone" inputmode="numeric"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>أنواع الاستشارات</h2>
+        <p class="hint" style="margin-bottom:12px">لكل نوع اسمه ورسومه ومدته، والعميل يختار منها.</p>
+        <div id="servicesWrap"></div>
+        <button class="btn ghost sm" onclick="addService()">+ أضف نوع استشارة</button>
+      </div>
+    </div>
+
+    <div class="card hide" id="saveCard">
       <button id="saveBtn" class="btn" onclick="save()"><span id="saveTxt">حفظ</span></button>
-      <div id="saveMsg" class="msg"></div>
-    </div>
-
-    <div class="card">
-      <h2>الحجوزات</h2>
-      <div id="statsRow" class="stats hide"></div>
-      <div id="bookingsWrap"><p class="hint">لا توجد حجوزات بعد.</p></div>
+      <div id="saveMsg" class="msg" aria-live="polite"></div>
     </div>
   </div>
 </div>
@@ -171,360 +191,255 @@ input:focus,select:focus{border-color:var(--maroon)}
 <script>
 const SCRIPT = 'https://script.google.com/macros/s/AKfycbx_jI3N48vxDq8h6EzuSHaqwiYULNYvqxzaLZPn5dK_6Be8aiMgPJvADFQ6vDhsZjmXOA/exec';
 const PUBLIC_PAGE = 'https://tamkeenkuw.com/consultation.html';
+const PAGE_VERSION = 'setup-v4';
+const MIN_FEE = 15;
 
 const $ = id => document.getElementById(id);
-let MEMBER_NO = '';
-let BOOKINGS  = [];
-let EXCL      = [];
-
-const DAY_NAMES = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+let MEMBER_NO = '', TOKEN = '', BOOKINGS = [], EXCL = [];
+let selY = new Date().getFullYear(), selM = new Date().getMonth();
 
 // ── أدوات ──
-function arDate(d){ try{ return new Date(d+'T00:00:00').toLocaleDateString('ar-KW',{weekday:'long',day:'numeric',month:'long'}); }catch(e){ return d; } }
-function fmt12(t){ const [h,m]=t.split(':').map(Number); const ap=h<12?'ص':'م'; let hh=h%12; if(hh===0)hh=12; return hh+':'+String(m).padStart(2,'0')+' '+ap; }
+const pad2 = n => String(n).padStart(2,'0');
+const iso = d => d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toEn = s => String(s==null?'':s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace('٫','.');
+function arNum(n){ return String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]); }
+function arDate(d){ if(!d) return ''; const x=new Date(d+'T00:00:00'); return isNaN(x)?d:x.toLocaleDateString('ar-KW',{weekday:'long',day:'numeric',month:'long'}); }
+function fmt12(t){ const p=String(t).split(':').map(Number); if(p.length<2||isNaN(p[0])) return t||''; const h=p[0]; return ((h%12)||12)+':'+pad2(p[1])+' '+(h<12?'ص':'م'); }
+// الشيت قد يرجّع التاريخ/الوقت بصيغة طويلة — نوحّدها
+function toDay(v){ v=String(v||''); if(/^\d{4}-\d{2}-\d{2}$/.test(v)) return v; const d=new Date(v); return isNaN(d)?'':iso(d); }
+function toTime(v){ v=String(v||''); const m=v.match(/^(\d{1,2}):(\d{2})/); if(m) return pad2(m[1])+':'+m[2]; const d=new Date(v); return isNaN(d)?'':pad2(d.getHours())+':'+pad2(d.getMinutes()); }
 function showMsg(id,kind,text){ const e=$(id); e.className='msg '+kind; e.textContent=text; }
 function loading(btnId,txtId,on,label){ $(btnId).disabled=on; $(txtId).innerHTML = on ? '<span class="spin"></span>' : label; }
 function copyTxt(id,btn){ navigator.clipboard.writeText($(id).textContent).then(()=>{ const o=btn.textContent; btn.textContent='✓ تم النسخ'; setTimeout(()=>btn.textContent=o,1500); }); }
-function pad2(n){ return String(n).padStart(2,'0'); }
-function iso(d){ return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
-function arNum(n){ return String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]); }
+async function api(body){ const r=await fetch(SCRIPT,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}); return r.json(); }
 
-/* توحيد أي صيغة تاريخ قادمة من الشيت إلى yyyy-mm-dd */
-function toDay(v){
-  if(!v) return '';
-  var s = String(v).trim();
-  if(/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0,10);
-  var d = new Date(s);
-  return isNaN(d.getTime()) ? '' : iso(d);
-}
-/* توحيد الوقت إلى HH:MM */
-function toTime(v){
-  if(!v) return '';
-  var s = String(v).trim();
-  var m = s.match(/(\d{1,2}):(\d{2})/);
-  return m ? pad2(Number(m[1]))+':'+m[2] : '';
+// ── التبويبات ──
+function showTab(t){
+  ['book','time','serv'].forEach(k=>$('tab-'+k).classList.toggle('hide',k!==t));
+  document.querySelectorAll('.tab').forEach(b=>{ const on=b.dataset.tab===t; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+  $('saveCard').classList.toggle('hide',t==='book');
 }
 
 // ── أنواع الاستشارات ──
 function addService(preset){
   const div=document.createElement('div'); div.className='svc';
   div.innerHTML =
-    '<input class="svcName" placeholder="اسم الاستشارة (مثال: استشارة تسويق)">'+
+    '<input class="svcName" aria-label="اسم الاستشارة" placeholder="اسم الاستشارة (مثال: استشارة تسويق)">'+
     '<div class="svcrow">'+
-      '<input class="svcFee" inputmode="decimal" placeholder="الرسوم د.ك (٠ = مجاني)">'+
-      '<select class="svcDur"><option value="30">٣٠ دقيقة</option><option value="45">٤٥ دقيقة</option><option value="60">٦٠ دقيقة</option><option value="90">٩٠ دقيقة</option></select>'+
+      '<input class="svcFee" aria-label="الرسوم" inputmode="decimal" placeholder="الرسوم د.ك (أقل شي ١٥)">'+
+      '<select class="svcDur" aria-label="المدة"><option value="30">٣٠ دقيقة</option><option value="45">٤٥ دقيقة</option><option value="60">٦٠ دقيقة</option><option value="90">٩٠ دقيقة</option></select>'+
       '<button class="del" onclick="this.closest(\'.svc\').remove()">حذف ✕</button>'+
     '</div>';
   $('servicesWrap').appendChild(div);
   if(preset){
     div.querySelector('.svcName').value=preset.name||'';
-    div.querySelector('.svcFee').value=preset.fee||'';
+    div.querySelector('.svcFee').value=preset.fee==null?'':preset.fee;
     div.querySelector('.svcDur').value=String(preset.duration||30);
   }
 }
-function collectServices(){
+function readServices(){
   return [...document.querySelectorAll('.svc')].map(s=>({
     name:s.querySelector('.svcName').value.trim(),
-    fee:s.querySelector('.svcFee').value.trim(),
+    fee:toEn(s.querySelector('.svcFee').value).trim(),
     duration:s.querySelector('.svcDur').value
-  })).filter(s=>s.name && s.fee!=='' && !isNaN(Number(s.fee)) && Number(s.fee)>=0);
+  })).filter(s=>s.name||s.fee!=='');
 }
+const badService = s => !s.name || s.fee==='' || isNaN(Number(s.fee)) || Number(s.fee)<MIN_FEE;
 
-// ════════ أيام الأسبوع المتكررة ════════
+// ── الأيام الأسبوعية ──
 function buildWeek(){
-  $('weekWrap').innerHTML = DAY_NAMES.map((n,i)=>
-    '<div class="day wday" id="w'+i+'">'+
-      '<div class="dayhead" style="margin-bottom:0">'+
-        '<label class="sw"><input type="checkbox" class="wOn" onchange="toggleWDay('+i+')"><b>'+n+'</b></label>'+
-        '<span class="wcount" id="wc'+i+'"></span>'+
-      '</div>'+
-      '<div class="wbody hide" style="margin-top:12px">'+
-        '<div class="times"><div class="chips"></div>'+
-          '<input type="time" class="newTime" onchange="addWTime('+i+')" style="max-width:130px">'+
-          '<button class="btn tiny" onclick="addWTime('+i+')">+ وقت</button>'+
-        '</div>'+
-      '</div>'+
-    '</div>'
-  ).join('');
+  $('weekWrap').innerHTML = DAYS.map((n,i)=>
+    '<div class="wday" id="w'+i+'"><label><input type="checkbox" class="wOn" onchange="toggleWDay('+i+')">'+n+'</label>'+
+      '<div class="times hide"><div class="chips"></div>'+
+        '<input type="time" class="newTime" aria-label="وقت يوم '+n+'" onchange="addTime(\'w'+i+'\')" style="max-width:140px">'+
+        '<button class="btn tiny" onclick="addTime(\'w'+i+'\')">+ وقت</button></div></div>').join('');
 }
-function toggleWDay(i){
-  const box=$('w'+i), on=box.querySelector('.wOn').checked;
-  box.classList.toggle('on',on);
-  box.querySelector('.wbody').classList.toggle('hide',!on);
-  updWCount(i); preview();
+function toggleWDay(i){ const b=$('w'+i), on=b.querySelector('.wOn').checked; b.classList.toggle('on',on); b.querySelector('.times').classList.toggle('hide',!on); preview(); }
+function setWeekly(w){
+  Object.keys(w||{}).forEach(i=>{ const b=$('w'+i); if(!b||!w[i].length) return; b.querySelector('.wOn').checked=true; toggleWDay(i); w[i].slice().sort().forEach(t=>renderChip('w'+i,t)); });
 }
-function addWTime(i){
-  const box=$('w'+i), inp=box.querySelector('.newTime'), v=inp.value;
-  if(!v) return;
-  const ex=[...box.querySelectorAll('.chips .tchip')].map(c=>c.dataset.t);
-  if(!ex.includes(v)) renderChip('w'+i,v);
-  inp.value='';
-  updWCount(i); preview();
+function boxTimes(b){
+  const ts=[...b.querySelectorAll('.tchip')].map(c=>c.dataset.t), p=b.querySelector('.newTime').value;
+  if(p&&!ts.includes(p)) ts.push(p);
+  return ts.sort();
 }
-function updWCount(i){
-  const box=$('w'+i);
-  const n=box.querySelectorAll('.chips .tchip').length;
-  const on=box.querySelector('.wOn').checked;
-  $('wc'+i).textContent = on ? (n? arNum(n)+' موعد' : 'لم تُحدَّد أوقات') : '';
-}
-function collectWeekly(){
-  const out={};
-  for(let i=0;i<7;i++){
-    const box=$('w'+i);
-    if(!box || !box.querySelector('.wOn').checked) continue;
-    const times=[...box.querySelectorAll('.chips .tchip')].map(c=>c.dataset.t).sort();
-    if(times.length) out[i]=times;
-  }
-  return out;
-}
-
-// ── الإجازات ──
-function addExcl(){
-  const v=$('exclDate').value;
-  if(!v) return;
-  if(!EXCL.includes(v)) EXCL.push(v);
-  EXCL.sort(); $('exclDate').value='';
-  renderExcl(); preview();
-}
-function removeExcl(d){ EXCL=EXCL.filter(x=>x!==d); renderExcl(); preview(); }
-function renderExcl(){
-  $('exclWrap').innerHTML = EXCL.length
-    ? EXCL.map(d=>'<span class="dchip">'+arDate(d)+'<x onclick="removeExcl(\''+d+'\')">✕</x></span>').join('')
-    : '<span class="hint">لا توجد إجازات مضافة.</span>';
-}
-
-// ── مواعيد إضافية بتاريخ محدد ──
-function toggleExtras(){
-  const box=$('extrasBox'), hidden=box.classList.contains('hide');
-  box.classList.toggle('hide');
-  $('extrasBtn').textContent = (hidden?'▴':'▾')+' مواعيد إضافية بتاريخ محدد (اختياري)';
-  if(hidden && !$('daysWrap').children.length) addDay('');
-}
-function addDay(p='', preset){
-  const id='d'+Date.now()+Math.random().toString(36).slice(2,5);
-  const div=document.createElement('div'); div.className='day'; div.id=id;
-  div.innerHTML =
-    '<div class="dayhead">'+
-      '<input type="date" class="dayDate" onchange="lbl(\''+id+'\');preview()" style="max-width:200px">'+
-      '<button class="del" onclick="this.closest(\'.day\').remove();preview()">حذف ✕</button>'+
-    '</div>'+
-    '<div class="lbl hint"></div>'+
-    '<div class="times" style="margin-top:8px"><div class="chips"></div>'+
-      '<input type="time" class="newTime" onchange="addTime(\''+id+'\')" style="max-width:130px">'+
-      '<button class="btn tiny" onclick="addTime(\''+id+'\')">+ وقت</button>'+
-    '</div>';
-  $('daysWrap').appendChild(div);
-  if(preset){
-    div.querySelector('.dayDate').value=preset.date; lbl(id);
-    (preset.times||[]).forEach(t=>renderChip(id,t));
-  }
-}
-function lbl(id){ $(id).querySelector('.lbl').textContent = arDate($(id).querySelector('.dayDate').value); }
+function collectWeekly(){ const o={}; DAYS.forEach((_,i)=>{ const b=$('w'+i); if(b.querySelector('.wOn').checked){ const t=boxTimes(b); if(t.length) o[i]=t; } }); return o; }
 function addTime(id){
-  const inp=$(id).querySelector('.newTime'); const v=inp.value; if(!v) return;
-  const ex=[...$(id).querySelectorAll('.chips .tchip')].map(c=>c.dataset.t);
-  if(ex.includes(v)){ inp.value=''; return; }
-  renderChip(id,v); inp.value=''; preview();
+  const inp=$(id).querySelector('.newTime'), v=inp.value; if(!v) return;
+  if(![...$(id).querySelectorAll('.tchip')].some(c=>c.dataset.t===v)) renderChip(id,v);
+  inp.value=''; preview();
 }
 function renderChip(id,v){
   const c=document.createElement('span'); c.className='tchip'; c.dataset.t=v;
-  c.innerHTML='<b>'+fmt12(v)+'</b><x onclick="removeChip(this)">✕</x>';
+  c.innerHTML='<b>'+esc(fmt12(v))+'</b><button class="del" aria-label="حذف الوقت" onclick="this.closest(\'.tchip\').remove();preview()">✕</button>';
   $(id).querySelector('.chips').appendChild(c);
 }
-function removeChip(el){
-  const box=el.closest('.day'); el.closest('.tchip').remove();
-  if(box && box.classList.contains('wday')) updWCount(Number(box.id.slice(1)));
+
+// ── الإجازات ──
+function addExcl(){ const v=$('exclDate').value; if(!v) return; if(!EXCL.includes(v)) EXCL.push(v); EXCL.sort(); $('exclDate').value=''; renderExcl(); }
+function removeExcl(d){ EXCL=EXCL.filter(x=>x!==d); renderExcl(); }
+function renderExcl(){
+  $('exclWrap').innerHTML = EXCL.length ? EXCL.map(d=>'<span class="tchip"><b>'+arDate(d)+'</b><button class="del" aria-label="حذف الإجازة" onclick="removeExcl(\''+d+'\')">✕</button></span>').join('') : '<span class="hint">لا توجد إجازات مضافة.</span>';
   preview();
 }
-function collectExtras(){
-  return [...$('daysWrap').querySelectorAll('.day')].map(d=>{
-    const date=d.querySelector('.dayDate').value;
-    const times=[...d.querySelectorAll('.chips .tchip')].map(c=>c.dataset.t);
-    const pending=d.querySelector('.newTime').value;
-    if(pending && !times.includes(pending)) times.push(pending);
-    times.sort();
-    return (date && times.length) ? {date, times} : null;
-  }).filter(Boolean);
-}
 
-// ════════ توليد التواريخ الفعلية من النمط الأسبوعي ════════
+// ── مواعيد إضافية بتاريخ محدد ──
+let dayN=0;
+function addDay(preset){
+  const id='x'+(++dayN), div=document.createElement('div'); div.className='day'; div.id=id;
+  div.innerHTML =
+    '<div class="dayhead"><input type="date" class="dayDate" aria-label="التاريخ" onchange="preview()" style="max-width:190px;font-family:Arial,sans-serif">'+
+      '<button class="del" onclick="this.closest(\'.day\').remove();preview()">حذف ✕</button></div>'+
+    '<div class="times"><div class="chips"></div><input type="time" class="newTime" aria-label="الوقت" onchange="addTime(\''+id+'\')" style="max-width:140px">'+
+      '<button class="btn tiny" onclick="addTime(\''+id+'\')">+ وقت</button></div>';
+  $('daysWrap').appendChild(div);
+  if(preset){ div.querySelector('.dayDate').value=preset.date; (preset.times||[]).forEach(t=>renderChip(id,t)); }
+}
+function collectExtras(){ return [...document.querySelectorAll('.day')].map(d=>({date:d.querySelector('.dayDate').value,times:boxTimes(d)})).filter(x=>x.date&&x.times.length); }
+
+// ── توليد المواعيد الفعلية ──
 function collectSlots(){
-  const weekly = collectWeekly();
-  const weeks  = Number($('horizon').value||3);
-  const excl   = new Set(EXCL);
-  const booked = new Set(BOOKINGS.map(b=>toDay(b.date)+'|'+toTime(b.time)).filter(x=>x.indexOf('|')>0));
-  const now    = new Date();
-  const todayStr = iso(now);
-  const nowMin = now.getHours()*60 + now.getMinutes();
-  const base   = new Date(); base.setHours(0,0,0,0);
-  const map    = {};
-
-  const okTime = (ds,t)=>{
-    if(booked.has(ds+'|'+t)) return false;
-    if(ds===todayStr){ const [h,m]=t.split(':').map(Number); if(h*60+m <= nowMin+30) return false; }
-    return true;
+  const weekly=collectWeekly(), weeks=Number($('horizon').value), map={}, now=new Date(), today=iso(now), lim=now.getHours()*60+now.getMinutes()+30;
+  const booked=new Set(BOOKINGS.map(b=>b.date+'|'+b.time));
+  const add=(ds,ts)=>{
+    if(ds<today||EXCL.includes(ds)) return;
+    ts.forEach(t=>{ const p=t.split(':'); if(booked.has(ds+'|'+t)||(ds===today&&p[0]*60+ +p[1]<=lim)) return; (map[ds]=map[ds]||[]).includes(t)||map[ds].push(t); });
   };
-
-  for(let i=0;i<weeks*7;i++){
-    const d = new Date(base.getTime()+i*86400000);
-    const times = weekly[d.getDay()];
-    if(!times || !times.length) continue;
-    const ds = iso(d);
-    if(excl.has(ds)) continue;
-    const ts = times.filter(t=>okTime(ds,t));
-    if(ts.length) map[ds] = ts.slice();
-  }
-
-  collectExtras().forEach(x=>{
-    if(excl.has(x.date)) return;
-    const cur = map[x.date] || [];
-    x.times.forEach(t=>{ if(!cur.includes(t) && okTime(x.date,t)) cur.push(t); });
-    if(cur.length) map[x.date] = cur;
-  });
-
-  return Object.keys(map).sort().map(ds=>({ date:ds, label:arDate(ds), times:map[ds].sort() }));
+  for(let i=0;i<weeks*7;i++){ const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i); add(iso(d),weekly[d.getDay()]||[]); }
+  collectExtras().forEach(x=>add(x.date,x.times));
+  return Object.keys(map).filter(k=>map[k].length).sort().map(ds=>({date:ds,label:arDate(ds),times:map[ds].sort()}));
 }
-
 function preview(){
-  const slots = collectSlots();
-  const box = $('previewBox');
-  if(!slots.length){ box.innerHTML='اختر يوماً واحداً على الأقل وحدّد أوقاته.'; return; }
-  const total = slots.reduce((s,x)=>s+x.times.length,0);
-  const last  = slots[slots.length-1].date;
-  box.innerHTML = 'سيتم توليد <b>'+arNum(total)+'</b> موعداً موزّعة على <b>'+arNum(slots.length)+
-                  '</b> يوماً — آخر موعد: <b>'+arDate(last)+'</b>';
+  const s=collectSlots(), n=s.reduce((a,x)=>a+x.times.length,0);
+  $('previewBox').textContent = n ? 'عدد المواعيد التي ستظهر للعميل: '+arNum(n)+' — أولها '+s[0].label+' وآخرها '+s[s.length-1].label : 'لا توجد مواعيد. اختر يوماً واحداً على الأقل وحدّد أوقاته.';
+}
+/* إعداد قديم بلا نمط محفوظ: نستنتج الأيام من المواعيد القادمة، وإن انتهت كلها فمن السابقة */
+function weeklyFromSlots(slots){
+  const today=iso(new Date()), all=(slots||[]).map(s=>({date:toDay(s.date),times:(s.times||[]).map(toTime).filter(Boolean)})).filter(s=>s.date);
+  const next=all.filter(s=>s.date>=today), w={};
+  $('expNotice').classList.toggle('hide',!(all.length&&!next.length));
+  (next.length?next:all).forEach(s=>{ const i=new Date(s.date+'T00:00:00').getDay(); w[i]=w[i]||[]; s.times.forEach(t=>{ if(!w[i].includes(t)) w[i].push(t); }); });
+  return w;
 }
 
 // ── الدخول ──
-async function enter(){
-  const memberNo=$('memberNo').value.trim();
+const NET_ERR='خطأ في الاتصال — حاول مرة ثانية';
+const gateNo = () => toEn($('memberNo').value).trim().toUpperCase();
+const tokKey = no => 'tmk_consult_'+no;
+function getTok(no){ try{ return localStorage.getItem(tokKey(no))||''; }catch(e){ return ''; } }
+function setTok(no,t){ try{ t?localStorage.setItem(tokKey(no),t):localStorage.removeItem(tokKey(no)); }catch(e){} }
+function codeStep(on){ $('codeBox').classList.toggle('hide',!on); $('gateBtn').classList.toggle('hide',on); $('memberNo').readOnly=on; }
+function resetGate(){ codeStep(false); $('code').value=''; $('gateMsg').className='msg'; $('memberNo').focus(); }
+
+async function askCode(){
+  const memberNo=gateNo();
   if(!memberNo){ showMsg('gateMsg','err','أدخل رقم العضوية'); return; }
   loading('gateBtn','gateTxt',true);
   try{
-    const r=await fetch(SCRIPT,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'enterMember',memberNo})});
-    const d=await r.json();
-    if(!d.ok){ showMsg('gateMsg','err',d.message||'تعذّر الدخول'); loading('gateBtn','gateTxt',false,'دخول'); return; }
-    MEMBER_NO=memberNo;
-    openPanel(d);
-  }catch(e){ showMsg('gateMsg','err','خطأ في الاتصال — حاول مرة ثانية'); loading('gateBtn','gateTxt',false,'دخول'); }
+    const saved=getTok(memberNo);
+    if(saved && await enter(memberNo,saved)) return;
+    const d=await api({type:'requestCode',memberNo});
+    if(d.ok){ codeStep(true); $('code').value=''; $('code').focus(); showMsg('gateMsg','ok','أرسلنا الرمز إلى '+d.email+' — إذا ما لقيته شوف البريد غير المرغوب'); }
+    else showMsg('gateMsg','err',d.message||'تعذّر إرسال الرمز');
+  }catch(e){ showMsg('gateMsg','err',NET_ERR); }
+  loading('gateBtn','gateTxt',false,'أرسل رمز الدخول');
 }
-
+async function checkCode(){
+  const memberNo=gateNo(), code=toEn($('code').value).replace(/\D/g,'');
+  if(code.length!==6){ showMsg('gateMsg','err','اكتب الرمز المكوّن من ٦ أرقام'); return; }
+  loading('codeBtn','codeTxt',true);
+  try{
+    const d=await api({type:'verifyCode',memberNo,code});
+    if(!d.ok) showMsg('gateMsg','err',d.message||'الرمز غير صحيح');
+    else { setTok(memberNo,d.token); if(!await enter(memberNo,d.token)) showMsg('gateMsg','err','تعذّر الدخول — اطلب رمزاً جديداً'); }
+  }catch(e){ showMsg('gateMsg','err',NET_ERR); }
+  loading('codeBtn','codeTxt',false,'دخول');
+}
+/* يفتح اللوحة ويرجع true إذا كانت الجلسة صالحة */
+async function enter(memberNo,token){
+  const d=await api({type:'enterMember',memberNo,token});
+  if(!d.ok){ if(d.needCode) setTok(memberNo,''); return false; }
+  MEMBER_NO=memberNo; TOKEN=token; openPanel(d); return true;
+}
+function logout(){ setTok(MEMBER_NO,''); location.href=location.pathname; }
+function setLink(slug){ $('publicLink').textContent=PUBLIC_PAGE+'?t='+slug; $('publicWrap').classList.remove('hide'); $('helloSub').classList.add('hide'); }
 function openPanel(d){
-  $('gateView').classList.add('hide');
-  $('panel').classList.remove('hide');
-  buildWeek(); renderExcl();
-
-  const m=d.member, s=d.setup;
+  const m=d.member||{}, s=d.setup;
+  $('gateView').classList.add('hide'); $('panel').classList.remove('hide');
   $('hello').textContent='أهلاً '+(m.name||'');
-  $('name').value  = (s&&s.name)  || m.name  || '';
-  $('email').value = (s&&s.email) || m.email || '';
-  $('phone').value = (s&&s.phone) || m.phone || '';
-
+  $('name').value=(s&&s.name)||m.name||''; $('email').value=(s&&s.email)||m.email||''; $('phone').value=(s&&s.phone)||m.phone||'';
+  buildWeek();
   if(s){
+    BOOKINGS=(s.bookings||[]).map(b=>Object.assign({},b,{date:toDay(b.date),time:toTime(b.time)}));
     $('title').value=s.title||'';
     (s.services&&s.services.length?s.services:[null]).forEach(x=>addService(x));
-    BOOKINGS = s.bookings||[];
-    applySavedSlots(s.slots||[]);
-    if(s.slug){ $('publicLink').textContent=PUBLIC_PAGE+'?t='+s.slug; $('publicWrap').classList.remove('hide'); }
-    renderBookings(BOOKINGS);
-  } else {
-    addService();
-  }
-  preview();
-}
-
-/* تحويل المواعيد القديمة (تواريخ محددة) إلى نمط أسبوعي متكرر */
-function applySavedSlots(slots){
-  const today = iso(new Date());
-  const weekly = {};
-  (slots||[]).forEach(s=>{
-    const ds = toDay(s.date);
-    if(!ds || ds < today) return;
-    const dow = new Date(ds+'T00:00:00').getDay();
-    weekly[dow] = weekly[dow] || [];
-    (s.times||[]).forEach(t=>{
-      const tt = toTime(t);
-      if(tt && weekly[dow].indexOf(tt)===-1) weekly[dow].push(tt);
-    });
-  });
-  Object.keys(weekly).forEach(dow=>{
-    const i = Number(dow);
-    const box = $('w'+i);
-    if(!box) return;
-    box.querySelector('.wOn').checked = true;
-    toggleWDay(i);
-    weekly[dow].sort().forEach(t=>renderChip('w'+i,t));
-    updWCount(i);
-  });
+    const p=s.pattern;
+    if(p&&p.weekly){
+      EXCL=(p.excl||[]).slice(); if(p.weeks) $('horizon').value=String(p.weeks);
+      setWeekly(p.weekly); (p.extras||[]).filter(x=>x.date>=iso(new Date())).forEach(addDay);
+    } else setWeekly(weeklyFromSlots(s.slots));
+    if(s.slug) setLink(s.slug);
+  } else addService();
+  renderExcl(); renderBookings(); showTab(s?'book':'serv');
 }
 
 // ── الحفظ ──
 async function save(){
-  const services=collectServices(), slots=collectSlots();
-  if(!$('email').value.trim()){ showMsg('saveMsg','err','الإيميل مطلوب'); return; }
-  if(!services.length){ showMsg('saveMsg','err','أضف نوع استشارة واحداً على الأقل برسومه'); return; }
-  if(!slots.length){ showMsg('saveMsg','err','اختر يوماً واحداً على الأقل من أيام الأسبوع وحدّد أوقاته'); return; }
+  const services=readServices(), slots=collectSlots();
+  const fail=(tab,t)=>{ showTab(tab); showMsg('saveMsg','err',t); };
+  if(!$('email').value.trim()) return fail('serv','الإيميل مطلوب');
+  if(!services.length) return fail('serv','أضف نوع استشارة واحداً على الأقل');
+  const bad=services.find(badService);
+  if(bad) return fail('serv', bad.name ? 'رسوم «'+bad.name+'» لازم تكون ١٥ د.ك أو أكثر' : 'اكتب اسم نوع الاستشارة');
+  if(!slots.length) return fail('time','اختر يوماً واحداً على الأقل وحدّد أوقاته');
   loading('saveBtn','saveTxt',true);
   try{
-    const r=await fetch(SCRIPT,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({
-      type:'saveTrainer', memberNo:MEMBER_NO,
-      name:$('name').value.trim(), title:$('title').value.trim(),
-      email:$('email').value.trim(), phone:$('phone').value.trim(),
-      services, slots
-    })});
-    const d=await r.json();
-    if(d.ok){
-      $('publicLink').textContent=PUBLIC_PAGE+'?t='+d.slug;
-      $('publicWrap').classList.remove('hide');
-      showMsg('saveMsg','ok','تم الحفظ بنجاح ✅ — تم توليد '+arNum(slots.reduce((s,x)=>s+x.times.length,0))+' موعداً حتى '+arDate(slots[slots.length-1].date));
-      $('publicWrap').scrollIntoView({behavior:'smooth'});
-    } else showMsg('saveMsg','err',d.message||'تعذّر الحفظ');
+    const d=await api({ type:'saveTrainer', memberNo:MEMBER_NO, token:TOKEN,
+      name:$('name').value.trim(), title:$('title').value.trim(), email:$('email').value.trim(), phone:toEn($('phone').value).trim(),
+      services, slots, pattern:{ weekly:collectWeekly(), weeks:Number($('horizon').value), excl:EXCL, extras:collectExtras() } });
+    if(d.ok){ setLink(d.slug); $('expNotice').classList.add('hide'); showMsg('saveMsg','ok','تم الحفظ ✅ — رابط الحجز جاهز بأعلى الصفحة'); }
+    else showMsg('saveMsg','err',d.message||'تعذّر الحفظ');
   }catch(e){ showMsg('saveMsg','err','خطأ في الاتصال — حاول مرة ثانية'); }
   loading('saveBtn','saveTxt',false,'حفظ');
 }
 
-// ── الحجوزات ──
-function renderBookings(list){
-  const total = list.reduce((s,b)=>s+(Number(b.fee)||0),0);
-  const stats = $('statsRow');
-  if(list.length){
-    stats.innerHTML =
-      '<div class="stat"><div class="num">'+arNum(list.length)+'</div><div class="lbl">عدد المشتركين</div></div>'+
-      '<div class="stat"><div class="num">'+arNum(total)+'</div><div class="lbl">إجمالي الإيرادات (د.ك)</div></div>';
-    stats.classList.remove('hide');
-  } else stats.classList.add('hide');
-
-  const w=$('bookingsWrap');
-  if(!list.length){ w.innerHTML='<p class="hint">لا توجد حجوزات بعد.</p>'; return; }
-  w.innerHTML=list.map(b=>
-    '<div class="book">'+
-      '<div class="svc-tag">'+(b.service||'استشارة')+'</div>'+
-      '<div class="top"><span class="nm">'+b.name+'</span>'+
-        '<span class="when">'+arDate(toDay(b.date))+' · '+fmt12(toTime(b.time))+'</span></div>'+
-      '<div class="meta">📞 '+b.phone+'  ·  ✉️ '+b.email+'  ·  '+b.fee+' د.ك</div>'+
-      '<div style="margin-top:8px"><button class="btn tiny '+(b.reminded?'ghost':'')+'" onclick="sendRemind(\''+b.id+'\',this)">'+
-        (b.reminded?'تم التذكير ✓ — إعادة الإرسال':'إرسال تذكير للعميل')+'</button></div>'+
-    '</div>'
-  ).join('');
+// ── الحجوزات بفلتر الشهر ──
+function cnt(n){ return n===1?'حجز واحد':n===2?'حجزان':n<=10?arNum(n)+' حجوزات':arNum(n)+' حجزاً'; }
+const ofMonth = m => BOOKINGS.filter(b=>b.date.slice(0,7)===selY+'-'+pad2(m+1));
+function moveYear(n){ selY+=n; renderBookings(); }
+function pickMonth(m){ selM=m; renderBookings(); }
+function waLink(b){
+  let p=toEn(b.phone).replace(/\D/g,'').replace(/^00/,''); if(p.length===8) p='965'+p;
+  return 'https://wa.me/'+p+'?text='+encodeURIComponent('السلام عليكم '+b.name+'، بخصوص موعد استشارتك «'+(b.service||'استشارة')+'» يوم '+arDate(b.date)+' الساعة '+fmt12(b.time)+'.');
 }
-async function sendRemind(bookingId,btn){
-  const o=btn.innerHTML; btn.disabled=true; btn.innerHTML='<span class="spin"></span>';
-  try{
-    const r=await fetch(SCRIPT,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'remind',memberNo:MEMBER_NO,bookingId})});
-    const d=await r.json();
-    btn.innerHTML = d.ok ? '✓ تم إرسال التذكير' : (d.message||'تعذّر الإرسال');
-  }catch(e){ btn.innerHTML='خطأ في الاتصال'; }
-  setTimeout(()=>{btn.disabled=false;btn.innerHTML=o;},2500);
+function renderBookings(){
+  $('yrTxt').textContent=arNum(selY);
+  $('months').innerHTML=MONTHS.map((n,i)=>{ const c=ofMonth(i).length; return '<button class="mon'+(i===selM?' on':'')+'" aria-pressed="'+(i===selM)+'" onclick="pickMonth('+i+')">'+n+'<small>'+(c?cnt(c):'—')+'</small></button>'; }).join('');
+  const list=ofMonth(selM).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  $('monTitle').textContent='حجوزات '+MONTHS[selM]+' '+arNum(selY)+(list.length?' · '+cnt(list.length):'');
+  if(!list.length){ $('bookingsWrap').innerHTML='<p class="hint">لا توجد حجوزات في هذا الشهر.</p>'; return; }
+  const now=new Date(), cur=iso(now)+pad2(now.getHours())+':'+pad2(now.getMinutes());
+  $('bookingsWrap').innerHTML='<table class="tbl"><thead><tr><th class="c1">اسم العميل</th><th>نوع الاستشارة</th><th class="c3">رقمه</th></tr></thead><tbody>'+list.map(b=>
+    '<tr><td><span class="nm">'+esc(b.name)+'</span><span class="when">'+esc(arDate(b.date))+' · '+esc(fmt12(b.time))+'</span></td>'+
+      '<td>'+esc(b.service||'استشارة')+'</td><td><a class="ph" href="tel:'+esc(toEn(b.phone).replace(/[^\d+]/g,''))+'">'+esc(b.phone)+'</a></td></tr>'+
+    '<tr class="act"><td colspan="3"><div class="acts"><a class="btn tiny" target="_blank" rel="noopener" href="'+esc(waLink(b))+'">واتساب</a>'+
+      (b.date+b.time>=cur?'<button class="btn tiny ghost" data-id="'+esc(b.id)+'" onclick="sendRemind(this)">'+(b.reminded?'تم التذكير ✓ — إعادة الإرسال':'تذكير بالإيميل')+'</button>':'')+
+    '</div></td></tr>').join('')+'</tbody></table>';
+}
+async function sendRemind(btn){
+  const o=btn.textContent, id=btn.dataset.id; btn.disabled=true; btn.textContent='جارٍ الإرسال…';
+  let ok=false;
+  try{ const d=await api({type:'remind',memberNo:MEMBER_NO,token:TOKEN,bookingId:id}); ok=d.ok; btn.textContent=ok?'✓ تم إرسال التذكير':(d.message||'تعذّر الإرسال'); }
+  catch(e){ btn.textContent='خطأ في الاتصال'; }
+  if(ok) BOOKINGS.forEach(b=>{ if(String(b.id)===id) b.reminded=true; });
+  setTimeout(()=>{ btn.disabled=false; btn.textContent=ok?'تم التذكير ✓ — إعادة الإرسال':o; },2500);
 }
 
-/* ====== دخول تلقائي عبر ?m= (من لوحة المدرب) ====== */
-(function(){
-  var m = new URLSearchParams(location.search).get('m');
-  if(m){
-    var f = document.getElementById('memberNo');
-    if(f){ f.value = m; if(typeof enter === 'function') enter(); }
-  }
-})();
+/* دخول تلقائي عبر ?m= (من لوحة المدرب) */
+(function(){ const m=new URLSearchParams(location.search).get('m'); if(m){ $('memberNo').value=m; askCode(); } })();
 </script>
 </body>
 </html>

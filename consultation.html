@@ -66,12 +66,21 @@ function arDate(d){ try{ return new Date(d+'T00:00:00').toLocaleDateString('ar-K
 function fmt12(t){ const [h,m]=t.split(':').map(Number); const ap=h<12?'ص':'م'; let hh=h%12; if(hh===0)hh=12; return hh+':'+String(m).padStart(2,'0')+' '+ap; }
 function arNum(n){ return String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]); }
 
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toEn = s => String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+/* إخفاء المواعيد المنتهية (بتوقيت الكويت) */
+function futureSlots(slots){
+  const now=new Date(Date.now()+3*3600e3+30*60e3).toISOString().slice(0,16);
+  return (slots||[]).map(d=>Object.assign({},d,{times:(d.times||[]).filter(t=>d.date+'T'+t>now)})).filter(d=>d.times.length);
+}
+
 async function load(){
   if(!slug){ $('content').innerHTML='<div class="card empty">رابط غير صالح.</div>'; return; }
   try{
     const r=await fetch(SCRIPT+'?action=getTrainer&t='+encodeURIComponent(slug));
     TR=await r.json();
     if(!TR.ok){ $('content').innerHTML='<div class="card empty">'+(TR.message||'غير موجود')+'</div>'; return; }
+    TR.slots=futureSlots(TR.slots); selTime=null; selSvc=null;
     render();
   }catch(e){ $('content').innerHTML='<div class="card empty">تعذّر الاتصال — حدّث الصفحة.</div>'; }
 }
@@ -83,7 +92,7 @@ function render(){
 
   const svcHtml = hasSvc ? TR.services.map((s,i)=>
     '<div class="svc-card" data-i="'+i+'" onclick="pickSvc('+i+',this)">'+
-      '<div><div class="nm">'+s.name+'</div><div class="dur">⏱ '+arNum(s.duration||30)+' دقيقة</div></div>'+
+      '<div><div class="nm">'+esc(s.name)+'</div><div class="dur">⏱ '+arNum(s.duration||30)+' دقيقة</div></div>'+
       '<div class="fee">'+(Number(s.fee)>0?arNum(s.fee)+' د.ك':'مجاناً')+'</div>'+
     '</div>'
   ).join('') : '<div class="empty">لا توجد أنواع استشارات.</div>';
@@ -92,11 +101,11 @@ function render(){
     '<div class="day"><div class="dlabel">'+(day.label||arDate(day.date))+'</div><div class="times">'+
       day.times.map(t=>'<button class="tbtn" data-d="'+day.date+'" data-t="'+t+'" onclick="pickTime(this)">'+fmt12(t)+'</button>').join('')+
     '</div></div>'
-  ).join('') : '<div class="empty">لا توجد مواعيد متاحة حالياً.</div>';
+  ).join('') : '<div class="empty">لا توجد مواعيد متاحة حالياً — تابعنا قريباً.</div>';
 
   $('content').innerHTML =
-    '<div class="card"><div class="head"><div class="av">'+initial+'</div>'+
-      '<div><h1>'+TR.name+'</h1><div class="role">'+(TR.title||'مدرب')+'</div></div></div></div>'+
+    '<div class="card"><div class="head"><div class="av">'+esc(initial)+'</div>'+
+      '<div><h1>'+esc(TR.name)+'</h1><div class="role">'+esc(TR.title||'مدرب')+'</div></div></div></div>'+
     '<div class="card"><h2>اختر نوع الاستشارة</h2>'+svcHtml+'</div>'+
     '<div class="card"><h2>اختر موعداً</h2>'+slotsHtml+'</div>'+
     '<div class="card" id="formCard" style="display:'+(hasSlots&&hasSvc?'block':'none')+'">'+
@@ -141,9 +150,10 @@ async function pay(){
   clearErr();
   if(!selSvc){ showErr('اختر نوع الاستشارة'); return; }
   if(!selTime){ showErr('اختر موعداً'); return; }
-  const name=$('cName').value.trim(), phone=$('cPhone').value.trim(), email=$('cEmail').value.trim();
+  const name=$('cName').value.trim(), phone=toEn($('cPhone').value).trim(), email=$('cEmail').value.trim();
   if(!name){ showErr('أدخل اسمك'); return; }
-  if(!phone){ showErr('أدخل رقم جوالك'); return; }
+  if(phone.replace(/\D/g,'').length<8){ showErr('أدخل رقم جوال صحيح'); return; }
+  if(!futureSlots([{date:selTime.date,times:[selTime.time]}]).length){ showErr('هذا الموعد انتهى — اختر موعداً آخر'); return; }
   if(!email||!/.+@.+\..+/.test(email)){ showErr('أدخل إيميلاً صحيحاً'); return; }
 
   $('payBtn').disabled=true; $('payTxt').innerHTML='<span class="spin"></span>';
