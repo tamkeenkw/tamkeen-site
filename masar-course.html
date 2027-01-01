@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دورة معتمدة — أكاديمية مسار</title>
+<meta name="description" content="دورات تطوير مهني للمعلمين، معتمدة من الهيئة العامة للتعليم التطبيقي وديوان الخدمة المدنية.">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أكاديمية مسار">
+<meta property="og:title" content="دورة معتمدة — أكاديمية مسار">
+<meta property="og:description" content="سجّل في دورات التطوير المهني للمعلمين — شهادات معتمدة من الهيئة العامة للتعليم التطبيقي وديوان الخدمة المدنية.">
+<!-- ضع هنا صورة معاينة ١٢٠٠×٦٣٠ ثم ارفعها بهذا الاسم -->
+<meta property="og:image" content="https://tamkeenkuw.com/masar-og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2012479919334361'); fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2012479919334361&ev=PageView&noscript=1"/></noscript>
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --crimson:#5C0F0F; --crimson-2:#7A1515; --crimson-3:#3A0808;
+  --cream:#FAF7F2; --cream-2:#F2EDE5; --cream-3:#FFF5E8;
+  --text:#1A0808; --muted:#7A6060;
+  --green:#2E7D32; --green-bg:#E8F5E9;
+  --gold:#8B6914; --gold-bg:#FFF8E1;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
+  overflow-x:hidden;padding-bottom:84px;}
+
+/* ===== الشريط العلوي ===== */
+.nav{background:var(--crimson);padding:13px 20px;position:sticky;top:0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{text-decoration:none;display:block;}
+.nav-logo b{display:block;color:#fff;font-size:17px;font-weight:900;line-height:1.2;}
+.nav-logo span{display:block;color:rgba(255,255,255,.52);font-size:9.5px;font-weight:700;letter-spacing:3px;}
+.nav-cart{background:rgba(255,255,255,.14);color:#fff;text-decoration:none;border-radius:100px;
+  padding:8px 16px;font-size:13px;font-weight:800;display:flex;align-items:center;gap:7px;}
+.nav-cart b{background:#fff;color:var(--crimson);border-radius:100px;min-width:19px;
+  padding:1px 6px;font-size:11px;text-align:center;}
+
+.wrap{max-width:820px;margin:0 auto;padding:22px 20px 40px;}
+
+/* ===== الصورة ===== */
+.hero{position:relative;border-radius:22px;overflow:hidden;background:var(--crimson-3);
+  margin-bottom:22px;min-height:180px;}
+.hero-blur{position:absolute;inset:0;background-size:cover;background-position:center;
+  filter:blur(34px) saturate(1.3);transform:scale(1.2);opacity:.5;}
+.hero-img{position:relative;width:100%;display:block;max-height:420px;object-fit:contain;z-index:1;}
+.hero-none{background:linear-gradient(135deg,var(--crimson),var(--crimson-3));
+  min-height:170px;display:flex;align-items:center;justify-content:center;font-size:52px;}
+
+/* ===== العنوان ===== */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:13px;}
+.pill{font-size:12px;font-weight:800;padding:6px 14px;border-radius:100px;
+  background:var(--cream-2);color:var(--muted);}
+.pill.free{background:var(--green-bg);color:var(--green);}
+.pill.paid{background:var(--gold-bg);color:var(--gold);}
+.pill.soon{background:#FFEBEE;color:#C62828;}
+h1{font-size:clamp(23px,4.6vw,33px);font-weight:900;line-height:1.42;margin-bottom:14px;}
+.meta{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:20px;}
+.mi{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid rgba(92,15,15,.07);
+  border-radius:12px;padding:10px 15px;font-size:13.5px;font-weight:700;}
+.mi i{font-style:normal;font-size:15px;}
+.mi small{display:block;font-size:10.5px;font-weight:700;color:var(--muted);margin-bottom:1px;}
+
+/* ===== الأقسام ===== */
+.card{background:#fff;border:1.5px solid rgba(92,15,15,.07);border-radius:18px;
+  padding:22px 24px;margin-bottom:16px;}
+.card h2{font-size:16.5px;font-weight:900;margin-bottom:14px;display:flex;align-items:center;gap:9px;}
+.card h2 i{font-style:normal;font-size:18px;}
+.card p{font-size:14.5px;line-height:2;color:var(--muted);font-weight:500;}
+ul.lst{list-style:none;}
+ul.lst li{font-size:14.5px;line-height:1.75;font-weight:600;padding:9px 0 9px 0;
+  padding-right:28px;position:relative;border-bottom:1px solid rgba(92,15,15,.05);}
+ul.lst li:last-child{border-bottom:none;}
+ul.lst li::before{content:'';position:absolute;right:8px;top:17px;width:7px;height:7px;
+  border-radius:50%;background:var(--crimson);opacity:.45;}
+ul.lst.goal li::before{content:'✓';background:none;width:auto;height:auto;right:4px;top:8px;
+  color:var(--green);font-weight:900;font-size:14px;opacity:1;}
+
+.xr{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:11px 0;border-bottom:1px solid rgba(92,15,15,.05);font-size:14px;font-weight:700;}
+.xr:last-child{border-bottom:none;}
+.xr b{color:var(--crimson);font-weight:900;white-space:nowrap;}
+
+.bio{display:flex;gap:15px;align-items:flex-start;}
+.bio-av{width:50px;height:50px;border-radius:50%;background:var(--crimson);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:900;flex-shrink:0;}
+
+/* ===== شريط التسجيل ===== */
+.bar{position:fixed;bottom:0;right:0;left:0;z-index:70;background:rgba(255,255,255,.97);
+  backdrop-filter:blur(10px);border-top:1.5px solid rgba(92,15,15,.1);padding:12px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  box-shadow:0 -4px 22px rgba(92,15,15,.07);}
+.bar-in{max-width:820px;margin:0 auto;width:100%;display:flex;align-items:center;
+  justify-content:space-between;gap:14px;}
+.bar-p{font-size:19px;font-weight:900;color:var(--crimson);white-space:nowrap;}
+.bar-p small{display:block;font-size:11px;font-weight:700;color:var(--muted);}
+.bar-p.free{color:var(--green);}
+.btn{font-family:inherit;border:none;border-radius:100px;padding:14px 32px;font-size:15px;
+  font-weight:900;cursor:pointer;background:var(--crimson);color:#fff;transition:.18s;
+  white-space:nowrap;text-decoration:none;display:inline-block;}
+.btn:hover{background:var(--crimson-2);}
+.btn:active{transform:scale(.97);}
+.btn.added{background:var(--green);}
+.btn.off{background:#ccc;cursor:default;}
+
+.foot{display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap;}
+.lnk{background:#fff;border:1.5px solid rgba(92,15,15,.12);border-radius:100px;padding:11px 22px;
+  font-family:inherit;font-size:13.5px;font-weight:800;color:var(--crimson);cursor:pointer;
+  text-decoration:none;display:inline-block;}
+.lnk:hover{background:var(--cream-2);}
+
+/* ===== الهيكل أثناء التحميل ===== */
+@keyframes sh{0%{opacity:.55}50%{opacity:1}100%{opacity:.55}}
+.sk{background:var(--cream-2);border-radius:14px;animation:sh 1.3s ease-in-out infinite;}
+.sk-hero{height:220px;border-radius:22px;margin-bottom:22px;}
+.sk-t{height:30px;width:72%;margin-bottom:12px;}
+.sk-t2{height:30px;width:45%;margin-bottom:20px;}
+.sk-m{height:44px;width:160px;display:inline-block;margin:0 0 9px 9px;}
+.sk-c{height:150px;border-radius:18px;margin-top:18px;}
+
+.msg{text-align:center;padding:60px 24px;}
+.msg-i{font-size:54px;margin-bottom:16px;}
+.msg-t{font-size:21px;font-weight:900;margin-bottom:10px;}
+.msg-s{font-size:14.5px;color:var(--muted);line-height:1.9;margin-bottom:24px;}
+
+.toast{position:fixed;bottom:96px;right:50%;transform:translate(50%,16px);z-index:90;
+  background:var(--crimson);color:#fff;border-radius:100px;padding:13px 26px;font-size:14px;
+  font-weight:800;opacity:0;pointer-events:none;transition:.26s;white-space:nowrap;
+  max-width:90vw;overflow:hidden;text-overflow:ellipsis;}
+.toast.on{opacity:1;transform:translate(50%,0);}
+
+@media(max-width:560px){
+  .wrap{padding:16px 15px 30px;}
+  .card{padding:18px 17px;}
+  .btn{padding:13px 24px;font-size:14px;}
+  .bar{padding:10px 15px;}
+  .mi{padding:9px 13px;font-size:13px;}
+}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <a class="nav-logo" href="/masar"><b>أكاديمية مسار</b><span>MASAR ACADEMY</span></a>
+  <a class="nav-cart" href="/masar-cart">🛒 السلة <b id="cartN">٠</b></a>
+</div>
+
+<div class="wrap" id="view">
+  <div class="sk sk-hero"></div>
+  <div class="sk sk-t"></div>
+  <div class="sk sk-t2"></div>
+  <div><span class="sk sk-m"></span><span class="sk sk-m"></span></div>
+  <div class="sk sk-c"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API  = 'https://script.google.com/macros/s/AKfycbzdbbZqhVSENHtXhF366KpzZRDKMazE3hKJlrhxUSzS9h3r945KL7eqtxAAWHYcX-yCMA/exec';
+const CKEY = 'masar_cart';
+let COURSE = null;
+
+/* ===== أدوات ===== */
+function ar(n){ return String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); }
+function esc(s){ return String(s == null ? '' : s)
+  .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function toast(m){
+  const t = document.getElementById('toast');
+  t.textContent = m; t.className = 'toast on';
+  setTimeout(() => { t.className = 'toast'; }, 2600);
+}
+
+/* ===== السلة — نفس مفتاح صفحة مسار ===== */
+function readCart(){
+  try{ return JSON.parse(localStorage.getItem(CKEY) || '[]'); }catch(e){ return []; }
+}
+function writeCart(c){
+  try{ localStorage.setItem(CKEY, JSON.stringify(c)); }catch(e){}
+}
+function cartCount(){
+  const n = readCart().length;
+  const el = document.getElementById('cartN');
+  if(el) el.textContent = ar(n);
+  return n;
+}
+function inCart(id){
+  return readCart().some(x => x.kind === 'course' && String(x.id) === String(id));
+}
+
+function addToCart(){
+  if(!COURSE) return;
+  if(inCart(COURSE.id)){ location.href = '/masar-cart'; return; }
+
+  const c = readCart();
+  /* اختيار الشهادة يتم في السلة — ما نفترض شي عنه هنا */
+  c.push({ kind:'course', id:COURSE.id, cert:null });
+  writeCart(c);
+  cartCount();
+
+  try{
+    if(typeof fbq === 'function') fbq('track','AddToCart',{
+      content_name:COURSE.name, content_ids:[COURSE.id], content_type:'product',
+      value:Number(COURSE.price || 0), currency:'KWD' });
+  }catch(e){}
+
+  paintBar();
+  toast('أُضيفت للسلة ✓');
+}
+
+/* ===== المشاركة ===== */
+function shareCourse(){
+  if(!COURSE) return;
+  const url = location.origin + location.pathname +
+              '?c=' + encodeURIComponent(COURSE.code || '');
+  const L = ['📚 ' + COURSE.name + ' — أكاديمية مسار'];
+  const w = [COURSE.date, COURSE.time].filter(Boolean).join(' · ');
+  if(w) L.push('🗓 ' + w);
+  if(COURSE.trainer) L.push('👤 ' + COURSE.trainer);
+  L.push(Number(COURSE.price || 0) <= 0 ? '🎁 مجانية — شهادة معتمدة اختيارية'
+                                        : '💳 ' + ar(COURSE.price) + ' د.ك');
+  L.push(''); L.push('سجّل من هنا:'); L.push(url);
+  const txt = L.join('\n');
+
+  const onPhone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+  if(onPhone && navigator.share){
+    navigator.share({ title:COURSE.name + ' — أكاديمية مسار', text:txt }).catch(() => copyTxt(txt));
+    return;
+  }
+  copyTxt(txt);
+}
+function copyTxt(txt){
+  const done = () => toast('تم نسخ الرابط مع التفاصيل ✓');
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt) && done());
+  }else if(fallbackCopy(txt)) done();
+}
+function fallbackCopy(txt){
+  try{
+    const a = document.createElement('textarea');
+    a.value = txt; a.style.position = 'fixed'; a.style.top = '-999px';
+    document.body.appendChild(a); a.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(a);
+    return ok;
+  }catch(e){ return false; }
+}
+
+/* ===== الرسم ===== */
+function daysTo(d){
+  if(!d) return null;
+  const p = String(d).split('-');
+  if(p.length !== 3) return null;
+  const t = new Date(+p[2], +p[1] - 1, +p[0]);
+  if(isNaN(t.getTime())) return null;
+  const n = new Date(); n.setHours(0,0,0,0);
+  return Math.round((t - n) / 86400000);
+}
+
+function render(c){
+  COURSE = c;
+  document.title = c.name + ' — أكاديمية مسار';
+
+  const d = daysTo(c.date);
+  const free = Number(c.price || 0) <= 0;
+
+  /* الصورة */
+  let hero;
+  if(c.image){
+    hero = '<div class="hero"><div class="hero-blur" style="background-image:url(' +
+      JSON.stringify(c.image) + ')"></div>' +
+      '<img class="hero-img" src="' + esc(c.image) + '" alt="' + esc(c.name) + '" loading="eager"></div>';
+  }else{
+    hero = '<div class="hero hero-none">📚</div>';
+  }
+
+  /* الشارات */
+  const pills = [];
+  pills.push(free ? '<span class="pill free">حضور مجاني</span>'
+                  : '<span class="pill paid">' + ar(c.price) + ' د.ك</span>');
+  if(d !== null && d >= 0){
+    pills.push(d === 0 ? '<span class="pill soon">تبدأ اليوم</span>'
+             : d <= 3  ? '<span class="pill soon">باقي ' + ar(d) + (d === 1 ? ' يوم' : ' أيام') + ' — التسجيل يقفل قريباً</span>'
+                       : '<span class="pill">باقي ' + ar(d) + ' يوم</span>');
+  }
+  if(c.accred) pills.push('<span class="pill">' + esc(c.accred) + '</span>');
+
+  /* المعلومات */
+  const meta = [];
+  if(c.date)     meta.push(mi('🗓','التاريخ', c.date));
+  if(c.time)     meta.push(mi('🕐','الوقت', c.time));
+  if(c.duration) meta.push(mi('⏱','المدة', c.duration));
+  if(c.trainer)  meta.push(mi('👤','المدرب', c.trainer));
+  if(c.system)   meta.push(mi('💻','طريقة الحضور', c.system));
+
+  let h = hero +
+    '<div class="pills">' + pills.join('') + '</div>' +
+    '<h1>' + esc(c.name) + '</h1>' +
+    (meta.length ? '<div class="meta">' + meta.join('') + '</div>' : '');
+
+  if(c.desc)
+    h += card('📝','عن الدورة', '<p>' + esc(c.desc).replace(/\n/g,'<br>') + '</p>');
+
+  if(c.topics && c.topics.length)
+    h += card('📋','محاور الدورة',
+      '<ul class="lst">' + c.topics.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>');
+
+  if(c.goals && c.goals.length)
+    h += card('🎯','أهداف الدورة',
+      '<ul class="lst goal">' + c.goals.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>');
+
+  if(c.audience)
+    h += card('👥','لمن هذي الدورة', '<p>' + esc(c.audience).replace(/\n/g,'<br>') + '</p>');
+
+  /* الشهادة والمميزات */
+  const ex = [];
+  if(Number(c.certFee || 0) > 0)
+    ex.push('<div class="xr"><span>شهادة معتمدة باسمك</span><b>' + ar(c.certFee) + ' د.ك</b></div>');
+  (c.extras || []).forEach(e => {
+    ex.push('<div class="xr"><span>' + esc(e.name) + '</span><b>' +
+      (Number(e.price || 0) > 0 ? ar(e.price) + ' د.ك' : 'مشمول') + '</b></div>');
+  });
+  if(ex.length)
+    h += card('✨','إضافات اختيارية', ex.join('') +
+      '<p style="margin-top:12px;font-size:12.5px;">تختارها في السلة قبل الدفع — بلا إلزام</p>');
+
+  if(c.bio)
+    h += card('🎓','نبذة عن المدرب',
+      '<div class="bio"><div class="bio-av">' + esc(initial(c.trainer)) + '</div>' +
+      '<div><p>' + esc(c.bio).replace(/\n/g,'<br>') + '</p></div></div>');
+
+  h += '<div class="foot">' +
+       '<button class="lnk" onclick="shareCourse()">🔗 شارك الدورة</button>' +
+       '<a class="lnk" href="/masar">تصفح كل الدورات ←</a></div>' +
+       '<div style="text-align:center;margin-top:18px;font-size:12.5px;font-weight:700;' +
+         'color:var(--muted);line-height:1.9;">بالتسجيل توافق على ' +
+         '<a href="/masar-terms" target="_blank" rel="noopener" ' +
+           'style="color:var(--crimson);font-weight:900;">الشروط والأحكام وسياسة الاسترجاع</a>' +
+         '<br>الإلغاء قبل ٤٨ ساعة من الدورة يسترجع المبلغ كاملاً</div>';
+
+  document.getElementById('view').innerHTML = h;
+  paintBar();
+
+  try{
+    if(typeof fbq === 'function') fbq('track','ViewContent',{
+      content_name:c.name, content_ids:[c.id], content_type:'product',
+      content_category:'دورة', value:Number(c.price || 0), currency:'KWD' });
+  }catch(e){}
+}
+
+function mi(i, k, v){
+  return '<div class="mi"><i>' + i + '</i><div><small>' + k + '</small>' + ar(esc(v)) + '</div></div>';
+}
+
+/* أول حرف من اسم المدرب — بلا اللقب (أ. د. م.) */
+function initial(name){
+  const s = String(name || '').trim().replace(/^(أ|ا|د|م|أ\.د|د\.م)\s*\.?\s*/, '').trim();
+  return (s || String(name || '؟').trim() || '؟').charAt(0);
+}
+function card(i, t, body){
+  return '<div class="card"><h2><i>' + i + '</i>' + t + '</h2>' + body + '</div>';
+}
+
+/* شريط التسجيل الثابت */
+function paintBar(){
+  const old = document.getElementById('bar');
+  if(old) old.remove();
+  if(!COURSE) return;
+
+  const free = Number(COURSE.price || 0) <= 0;
+  const has  = inCart(COURSE.id);
+
+  const price = free
+    ? '<div class="bar-p free">مجانية' +
+        (Number(COURSE.certFee || 0) > 0
+          ? '<small>الشهادة ' + ar(COURSE.certFee) + ' د.ك — اختياري</small>' : '') + '</div>'
+    : '<div class="bar-p">' + ar(COURSE.price) + ' د.ك<small>شامل الشهادة المعتمدة</small></div>';
+
+  const btn = has
+    ? '<a class="btn added" href="/masar-cart">✓ في السلة — أكمل</a>'
+    : '<button class="btn" onclick="addToCart()">' +
+        (free ? 'سجّل في الدورة' : 'أضف للسلة') + '</button>';
+
+  const el = document.createElement('div');
+  el.className = 'bar'; el.id = 'bar';
+  el.innerHTML = '<div class="bar-in">' + price + btn + '</div>';
+  document.body.appendChild(el);
+}
+
+function notFound(msg){
+  document.body.style.paddingBottom = '20px';
+  document.getElementById('view').innerHTML =
+    '<div class="msg"><div class="msg-i">🔍</div>' +
+    '<div class="msg-t">' + esc(msg || 'الدورة غير متاحة') + '</div>' +
+    '<div class="msg-s">يمكن انتهى موعدها أو انشال الرابط.<br>تفضل باقي الدورات المتاحة:</div>' +
+    '<a class="btn" href="/masar">تصفح كل الدورات</a></div>';
+}
+
+/* ===== التحميل ===== */
+(async function(){
+  cartCount();
+
+  const q    = new URLSearchParams(location.search);
+  const code = (q.get('c') || q.get('code') || '').trim();
+  const id   = (q.get('id') || q.get('course') || '').trim();
+
+  if(!code && !id){ notFound('ما في دورة محددة'); return; }
+
+  try{
+    const r = await fetch(API + '?action=getCourse' +
+      (code ? '&code=' + encodeURIComponent(code) : '') +
+      (id   ? '&id='   + encodeURIComponent(id)   : ''));
+    const d = await r.json();
+    if(d && d.ok && d.course) render(d.course);
+    else notFound(d && d.error ? d.error : 'الدورة غير متاحة');
+  }catch(e){
+    notFound('تعذّر تحميل الدورة — تأكد من الاتصال');
+  }
+})();
+</script>
+</body>
+</html>

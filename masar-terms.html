@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الشروط والأحكام وسياسة الاسترجاع — أكاديمية مسار</title>
+<meta name="description" content="شروط التسجيل وسياسة الإلغاء والاسترجاع في أكاديمية مسار — معهد تمكين إيديوكلاود، الكويت.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --crimson:#5C0F0F; --crimson-2:#7A1515; --crimson-3:#3A0808;
+  --cream:#FAF7F2; --cream-2:#F2EDE5;
+  --text:#1A0808; --muted:#7A6060;
+  --green:#2E7D32; --green-bg:#E8F5E9;
+  --red:#C62828; --red-bg:#FFEBEE;
+  --gold:#8B6914; --gold-bg:#FFF8E1;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);line-height:1.9;}
+
+.nav{background:var(--crimson);padding:13px 20px;position:sticky;top:0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;}
+.nav a{text-decoration:none;}
+.nav-logo b{display:block;color:#fff;font-size:17px;font-weight:900;line-height:1.2;}
+.nav-logo span{display:block;color:rgba(255,255,255,.52);font-size:9.5px;font-weight:700;letter-spacing:3px;}
+.nav-back{background:rgba(255,255,255,.14);color:#fff;border-radius:100px;padding:8px 18px;
+  font-size:13px;font-weight:800;}
+
+.head{background:var(--crimson);color:#fff;padding:44px 20px 52px;text-align:center;}
+.head h1{font-size:clamp(24px,5vw,34px);font-weight:900;margin-bottom:10px;}
+.head p{font-size:14px;color:rgba(255,255,255,.62);font-weight:600;}
+.head .ver{display:inline-block;margin-top:16px;background:rgba(255,255,255,.13);
+  border-radius:100px;padding:6px 18px;font-size:12px;font-weight:700;color:rgba(255,255,255,.8);}
+
+.wrap{max-width:780px;margin:-28px auto 0;padding:0 20px 60px;position:relative;z-index:2;}
+
+.toc{background:#fff;border:1.5px solid rgba(92,15,15,.08);border-radius:18px;
+  padding:20px 22px;margin-bottom:22px;}
+.toc h2{font-size:14px;font-weight:900;color:var(--muted);margin-bottom:12px;}
+.toc ol{list-style:none;counter-reset:t;display:grid;grid-template-columns:1fr 1fr;gap:3px 18px;}
+.toc li{counter-increment:t;}
+.toc a{color:var(--crimson);text-decoration:none;font-size:13.5px;font-weight:700;
+  display:block;padding:5px 0;}
+.toc a::before{content:counter(t) '. ';color:var(--muted);font-weight:800;}
+.toc a:hover{text-decoration:underline;}
+
+.sec{background:#fff;border:1.5px solid rgba(92,15,15,.08);border-radius:18px;
+  padding:26px 28px;margin-bottom:16px;scroll-margin-top:72px;}
+.sec h2{font-size:18px;font-weight:900;margin-bottom:16px;padding-bottom:13px;
+  border-bottom:2px solid var(--cream-2);}
+.sec h3{font-size:14.5px;font-weight:900;margin:20px 0 9px;color:var(--crimson);}
+.sec p{font-size:14.5px;color:#3A2525;margin-bottom:12px;font-weight:500;}
+.sec p:last-child{margin-bottom:0;}
+.sec ul{list-style:none;margin-bottom:12px;}
+.sec ul li{font-size:14.5px;color:#3A2525;padding:7px 26px 7px 0;position:relative;font-weight:500;}
+.sec ul li::before{content:'';position:absolute;right:9px;top:17px;width:6px;height:6px;
+  border-radius:50%;background:var(--crimson);opacity:.4;}
+.sec b{font-weight:900;color:var(--text);}
+
+.box{border-radius:14px;padding:16px 19px;margin:14px 0;font-size:14px;font-weight:600;line-height:1.85;}
+.box.yes{background:var(--green-bg);border:1.5px solid rgba(46,125,50,.28);color:#1B5E20;}
+.box.no{background:var(--red-bg);border:1.5px solid rgba(198,40,40,.26);color:#8E1F1F;}
+.box.note{background:var(--gold-bg);border:1.5px solid rgba(139,105,20,.25);color:#6B5210;}
+.box strong{font-weight:900;display:block;margin-bottom:5px;font-size:14.5px;}
+
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;}
+th{background:var(--cream-2);font-weight:900;padding:12px 14px;text-align:right;font-size:13px;}
+td{padding:12px 14px;border-bottom:1px solid rgba(92,15,15,.07);font-weight:600;color:#3A2525;}
+tr:last-child td{border-bottom:none;}
+td.ok{color:var(--green);font-weight:900;}
+td.nope{color:var(--red);font-weight:900;}
+
+.contact{background:var(--crimson);color:#fff;border-radius:18px;padding:28px;text-align:center;
+  margin-top:22px;}
+.contact h2{font-size:18px;font-weight:900;margin-bottom:8px;}
+.contact p{font-size:14px;color:rgba(255,255,255,.72);margin-bottom:18px;font-weight:600;}
+.contact a{display:inline-block;background:#fff;color:var(--crimson);border-radius:100px;
+  padding:13px 30px;text-decoration:none;font-size:14.5px;font-weight:900;margin:5px;}
+
+.foot{text-align:center;padding:26px 20px;font-size:12.5px;color:var(--muted);font-weight:600;line-height:2;}
+
+@media(max-width:620px){
+  .toc ol{grid-template-columns:1fr;}
+  .sec{padding:20px 18px;}
+  .wrap{padding:0 15px 40px;}
+  table{font-size:13px;}
+  th,td{padding:10px 9px;}
+}
+@media print{
+  .nav,.toc,.contact{display:none;}
+  body{background:#fff;}
+  .sec{border:none;padding:0 0 18px;page-break-inside:avoid;}
+  .head{background:#fff;color:var(--text);padding:0 0 20px;}
+  .head p,.head .ver{color:var(--muted);}
+}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <a class="nav-logo" href="/masar"><b>أكاديمية مسار</b><span>MASAR ACADEMY</span></a>
+  <a class="nav-back" href="/masar">← الدورات</a>
+</div>
+
+<div class="head">
+  <h1>الشروط والأحكام وسياسة الاسترجاع</h1>
+  <p>يُرجى قراءتها قبل إتمام التسجيل — التسجيل يعني الموافقة عليها</p>
+  <div class="ver">النسخة ١.٠ — سارية من ١ يناير ٢٠٢٧</div>
+</div>
+
+<div class="wrap">
+
+  <div class="toc">
+    <h2>المحتويات</h2>
+    <ol>
+      <li><a href="#s1">من نحن</a></li>
+      <li><a href="#s2">التسجيل وبيانات المتدرب</a></li>
+      <li><a href="#s3">الأسعار والدفع</a></li>
+      <li><a href="#s4">الحضور ورابط الدورة</a></li>
+      <li><a href="#s5">الشهادات المعتمدة</a></li>
+      <li><a href="#s6">الإلغاء والاسترجاع</a></li>
+      <li><a href="#s7">التحويل لدورة أخرى</a></li>
+      <li><a href="#s8">إلغاء أو تأجيل الأكاديمية</a></li>
+      <li><a href="#s9">الاشتراكات السنوية</a></li>
+      <li><a href="#s10">الباقات التدريبية</a></li>
+      <li><a href="#s11">أكواد الخصم</a></li>
+      <li><a href="#s12">الملكية الفكرية</a></li>
+      <li><a href="#s13">سلوك المتدرب</a></li>
+      <li><a href="#s14">الخصوصية والبيانات</a></li>
+      <li><a href="#s15">تعديل الشروط</a></li>
+      <li><a href="#s16">القانون المطبق</a></li>
+    </ol>
+  </div>
+
+  <div class="sec" id="s1">
+    <h2>١. من نحن</h2>
+    <p>أكاديمية مسار علامة تابعة لـ<b>شركة إديو كلود لخدمات استشارات التعليم</b>، سجل تجاري <b>٤٨٧٩٧٧</b>، ومقرها المرقاب — الكويت.</p>
+    <p>تقدّم الأكاديمية برامج تطوير مهني للمعلمين، وتصدر شهادات معتمدة من جهات الاعتماد المعلنة على الموقع.</p>
+    <p>هذي الشروط تنظّم العلاقة بين الأكاديمية وبين كل من يسجّل في أي دورة أو باقة أو اشتراك عبر الموقع.</p>
+  </div>
+
+  <div class="sec" id="s2">
+    <h2>٢. التسجيل وبيانات المتدرب</h2>
+    <ul>
+      <li>التسجيل متاح لمن أتم <b>١٨ سنة</b>، أو بموافقة ولي الأمر.</li>
+      <li>المتدرب مسؤول عن صحة بياناته — الاسم ورقم الواتساب والبريد الإلكتروني.</li>
+      <li><b>الاسم المُدخل عند التسجيل هو الاسم الذي تُطبع به الشهادة.</b> تعديله بعد الإصدار يخضع لرسوم إعادة إصدار.</li>
+      <li>رابط الحضور يُرسل على الواتساب والبريد المسجّلين، فخطأ الرقم أو البريد مسؤولية المتدرب.</li>
+      <li>التسجيل شخصي ولا يُنقل لشخص آخر إلا بموافقة كتابية من الأكاديمية.</li>
+    </ul>
+  </div>
+
+  <div class="sec" id="s3">
+    <h2>٣. الأسعار والدفع</h2>
+    <ul>
+      <li>كل الأسعار بالدينار الكويتي وشاملة الضرائب والرسوم إن وُجدت.</li>
+      <li>الدفع عبر بوابة دفع إلكترونية آمنة. <b>الأكاديمية لا تحفظ بيانات بطاقتك</b> — تتم المعالجة لدى مزوّد خدمة الدفع.</li>
+      <li>التسجيل لا يُعتبر مكتملاً إلا بعد تأكيد الدفع. الطلب الذي لم يكتمل دفعه لا يحجز مقعداً.</li>
+      <li>المبلغ المستحق يُحتسب لدى الأكاديمية وقت الدفع، وهو المعتمد في حال أي اختلاف.</li>
+      <li>الأكاديمية قد تعدّل أسعار الدورات المستقبلية في أي وقت، ولا يؤثر ذلك على تسجيل تم ودُفع.</li>
+    </ul>
+  </div>
+
+  <div class="sec" id="s4">
+    <h2>٤. الحضور ورابط الدورة</h2>
+    <ul>
+      <li>الدورات تُقدَّم أونلاين عبر زووم ما لم يُذكر خلاف ذلك.</li>
+      <li>رابط الحضور يُرسل قبل موعد الدورة. لو ما وصلك، تواصل معنا <b>قبل</b> موعد الدورة.</li>
+      <li>المتدرب مسؤول عن جهاز واتصال إنترنت مناسبين. <b>مشاكل الاتصال من طرف المتدرب لا تُعد سبباً للاسترجاع.</b></li>
+      <li>يُنصح بالدخول قبل ١٠ دقائق من موعد البدء.</li>
+      <li>الحضور يُسجَّل إلكترونياً، وهو الأساس في استحقاق الشهادة.</li>
+    </ul>
+  </div>
+
+  <div class="sec" id="s5">
+    <h2>٥. الشهادات المعتمدة</h2>
+    <ul>
+      <li>الشهادة تُصدر لمن استوفى <b>نسبة الحضور المطلوبة</b> المعلنة للدورة.</li>
+      <li>في الدورات المجانية، الشهادة خدمة اختيارية برسوم منفصلة معلنة في صفحة الدورة.</li>
+      <li>في الدورات المدفوعة والباقات، الشهادة مشمولة بالسعر ما لم يُذكر خلاف ذلك.</li>
+      <li>تُصدر الشهادة خلال المدة المعلنة بعد انتهاء الدورة وتُرسل إلكترونياً.</li>
+      <li>تعديل الاسم أو إعادة الإصدار بعد التسليم يخضع لرسوم إدارية.</li>
+    </ul>
+    <div class="box no">
+      <strong>من لم يحضر لا يستحق شهادة</strong>
+      دفع رسوم الشهادة لا يعني استحقاقها. الشهادة توثّق حضوراً فعلياً، ولا تُصدر لمن لم يستوفِ نسبة الحضور.
+    </div>
+  </div>
+
+  <div class="sec" id="s6">
+    <h2>٦. الإلغاء والاسترجاع</h2>
+    <p>نعتمد قاعدة واحدة واضحة، تُطبَّق على الجميع بلا استثناء:</p>
+
+    <table>
+      <tr><th>وقت طلب الإلغاء</th><th>النتيجة</th></tr>
+      <tr><td>قبل <b>٤٨ ساعة</b> أو أكثر من موعد بداية الدورة</td><td class="ok">استرجاع كامل</td></tr>
+      <tr><td>خلال أقل من <b>٤٨ ساعة</b> من موعد البداية</td><td class="nope">لا يوجد استرجاع</td></tr>
+      <tr><td>بعد بداية الدورة، أو عدم الحضور بلا إشعار</td><td class="nope">لا يوجد استرجاع</td></tr>
+    </table>
+
+    <h3>كيف تطلب الإلغاء</h3>
+    <ul>
+      <li>يُرسل الطلب على واتساب الأكاديمية <b>٩٧٩٩٩٧٦٨</b> من الرقم المسجّل في الطلب.</li>
+      <li><b>وقت وصول الرسالة هو المعتمد</b> في احتساب مهلة الـ٤٨ ساعة، مو وقت ردّنا عليها.</li>
+      <li>يُرفق رقم الطلب الموجود في رسالة تأكيد التسجيل.</li>
+    </ul>
+
+    <h3>تنفيذ الاسترجاع</h3>
+    <ul>
+      <li>يتم على <b>نفس وسيلة الدفع</b> المستخدمة، ولا يُحوَّل لحساب طرف ثالث.</li>
+      <li>يُنفَّذ من طرفنا خلال <b>٣ أيام عمل</b> من الموافقة، وقد يستغرق وصوله <b>٧ إلى ١٤ يوم عمل</b> إضافية حسب البنك ومزوّد الدفع.</li>
+    </ul>
+
+    <h3>رسوم الشهادة</h3>
+    <p>تتبع <b>نفس قاعدة الدورة</b> أعلاه. وبعد إصدار الشهادة باسم المتدرب، لا تُسترجع رسومها بأي حال — لأنها وثيقة صدرت ولا يمكن إعادة استخدامها.</p>
+
+    <div class="box note">
+      <strong>قبل ما تلغي — فيه خيار أفضل</strong>
+      بدل الإلغاء، تقدر تحوّل تسجيلك لدورة ثانية بلا أي رسوم. التفاصيل في البند التالي.
+    </div>
+  </div>
+
+  <div class="sec" id="s7">
+    <h2>٧. التحويل لدورة أخرى</h2>
+    <p>لو ظرفك ما سمح بالحضور، التحويل أسهل من الإلغاء:</p>
+    <ul>
+      <li>يُطلب <b>قبل ٤٨ ساعة</b> أو أكثر من موعد الدورة.</li>
+      <li><b>بلا رسوم</b>، ومتاح <b>مرة واحدة</b> لكل تسجيل.</li>
+      <li>صالح لأي دورة تُطرح خلال <b>٦ أشهر</b> من تاريخ التسجيل الأصلي.</li>
+      <li>إذا كانت الدورة الجديدة أعلى سعراً، يُدفع الفرق. وإذا كانت أقل، يُحفظ الفرق كرصيد ولا يُسترجع نقداً.</li>
+      <li>التسجيل المحوَّل لا يقبل الاسترجاع النقدي بعد التحويل.</li>
+    </ul>
+  </div>
+
+  <div class="sec" id="s8">
+    <h2>٨. إلغاء أو تأجيل الأكاديمية للدورة</h2>
+    <div class="box yes">
+      <strong>حقك محفوظ كاملاً</strong>
+      لو ألغينا الدورة أو أجّلناها، أنت تختار: استرجاع كامل للمبلغ، أو تحويل تسجيلك لدورة أخرى. القرار قرارك.
+    </div>
+    <ul>
+      <li>نُشعرك على الواتساب والبريد بأسرع وقت ممكن.</li>
+      <li>في حالة التأجيل، يُنقل تسجيلك تلقائياً للموعد الجديد. وإذا ما ناسبك، تستحق استرجاعاً كاملاً.</li>
+      <li>الأكاديمية قد تستبدل المدرب بآخر بنفس الكفاءة عند الضرورة، ولا يُعد ذلك سبباً للاسترجاع.</li>
+      <li>مسؤولية الأكاديمية تقتصر على المبلغ المدفوع للدورة، ولا تشمل أي تكاليف أخرى تكبّدها المتدرب.</li>
+    </ul>
+  </div>
+
+  <div class="sec" id="s9">
+    <h2>٩. الاشتراكات السنوية</h2>
+    <ul>
+      <li>الاشتراك يبدأ من تاريخ الدفع ولمدة <b>١٢ شهراً</b>.</li>
+      <li>يتيح حضور الدورات المجانية بلا حد طوال المدة، وخصماً على الدورات المدفوعة والباقات، وعدد الشهادات المحدد في خطة الاشتراك.</li>
+      <li>رصيد الشهادات <b>لا يُرحَّل</b> بعد انتهاء المدة ولا يُستبدل نقداً.</li>
+      <li>الاشتراك <b>شخصي</b> ولا يُشارك ولا يُنقل لشخص آخر.</li>
+      <li>يُسترجع الاشتراك <b>كاملاً خلال ٧ أيام</b> من تاريخ الدفع، بشرطين معاً:
+        <b>ما حضرت أي دورة</b> بالاشتراك، و<b>ما سحبت أي شهادة</b> من رصيده.</li>
+      <li>بعد مرور ٧ أيام — أو بمجرد حضور أي دورة أو سحب أي شهادة ولو قبل السبعة أيام —
+        <b>لا يُسترجع الاشتراك</b>.</li>
+      <li>الاشتراك لا يتجدد تلقائياً — ينتهي بانتهاء مدته ما لم تجدده بنفسك.</li>
+    </ul>
+    <div class="box note">
+      <strong>يعني باختصار</strong>
+      عندك أسبوع تجرب فيه بلا التزام. أول ما تستفيد من الاشتراك — بحضور دورة أو سحب شهادة —
+      يصير مقطوعاً ولا يُسترجع.
+    </div>
+  </div>
+
+  <div class="sec" id="s10">
+    <h2>١٠. الباقات التدريبية</h2>
+    <ul>
+      <li>الباقة وحدة واحدة بسعر واحد، ولا تُجزَّأ ولا تُسترجع جزئياً.</li>
+      <li>مهلة الـ٤٨ ساعة تُحتسب من موعد <b>أول دورة</b> في الباقة.</li>
+      <li>بعد بدء أي دورة من الباقة أو إصدار أي شهادة منها، <b>لا يوجد استرجاع</b> للباقة كاملة.</li>
+      <li>عدم حضور بعض دورات الباقة لا يعطي حقاً في استرجاع جزئي.</li>
+      <li>الباقة شخصية ولا تُوزَّع دوراتها على أكثر من متدرب.</li>
+    </ul>
+  </div>
+
+  <div class="sec" id="s11">
+    <h2>١١. أكواد الخصم</h2>
+    <ul>
+      <li>الكود يُطبَّق وقت الدفع فقط، ولا يُطبَّق بأثر رجعي على طلب سابق.</li>
+      <li><b>خصم واحد لكل طلب</b> — لو كنت مشتركاً، يُطبَّق الأعلى بين خصم اشتراكك والكود.</li>
+      <li>لكل كود مدة صلاحية وعدد استخدامات، وللأكاديمية إيقافه في أي وقت.</li>
+      <li>الكود لا يُستبدل نقداً ولا يُسترجع.</li>
+      <li>الاستخدام بطريقة غير مشروعة يُلغي الطلب دون استرجاع.</li>
+    </ul>
+  </div>
+
+  <div class="sec" id="s12">
+    <h2>١٢. الملكية الفكرية</h2>
+    <ul>
+      <li>كل محتوى الدورات — العروض والمواد والتسجيلات والتصاميم — ملك للأكاديمية أو لمدربيها.</li>
+      <li><b>يُمنع تصوير أو تسجيل الدورة</b> أو بثها أو إعادة نشرها بأي وسيلة دون إذن كتابي مسبق.</li>
+      <li>المواد المسلّمة للمتدرب لاستخدامه الشخصي فقط، ولا تُوزَّع ولا تُباع ولا تُستخدم تجارياً.</li>
+      <li>مخالفة هذا البند تُعرّض المتدرب للإيقاف بلا استرجاع، وللمساءلة القانونية.</li>
+    </ul>
+  </div>
+
+  <div class="sec" id="s13">
+    <h2>١٣. سلوك المتدرب</h2>
+    <ul>
+      <li>نتوقع احتراماً متبادلاً بين المتدربين والمدرب.</li>
+      <li>للأكاديمية إخراج أي متدرب يسيء أو يعطّل سير الدورة، <b>دون استرجاع</b>.</li>
+      <li>مشاركة رابط الحضور مع غير المسجّلين تُعد مخالفة وقد تُلغي التسجيل.</li>
+    </ul>
+  </div>
+
+  <div class="sec" id="s14">
+    <h2>١٤. الخصوصية والبيانات</h2>
+    <ul>
+      <li>نجمع الاسم ورقم الواتساب والبريد الإلكتروني وسجل التسجيل والحضور فقط.</li>
+      <li>تُستخدم لتنفيذ التسجيل وإرسال الروابط وإصدار الشهادات وإعلامك بدوراتنا.</li>
+      <li><b>لا نبيع بياناتك ولا نشاركها مع أطراف خارجية</b> لأغراض تسويقية.</li>
+      <li>قد تُشارك مع جهات الاعتماد لغرض توثيق الشهادة فقط.</li>
+      <li>تقدر تطلب تصحيح بياناتك أو حذفها بالتواصل معنا، مع احتفاظنا بما يلزم قانونياً ومحاسبياً.</li>
+      <li>بالتسجيل توافق على استقبال رسائل الأكاديمية، وتقدر توقفها في أي وقت.</li>
+    </ul>
+  </div>
+
+  <div class="sec" id="s15">
+    <h2>١٥. تعديل الشروط</h2>
+    <ul>
+      <li>للأكاديمية تعديل هذي الشروط، وتُنشر النسخة المحدّثة على هذي الصفحة برقم نسخة وتاريخ.</li>
+      <li><b>يُطبَّق على كل طلب النسخة السارية وقت تسجيله</b> — التعديل لا يسري بأثر رجعي.</li>
+    </ul>
+  </div>
+
+  <div class="sec" id="s16">
+    <h2>١٦. القانون المطبق</h2>
+    <ul>
+      <li>تخضع هذي الشروط لقوانين <b>دولة الكويت</b>، وتختص محاكمها بأي نزاع.</li>
+      <li>نسعى لحل أي خلاف ودياً أولاً — تواصل معنا وبنسمع منك.</li>
+      <li>لا تُخلّ هذي الشروط بأي حق مقرر للمستهلك بموجب القوانين النافذة في الكويت.</li>
+      <li>إذا تبيّن بطلان أي بند، تظل بقية البنود سارية.</li>
+    </ul>
+  </div>
+
+  <div class="contact">
+    <h2>عندك سؤال قبل ما تسجّل؟</h2>
+    <p>اسألنا — أفضل من تسجيل ما كان واضحاً</p>
+    <a href="https://wa.me/96597999768" target="_blank" rel="noopener">واتساب ٩٧٩٩٩٧٦٨</a>
+  </div>
+
+  <div class="foot">
+    أكاديمية مسار — شركة إديو كلود لخدمات استشارات التعليم<br>
+    سجل تجاري ٤٨٧٩٧٧ — المرقاب، الكويت<br>
+    النسخة ١.٠ — آخر تحديث ١ يناير ٢٠٢٧
+  </div>
+
+</div>
+</body>
+</html>

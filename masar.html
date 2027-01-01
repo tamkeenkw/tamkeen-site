@@ -645,6 +645,7 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
   <div class="footer-links">
     <a href="https://www.instagram.com/bymasar/" target="_blank">إنستغرام @bymasar</a>
     <a href="https://wa.me/96597999768" target="_blank">واتساب</a>
+    <a href="/masar-terms">الشروط والأحكام</a>
     <a href="https://tamkeenkuw.com" target="_blank">معهد تمكين</a>
   </div>
 </footer>
@@ -789,11 +790,18 @@ function badCode(){
 /* ===== المشاركة ===== */
 /* الرابط القصير — يرجع للمعرّف الطويل فقط لو الكود مفقود */
 function shareUrl(kind, item){
-  const base = location.origin + location.pathname;
   const code = String(item.code || '').trim();
-  if(code) return base + '?' + (kind === 'package' ? 'p' : 'c') + '=' + code;
-  return base + '?' + (kind === 'package' ? 'package' : 'course') +
-         '=' + encodeURIComponent(item.id || '');
+
+  /* الدورة لها صفحة هبوط خاصة — أسرع وأوضح من فتح نافذة فوق الجدول */
+  if(kind !== 'package'){
+    const lp = location.origin + '/masar-course';
+    return code ? lp + '?c=' + code
+                : lp + '?id=' + encodeURIComponent(item.id || '');
+  }
+
+  const base = location.origin + location.pathname;
+  if(code) return base + '?p=' + code;
+  return base + '?package=' + encodeURIComponent(item.id || '');
 }
 
 /* النص الي يروح مع الرابط — هذا الي يخلي الرسالة تبين موثوقة في واتساب */
@@ -1345,7 +1353,9 @@ function openDetail(key){
   document.getElementById('dov').classList.add('on');
   document.getElementById('dov').scrollTop = 0;
   document.body.style.overflow = 'hidden';
-  history.replaceState({}, '', shareUrl('course', c));
+  /* الرابط بالشريط يظل رابط هذي الصفحة — زر المشاركة يعطي صفحة الهبوط */
+  history.replaceState({}, '', location.pathname +
+    (c.code ? '?c=' + c.code : '?course=' + encodeURIComponent(c.id || '')));
 }
 
 function closeDetail(){

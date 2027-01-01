@@ -225,6 +225,19 @@ body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text);
 .sp{width:17px;height:17px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:s .7s linear infinite;display:none;}
 @keyframes s{to{transform:rotate(360deg);}}
 .note{font-size:11px;color:var(--muted);font-weight:700;text-align:center;margin-top:11px;line-height:1.7;}
+
+/* ===== الموافقة على الشروط ===== */
+.agree{display:flex;align-items:flex-start;gap:11px;cursor:pointer;margin:18px 0 4px;
+  padding:14px 15px;border-radius:14px;background:var(--cream);
+  border:1.5px solid rgba(92,15,15,.1);transition:.18s;}
+.agree:hover{border-color:rgba(92,15,15,.24);}
+.agree.on{background:var(--green-bg);border-color:rgba(46,125,50,.34);}
+.agree.bad{border-color:var(--red);background:#FFF5F5;}
+.agree input{width:19px;height:19px;margin-top:2px;flex-shrink:0;cursor:pointer;accent-color:var(--crimson);}
+.agree span{font-size:13.5px;font-weight:700;line-height:1.75;color:var(--text);}
+.agree a{color:var(--crimson);font-weight:900;text-decoration:underline;}
+#agErr{display:none;text-align:center;margin-top:6px;}
+#agErr.on{display:block;}
 .empty{text-align:center;padding:70px 20px;background:#fff;border-radius:20px;border:1.5px solid rgba(92,15,15,.06);}
 .empty-i{font-size:46px;margin-bottom:14px;}
 .empty-t{font-size:19px;font-weight:900;margin-bottom:8px;}
@@ -470,6 +483,19 @@ function daysLeft(d){
   if(isNaN(t.getTime())) return null;
   const now = new Date(); now.setHours(0,0,0,0);
   return Math.round((t - now) / 86400000);
+}
+
+/* ═════════ الشروط والأحكام ═════════
+   النسخة تُسجَّل مع الطلب — عشان نعرف على أي نص وافق وقت تسجيله */
+const TERMS_VERSION = '1.0';
+
+function onAgree(){
+  const ag  = document.getElementById('iAgree');
+  const box = document.getElementById('w-ag');
+  const err = document.getElementById('agErr');
+  if(!ag || !box) return;
+  box.classList.toggle('on', ag.checked);
+  if(ag.checked){ box.classList.remove('bad'); if(err) err.classList.remove('on'); }
 }
 
 /* ═════════ قناة واتساب ═════════
@@ -724,6 +750,11 @@ function render(soft){
         '<input type="text" id="iName" placeholder="الاسم كما تبيه بالشهادة" autocomplete="name"><div class="er">أدخل اسمك الكامل</div></div>' +
       '<div class="f" id="w-e"><label for="iEmail">البريد الإلكتروني *</label>' +
         '<input type="email" id="iEmail" placeholder="example@email.com" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false"><div class="er">أدخل بريد إلكتروني صحيح</div></div>' +
+      '<label class="agree" id="w-ag" for="iAgree">' +
+        '<input type="checkbox" id="iAgree" onchange="onAgree()">' +
+        '<span>قرأت ووافقت على <a href="/masar-terms" target="_blank" rel="noopener">' +
+          'الشروط والأحكام وسياسة الاسترجاع</a></span></label>' +
+      '<div class="er" id="agErr">لازم توافق على الشروط قبل إتمام الطلب</div>' +
       '<button class="pay" id="payBtn" onclick="checkout()">' +
         '<span id="payTxt">إتمام الطلب</span><div class="sp" id="paySp"></div></button>' +
       '<div class="note">الدفع عبر بوابة تاب الآمنة<br>ما ينحسب الطلب إلا بعد تأكيد الدفع</div>' +
@@ -1235,6 +1266,15 @@ async function checkout(){
   if(phone.length < 8){ document.getElementById('w-p').classList.add('bad'); bad = true; }
   if(name.length < 3){ document.getElementById('w-n').classList.add('bad'); bad = true; }
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ document.getElementById('w-e').classList.add('bad'); bad = true; }
+
+  /* الموافقة على الشروط — شرط لا يُتجاوز */
+  const ag = document.getElementById('iAgree');
+  if(!ag || !ag.checked){
+    document.getElementById('w-ag').classList.add('bad');
+    document.getElementById('agErr').classList.add('on');
+    if(!bad){ document.getElementById('w-ag').scrollIntoView({ behavior:'smooth', block:'center' }); return; }
+    bad = true;
+  }
   if(bad){
     /* نوديه لأول حقل ناقص بدل ما يدوّر بنفسه */
     const first = document.querySelector('.f.bad input');
@@ -1261,6 +1301,8 @@ async function checkout(){
       body: JSON.stringify({ type:'createOrder', name:name, phone:phone, email:email,
         installments: (PAYMODE === 'split'),
         coupon: COUPON.code || '',
+        terms: TERMS_VERSION,
+        termsAt: new Date().toISOString(),
         items: CART.map(function(it){
           return { kind:it.kind, id:it.id, cert:(it.cert === true), extras:(it.extras || []) };
         }) })
