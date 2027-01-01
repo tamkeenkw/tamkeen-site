@@ -71,6 +71,7 @@ fieldset label{display:flex!important;gap:10px;align-items:center;margin:0!impor
 .g7.bigc .sel{outline:3px solid var(--main);outline-offset:-1px;border-color:var(--main)}.g7.bigc .ho .m{color:var(--mut)}
 @media(max-width:700px){.g7.bigc{gap:2px}.g7.bigc button{min-height:58px;padding:3px;border-radius:6px}.bigc q{font-size:0;height:6px;padding:0;border:0;background:var(--c);border-radius:3px}.bigc q.m{display:none}.mon:has(.bigc){padding:8px}.bigc s{opacity:.5}}
 .dh{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}#dayp{margin:0;scroll-margin-top:12px;overflow-wrap:anywhere}.dg{padding-block:12px}.dg+.dg{border-top:1px solid var(--line)}.dg .row{flex-wrap:nowrap;align-items:flex-start}details{margin-top:14px}summary{cursor:pointer;font-weight:700;min-height:44px;display:list-item;padding-block:8px;color:var(--main)}
+#tmb{margin-top:-20px;padding-bottom:30px}#tmb iframe{width:100%;height:max(560px,calc(100vh - 130px));height:max(560px,calc(100dvh - 130px));border:1px solid var(--line);border-radius:12px;background:var(--bg,#FAF7F2);display:block}
 </style>
 <div id="login" hidden><form id="lf"><h1>خطة تمكين 2027</h1><p class="mut">سجّل دخولك باسمك ورمزك</p>
 <label for="ln">الاسم<input id="ln" autocomplete="username" required></label><label for="lc">الرمز<input id="lc" type="password" autocomplete="current-password" required></label>
@@ -119,7 +120,7 @@ th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:start;ver
 td.n,th.n{text-align:center;white-space:nowrap}td.sum{font-weight:800;color:var(--main)}
 @media(max-width:600px){#gt{min-width:680px}}
 </style>
-<main class="w" id="main"></main>
+<main class="w" id="main"></main><div class="w" id="tmb" hidden></div>
 </div>
 <style>
 dialog{border:0;border-radius:16px;padding:22px;width:min(520px,calc(100vw - 24px));background:var(--card);color:var(--ink);max-height:90vh;overflow:auto}
@@ -137,6 +138,6 @@ dialog input,dialog select,dialog textarea{display:block;width:100%;min-height:4
 // رابط سكربت Plan.gs (اللي ينتهي بـ /exec)
 const API = 'https://script.google.com/macros/s/AKfycbyv7EfzOV56PDDvTZScsqXa2Dx81BUu5JvO2uLe1WBWUkmDE3oadMOMt_x4ikn22V99Ig/exec';
 </script>
-<script src="plan-app.js?v=c5299974"></script>
+<script src="plan-app.js?v=773e973b"></script>
 </body>
 </html>

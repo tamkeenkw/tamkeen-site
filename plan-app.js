@@ -29,7 +29,7 @@ async function call(action,d){const body={action,token:tok,...(action==='login'?
  if(!r.ok){if(r.code==='auth')logout(r.error);throw r}
  if(r.token){tok=r.token;if(!window.PLAN_DEMO)ls.set('plan_tok',tok)}D=r;return r}
 async function act(a,d,ok){busy++;try{await call(a,d);draw();if(ok)toast(ok);return ''}catch(e){return e.error||'ما انحفظ، جرّب مرة ثانية'}finally{busy--}}
-function logout(m=''){tok=D=null;ls.set('plan_tok',null);if($('dlg').open)$('dlg').close();$('app').hidden=true;$('login').hidden=false;$('le').textContent=m;$('lc').value=''}
+function logout(m=''){tmOff();tok=D=null;ls.set('plan_tok',null);if($('dlg').open)$('dlg').close();$('app').hidden=true;$('login').hidden=false;$('le').textContent=m;$('lc').value=''}
 function enter(){$('login').hidden=true;$('app').hidden=false;$('me').textContent=D.me.name;if(!pages().some(p=>p[0]===location.hash.slice(1)))history.replaceState(null,'','#'+pages()[0][0]);draw()}
 function toast(t){clearTimeout(tT);$('toast').textContent=t;$('toast').hidden=false;tT=setTimeout(()=>$('toast').hidden=true,3500)}
 
@@ -54,7 +54,7 @@ const alld=()=>[...new Set([...CORE,...DEPTS,...depts(),...D.fin.budget.map(b=>b
 const ago=ms=>{const n=diff(iso(new Date(ms)),today());return n<=0?'اليوم':n===1?'أمس':'قبل '+days(n)};
 
 /* الرأس */
-const pages=()=>staff()?[['now','أهدافي'],['tasks','مهامي'],['calendar','الرزنامة'],['log','السجل']]:[['dash','الداشبورد'],...(acct()?[]:[['team','أداء الموظفين']]),['now','وين واصلين'],['tasks','المهام'],['budget','الميزانية'],['calendar','الرزنامة'],['log','السجل'],...(acct()?[]:[['gov','قنوات التواصل مع الجهات الرسمية']]),...(adm()?[['plan','إدخال الخطة'],['users','المستخدمين']]:[])];
+const pages=()=>staff()?[['now','أهدافي'],['tasks','مهامي'],['calendar','الرزنامة'],['log','السجل']]:[['dash','الداشبورد'],...(acct()?[]:[['team','أداء الموظفين']]),['now','وين واصلين'],['tasks','المهام'],['budget','الميزانية'],['calendar','الرزنامة'],['log','السجل'],...(acct()?[]:[['gov','قنوات التواصل مع الجهات الرسمية']]),...(adm()?[['attend','الحضور والانصراف'],['reports','التقارير'],['notices','الاستفسارات والنشرات'],['plan','إدخال الخطة'],['users','المستخدمين']]:[])];
 function head(){const t=today();let h;
  if(t<Y+'-01-01')h=`باقي ${days(diff(t,Y+'-01-01'))} على بداية الربع الأول`;else if(t>Y+'-12-31')h='انتهت سنة '+Y;
  else{const q=qOf(t),end=iso(new Date(Y,q*3+3,0)),wk=DAYS.filter(d=>d.q===q&&d.s>t&&d.v).length;h=t===end?`اليوم آخر يوم في ${QN[q]}`:`إحنا في ${QN[q]}، باقي ${days(diff(t,end))}، وأيام العمل منها ${wk}`}
@@ -184,10 +184,15 @@ const vUsers=()=>`<div class="row sp bar1"><h2>منو يدخل السستم</h2>
 let lf='j';
 function vLog(){const J=D.notes.filter(n=>gOf(n.goal)&&inD(gOf(n.goal))).sort(byN),r=D.entries.filter(l=>inD(D.goals.find(g=>g.id===l.goal))).sort((a,b)=>byDate(b,a)||b.at-a.at);
  return `<div class="row sp bar1"><h2>السجل</h2>${D.goals.length?'<button class="p" data-log="">سجّل اليوم</button>':''}</div>${chips([['j',`اليوميات (${J.length})`],['n',`أرقام الإنجاز (${r.length})`]],lf,'lf')}${dchips()}${lf==='j'?(J.length?`<div class="dept">${J.slice(0,200).map(n=>jr(n,{goal:1})).join('')}</div>${J.length>200?'<p class="mut">تطلع آخر 200، والباقي بالشيت.</p>':''}`:'<p class="mut">ما في يوميات للحين. اضغط «سجّل اليوم» واكتب شنو سويتوا.</p>'):r.length?`<div class="scroll"><table><thead><tr><th>التاريخ</th><th>الهدف</th><th class="n">الكمية</th><th></th></tr></thead><tbody>${r.slice(0,300).map(l=>{const g=D.goals.find(g=>g.id===l.goal);return `<tr><td>${fmt(l.date)}</td><td><b>${E(g.title)}</b><br><span class="mut">${E([un(l.user),l.note].filter(Boolean).join('، '))}</span></td><td class="n">${N(l.value)} ${E(g.unit)}</td><td>${l.auto?'<span class="mut">تلقائي</span>':adm()||l.user===D.me.id?`<button data-ent="${E(l.id)}">عدّل</button>`:''}</td></tr>`}).join('')}</tbody></table></div>${r.length>300?'<p class="mut">تطلع هني آخر 300 تسجيل، والباقي بالشيت.</p>':''}`:'<p class="mut">ما في إنجازات مسجلة للحين.</p>'}`}
-const VW={dash:vDash,tasks:vTasks,budget:vBud,gov:vGov,team:vTeam,now:vNow,calendar:vCal,log:vLog,plan:vPlan,users:vUsers},view=()=>{const h=location.hash.slice(1),p=pages().map(x=>x[0]);return p.includes(h)?h:p[0]};
-function draw(){if(!D)return;if(dep&&!depts().includes(dep))dep='';head();const f=document.activeElement,k=f&&$('main').contains(f)?[...f.attributes].find(a=>a.name.startsWith('data-')):null;
+const VW={attend:vTm,reports:vTm,notices:vTm,dash:vDash,tasks:vTasks,budget:vBud,gov:vGov,team:vTeam,now:vNow,calendar:vCal,log:vLog,plan:vPlan,users:vUsers},view=()=>{const h=location.hash.slice(1),p=pages().map(x=>x[0]);return p.includes(h)?h:p[0]};
+/* أقسام لوحة المالك (TMadmin) تنعرض هني مثل ما هي. الإطار برّه #main عشان التحديث التلقائي ما يعيد تحميله */
+const TMV={attend:'staff',reports:'reports',notices:'notices'};let tmf=null;
+function tm(){const v=adm()&&TMV[view()],b=$('tmb');b.hidden=!v;if(!v)return;if(!tmf){tmf=document.createElement('iframe');tmf.title='لوحة المالك';tmf.src='TMadmin.html?embed='+v;tmf.onload=()=>{try{tmf.contentWindow.tmGo(TMV[view()]||v)}catch{}};b.append(tmf)}else if(tmf.dataset.v!==v)try{tmf.contentWindow.tmGo(v)}catch{}tmf.dataset.v=v}
+const tmOff=()=>{tmf?.remove();tmf=null;$('tmb').hidden=true;try{sessionStorage.removeItem('tmpin')}catch{}};
+function vTm(){return `<div class="row sp"><h2>${pages().find(p=>p[0]===view())[1]}</h2><a href="TMadmin" style="color:var(--main)" target="_blank" rel="noopener">افتح TMadmin كاملة</a></div>`}
+function draw(){if(!D)return;tm();if(dep&&!depts().includes(dep))dep='';head();const f=document.activeElement,k=f&&$('main').contains(f)?[...f.attributes].find(a=>a.name.startsWith('data-')):null;
  $('main').innerHTML=VW[view()]();document.querySelectorAll('#main .stack').forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]))});if(mq)find();if(gq)gfind();if(k)$('main').querySelector(`[${k.name}="${CSS.escape(k.value)}"]`)?.focus({preventScroll:true})}
-addEventListener('hashchange',()=>{draw();scrollTo(0,0)});
+addEventListener('hashchange',()=>{draw();scrollTo(0,$('tmb').hidden?0:$('main').getBoundingClientRect().top+scrollY)});
 
 /* النماذج */
 const sel=(k,l,a,v)=>`<label for="f-${k}">${l}<select id="f-${k}" name="${k}">${a.map(([x,t])=>`<option value="${E(x)}" ${x===v?'selected':''}>${E(t)}</option>`).join('')}</select></label>`;

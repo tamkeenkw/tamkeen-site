@@ -405,6 +405,9 @@ nav button.on .nb{background:var(--crimson);color:#fff}
 .fb-tot{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
 .fb-tot input{accent-color:var(--crimson)}
 .fb-hint{font-size:12px;color:var(--muted);margin-top:6px}
+/* داخل صفحة الخطة: بدون الهيدر والتبويبات */
+.em .top h1,.em nav,.em header .icon-btn[title="خروج"]{display:none!important}
+.em #gate{align-items:flex-start;padding-top:28px}.em header{padding:10px 16px}.em .top{justify-content:flex-end}.em main{padding-top:14px}.em .tr-side{top:70px}
 </style>
 </head>
 <body>
@@ -2086,6 +2089,18 @@ function nqPrintNtc(i){
     </table>
     <div class="pl-sec"><div class="v" style="border:0;padding:0">${esc(n.body)}</div></div>
     <div class="pl-sign"><div></div><div>الإدارة<i>التوقيع والختم</i></div></div>`);
+}
+
+/* ===== العرض داخل صفحة الخطة (plan.html) ===== */
+function tmGo(v){
+  document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('on', x.dataset.v === v));
+  if ($('gate').style.display === 'none') show(v); else VIEW = v;
+}
+const EMBED = window.parent !== window ? new URLSearchParams(location.search).get('embed') : '';
+if (EMBED && $('v-' + EMBED)){
+  document.documentElement.classList.add('em');
+  document.querySelector('.gate-box p').textContent = 'اكتب رمز TMadmin مرة وحدة وتفتح لك الأقسام';
+  tmGo(EMBED);
 }
 
 /* ===== البداية ===== */
